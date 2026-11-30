@@ -410,6 +410,7 @@
     function logout() {
       currentUser = null;
       localStorage.removeItem('campus_book_user');
+      closeChatModal();
       renderNav();
       filterBooks();
     }
@@ -545,7 +546,6 @@
       if (!confirm("確定要取消預約嗎？取消後其他同學將可以重新預約此書。")) return;
 
       try {
-        // 先寫入取消通知訊息，再清空 buyerId（否則清空 buyerId 後即失去寫入該書訊息的權限）
         await postMessageToFirestore(bookId, `（系統通知：買家已取消預約）`);
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail`,
@@ -637,7 +637,8 @@
       clearInterval(chatPollTimer);
       chatPollTimer = null;
       activeChatBook = null;
-      document.getElementById('chat-dialog').close();
+      const dialog = document.getElementById('chat-dialog');
+      if (dialog && dialog.open) dialog.close();
     }
 
     async function fetchChatMessages() {
@@ -757,7 +758,6 @@
           statusNoticeHtml = `<div class="reserved-info">✅ 你已成功預約此書，請點下方「站內聯絡」與賣家約面交</div>`;
         }
 
-        // 操作按鈕邏輯（僅在預約後對買賣雙方開放一對一聊天室）
         let actionsHtml = '';
         if (!isLoggedIn) {
           actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 登入預約與聯絡賣家</button>`;
@@ -832,8 +832,15 @@
     document.getElementById('dept-filter').addEventListener('change', filterBooks);
     document.getElementById('type-filter').addEventListener('change', filterBooks);
 
-    renderNav();
-    loadBooks();
+    // 網頁啟動時先自動刷新登入憑證，避免 Token 過期報錯
+    (async function init() {
+      renderNav();
+      if (currentUser?.refreshToken) {
+        await refreshFirebaseToken();
+        renderNav();
+      }
+      await loadBooks();
+    })();
   </script>
 </body>
 </html>
