@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>校園二手教科書交換平台</title>
+  <title>高科大二手教科書交換平台</title>
   <style>
     :root {
       --primary: #4f46e5;
@@ -43,7 +43,7 @@
     input, select { width: 100%; padding: 0.58rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
     input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
-    /* 1. 個人管理分頁列 */
+    /* 個人管理分頁列 */
     .tabs-bar { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
     .tab-btn { background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 0.55rem 1rem; border-radius: 99px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; }
     .tab-btn:hover { background: #f1f5f9; color: var(--text); }
@@ -51,14 +51,14 @@
     .tab-badge { background: rgba(0,0,0,0.08); padding: 0.1rem 0.5rem; border-radius: 99px; font-size: 0.78rem; }
     .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: #fff; }
 
-    /* 4. 未讀訊息紅點 */
+    /* 未讀訊息紅點 */
     .unread-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; }
     .btn-unread-badge { position: absolute; top: -6px; right: -6px; background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
     /* 搜尋、校區與排序區塊 */
-    .filter-box { background: var(--card-bg); padding: 1.15rem; border-radius: 10px; border: 1px solid var(--border); margin: 1rem 0 1.5rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr 0.95fr 1.15fr; gap: 0.65rem; }
-    @media (max-width: 980px) { .filter-box { grid-template-columns: 1fr 1fr; } }
+    .filter-box { background: var(--card-bg); padding: 1.15rem; border-radius: 10px; border: 1px solid var(--border); margin: 1rem 0 1.5rem 0; display: grid; grid-template-columns: 1.8fr 1fr 1.25fr 0.9fr 1.1fr; gap: 0.65rem; }
+    @media (max-width: 1024px) { .filter-box { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
@@ -73,9 +73,9 @@
     .campus-banner { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.78); color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(2px); }
     
     .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; }
     .dept-tag { font-size: 0.8rem; font-weight: 600; color: var(--primary); }
-    .badge { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 600; }
+    .badge { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 600; white-space: nowrap; }
     .badge-sell { background: #dcfce7; color: #15803d; }
     .badge-buy { background: #fef3c7; color: #b45309; }
     .badge-free { background: #e0f2fe; color: #0369a1; }
@@ -115,16 +115,16 @@
 
   <nav>
     <div class="container nav-inner">
-      <div class="nav-title">📚 校園二手教科書交換平台</div>
+      <div class="nav-title">📚 高科大二手教科書交換平台</div>
       <div id="nav-actions"></div>
     </div>
   </nav>
 
   <main class="container">
-    <!-- 1. 個人管理分頁列（登入後顯示） -->
+    <!-- 個人管理分頁列（登入後顯示） -->
     <section id="tabs-bar" class="tabs-bar hidden"></section>
 
-    <!-- 2. 搜尋篩選、校區與排序列 -->
+    <!-- 搜尋篩選、校區與排序列 -->
     <section class="filter-box">
       <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或授課教授..." />
       <select id="campus-filter" aria-label="校區篩選">
@@ -136,15 +136,7 @@
         <option value="旗津校區">旗津校區</option>
         <option value="不限校區">不限校區</option>
       </select>
-      <select id="dept-filter" aria-label="系所篩選">
-        <option value="">所有系所 / 分類</option>
-        <option value="通識課程">通識課程</option>
-        <option value="資訊工程學系">資訊工程學系</option>
-        <option value="電機工程學系">電機工程學系</option>
-        <option value="資訊管理學系">資訊管理學系</option>
-        <option value="企業管理學系">企業管理學系</option>
-        <option value="其他系所">其他系所</option>
-      </select>
+      <select id="dept-filter" aria-label="系所篩選"></select>
       <select id="type-filter" aria-label="交易類型篩選">
         <option value="">全部類型</option>
         <option value="sell">出售</option>
@@ -223,15 +215,8 @@
         <input type="text" id="book-prof" placeholder="例如：王大明" />
       </div>
       <div class="form-group">
-        <label>系所分類 *</label>
-        <select id="book-dept" required>
-          <option value="通識課程">通識課程</option>
-          <option value="資訊工程學系">資訊工程學系</option>
-          <option value="電機工程學系">電機工程學系</option>
-          <option value="資訊管理學系">資訊管理學系</option>
-          <option value="企業管理學系">企業管理學系</option>
-          <option value="其他系所">其他系所</option>
-        </select>
+        <label>系所分類（高科大各學院系所） *</label>
+        <select id="book-dept" required></select>
       </div>
       <div class="form-group">
         <label>面交校區 *</label>
@@ -267,7 +252,7 @@
     </form>
   </dialog>
 
-  <!-- 3. 編輯書籍資訊彈窗 -->
+  <!-- 編輯書籍資訊彈窗 -->
   <dialog id="edit-dialog">
     <div class="modal-header">
       <h3>✏️ 編輯書籍資訊</h3>
@@ -301,14 +286,7 @@
       </div>
       <div class="form-group">
         <label>系所分類 *</label>
-        <select id="edit-dept" required>
-          <option value="通識課程">通識課程</option>
-          <option value="資訊工程學系">資訊工程學系</option>
-          <option value="電機工程學系">電機工程學系</option>
-          <option value="資訊管理學系">資訊管理學系</option>
-          <option value="企業管理學系">企業管理學系</option>
-          <option value="其他系所">其他系所</option>
-        </select>
+        <select id="edit-dept" required></select>
       </div>
       <div class="form-group">
         <label>面交校區 *</label>
@@ -365,6 +343,129 @@
 
   <script>
     // ==========================================
+    // 0. 高科大完整學院與系所清單
+    // ==========================================
+    const NKUST_DEPARTMENTS = [
+      {
+        college: "通識 / 共同課程",
+        depts: ["通識教育課程", "共同科目（國文/英文）"]
+      },
+      {
+        college: "工學院",
+        depts: [
+          "化學工程與材料工程系",
+          "土木工程系",
+          "機械工程系",
+          "模具工程系",
+          "工業工程與管理系",
+          "環境與安全衛生工程系",
+          "營建工程系",
+          "機電工程系"
+        ]
+      },
+      {
+        college: "電機與資訊學院",
+        depts: [
+          "電機工程系",
+          "電子工程系",
+          "資訊工程系",
+          "電腦與通訊工程系",
+          "光電工程系",
+          "半導體工程系"
+        ]
+      },
+      {
+        college: "管理學院",
+        depts: [
+          "工業管理系",
+          "企業管理系",
+          "資訊管理系",
+          "行銷與流通管理系",
+          "運籌管理系",
+          "風險管理與保險系",
+          "科技法律研究所",
+          "人力資源發展系",
+          "國際企業系",
+          "會計資訊系",
+          "金融資訊系",
+          "財政稅務系",
+          "財務管理系",
+          "觀光管理系",
+          "國際管理碩士學位學程"
+        ]
+      },
+      {
+        college: "海洋商務學院",
+        depts: [
+          "航運管理系",
+          "供應鏈管理系",
+          "海洋休閒管理系",
+          "商務資訊應用系"
+        ]
+      },
+      {
+        college: "海事學院",
+        depts: [
+          "輪機工程系",
+          "航運技術系",
+          "造船及海洋工程系",
+          "電訊工程系",
+          "海事資訊科技系"
+        ]
+      },
+      {
+        college: "水圈學院",
+        depts: [
+          "水產食品科學系",
+          "水產養殖系",
+          "海洋生物技術系",
+          "海洋環境工程系",
+          "漁業科技與管理系"
+        ]
+      },
+      {
+        college: "人文社會學院",
+        depts: [
+          "應用英語系",
+          "應用日語系",
+          "應用德語系",
+          "文化創意產業系"
+        ]
+      },
+      {
+        college: "創新設計學院",
+        depts: [
+          "工業設計系",
+          "智慧自動化系統系"
+        ]
+      },
+      {
+        college: "其他",
+        depts: ["其他系所 / 學程"]
+      }
+    ];
+
+    function populateDepartmentSelects() {
+      const groupsHtml = NKUST_DEPARTMENTS.map(group => `
+        <optgroup label="${group.college}">
+          ${group.depts.map(d => `<option value="${d}">${d}</option>`).join('')}
+        </optgroup>
+      `).join('');
+
+      document.getElementById('dept-filter').innerHTML = `<option value="">🎓 所有系所 / 分類</option>${groupsHtml}`;
+      document.getElementById('book-dept').innerHTML = groupsHtml;
+      document.getElementById('edit-dept').innerHTML = groupsHtml;
+    }
+
+    function normalizeDeptName(dept) {
+      if (!dept) return '其他系所 / 學程';
+      if (dept === '通識課程') return '通識教育課程';
+      if (dept === '其他系所') return '其他系所 / 學程';
+      if (dept === '共同科目（國文/英文/體育）') return '共同科目（國文/英文）';
+      return dept.replace(/學系$/, '系');
+    }
+
+    // ==========================================
     // 1. Firebase 專案設定（純原生 REST API，零外部套件）
     // ==========================================
     const API_KEY = "AIzaSyDBIPy_zFtZYvUaykEWhIoJQZ5MhqjBbgE";
@@ -373,11 +474,10 @@
 
     let currentUser = JSON.parse(localStorage.getItem('campus_book_user') || 'null');
     let allBooks = [];
-    let currentTab = 'all'; // 'all' | 'my-posts' | 'my-reservations'
+    let currentTab = 'all';
     let activeChatBook = null;
     let chatPollTimer = null;
 
-    // 4. 未讀訊息已讀紀錄（儲存在 localStorage）
     function getReadMap() {
       if (!currentUser) return {};
       return JSON.parse(localStorage.getItem(`chat_read_${currentUser.uid}`) || '{}');
@@ -399,7 +499,6 @@
       return book.lastMsgAt > lastRead;
     }
 
-    // Token 自動續期機制
     async function refreshFirebaseToken() {
       if (!currentUser?.refreshToken) return false;
       try {
@@ -439,7 +538,7 @@
     }
 
     // ==========================================
-    // 2. 封面照片預覽與壓縮（免 Firebase Storage）
+    // 2. 封面照片預覽與壓縮
     // ==========================================
     function previewCover(event) {
       const file = event.target.files[0];
@@ -617,7 +716,7 @@
               isbn: f.isbn?.stringValue || '',
               course: f.course?.stringValue || '',
               professor: f.professor?.stringValue || '',
-              department: f.department?.stringValue || '其他系所',
+              department: normalizeDeptName(f.department?.stringValue),
               campus: f.campus?.stringValue || '不限校區',
               price: Number(f.price?.integerValue || f.price?.doubleValue || 0),
               condition: f.condition?.stringValue || '',
@@ -697,7 +796,6 @@
       }
     }
 
-    // 3. 開啟與儲存編輯書籍資訊（符合 Rules 情境 A：賣家本人更新）
     function openEditModal(bookId) {
       const book = allBooks.find(b => b.id === bookId);
       if (!book) return;
@@ -708,7 +806,7 @@
       document.getElementById('edit-isbn').value = book.isbn || '';
       document.getElementById('edit-course').value = book.course;
       document.getElementById('edit-prof').value = book.professor || '';
-      document.getElementById('edit-dept').value = book.department || '其他系所';
+      document.getElementById('edit-dept').value = normalizeDeptName(book.department);
       document.getElementById('edit-campus').value = book.campus || '不限校區';
       document.getElementById('edit-price').value = book.price;
       document.getElementById('edit-condition').value = book.condition || '八成新（有重點螢光筆 / 原子筆筆記）';
@@ -861,7 +959,7 @@
     }
 
     // ==========================================
-    // 5. 站內一對一私密留言對話（含未讀狀態同步）
+    // 5. 站內一對一私密留言對話
     // ==========================================
     async function openChatModal(bookId) {
       if (!currentUser) return openLogin();
@@ -954,7 +1052,6 @@
 
       markBookChatAsRead(bookId, now);
 
-      // 同步更新書籍的最新訊息時間戳記（供紅點提醒使用，不影響主流程）
       try {
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
@@ -968,9 +1065,7 @@
             })
           }
         );
-      } catch {
-        // 若規則限制僅允許更新特定欄位，靜默略過即可
-      }
+      } catch {}
     }
 
     async function sendChatMessage(e) {
@@ -1116,11 +1211,9 @@
       const sortMode = document.getElementById('sort-select').value;
 
       const filtered = allBooks.filter(b => {
-        // 1. 個人管理分頁過濾
         if (currentTab === 'my-posts' && (!currentUser || b.ownerId !== currentUser.uid)) return false;
         if (currentTab === 'my-reservations' && (!currentUser || b.status !== 'reserved' || b.buyerId !== currentUser.uid)) return false;
 
-        // 2. 關鍵字、校區、系所、類型過濾
         const cleanIsbn = (b.isbn || '').toLowerCase().replace(/-/g, '');
         const matchKw = b.title.toLowerCase().includes(kw) ||
                         b.course.toLowerCase().includes(kw) ||
@@ -1158,8 +1251,9 @@
     document.getElementById('type-filter').addEventListener('change', filterBooks);
     document.getElementById('sort-select').addEventListener('change', filterBooks);
 
-    // 網頁啟動時自動刷新登入憑證並載入書單（每 30 秒背景更新一次新訊息紅點狀態）
+    // 啟動初始化
     (async function init() {
+      populateDepartmentSelects();
       renderNav();
       if (currentUser?.refreshToken) {
         await refreshFirebaseToken();
