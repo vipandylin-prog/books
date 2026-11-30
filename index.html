@@ -19,12 +19,12 @@
     
     /* 導覽列 */
     nav { background: var(--primary); color: #fff; padding: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
     .nav-title { font-size: 1.25rem; font-weight: 700; }
     
     /* 按鈕與輸入框 */
-    button { cursor: pointer; border: none; border-radius: 6px; padding: 0.5rem 0.9rem; font-size: 0.88rem; font-weight: 600; transition: 0.2s; }
+    button { cursor: pointer; border: none; border-radius: 6px; padding: 0.5rem 0.85rem; font-size: 0.86rem; font-weight: 600; transition: 0.2s; position: relative; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-white { background: #fff; color: var(--primary); }
     .btn-white:hover { background: #eef2ff; }
@@ -38,18 +38,31 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-lock { background: #f1f5f9; border: 1px dashed #94a3b8; color: #475569; font-size: 0.85rem; }
     .btn-lock:hover { background: #e2e8f0; color: var(--primary); border-color: var(--primary); }
-    .btn-danger { background: #fee2e2; color: #dc2626; font-size: 0.82rem; padding: 0.4rem 0.7rem; }
+    .btn-danger { background: #fee2e2; color: #dc2626; font-size: 0.82rem; padding: 0.4rem 0.65rem; }
     
-    input, select { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    input, select { width: 100%; padding: 0.58rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
     input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
-    /* 搜尋與排序區塊 */
-    .filter-box { background: var(--card-bg); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin: 1.5rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr 1.1fr; gap: 0.75rem; }
-    @media (max-width: 900px) { .filter-box { grid-template-columns: 1fr 1fr; } }
+    /* 1. 個人管理分頁列 */
+    .tabs-bar { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .tab-btn { background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 0.55rem 1rem; border-radius: 99px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-badge { background: rgba(0,0,0,0.08); padding: 0.1rem 0.5rem; border-radius: 99px; font-size: 0.78rem; }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: #fff; }
+
+    /* 4. 未讀訊息紅點 */
+    .unread-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; }
+    .btn-unread-badge { position: absolute; top: -6px; right: -6px; background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+    /* 搜尋、校區與排序區塊 */
+    .filter-box { background: var(--card-bg); padding: 1.15rem; border-radius: 10px; border: 1px solid var(--border); margin: 1rem 0 1.5rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr 0.95fr 1.15fr; gap: 0.65rem; }
+    @media (max-width: 980px) { .filter-box { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.25rem; padding-bottom: 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 1.25rem; padding-bottom: 3rem; }
     .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
     
     /* 封面圖片區 */
@@ -57,8 +70,9 @@
     .cover-img { width: 100%; height: 100%; object-fit: cover; }
     .cover-placeholder { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 0.85rem; gap: 0.35rem; }
     .reserved-banner { position: absolute; top: 10px; right: 10px; background: rgba(217, 119, 6, 0.95); color: #fff; padding: 0.25rem 0.65rem; border-radius: 99px; font-size: 0.78rem; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+    .campus-banner { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.78); color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(2px); }
     
-    .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
     .dept-tag { font-size: 0.8rem; font-weight: 600; color: var(--primary); }
     .badge { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 600; }
@@ -72,7 +86,7 @@
     
     .card-footer { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .price { font-size: 1.1rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
-    .action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
 
     /* 圖片上傳預覽 */
     .preview-box { margin-top: 0.5rem; width: 100%; height: 150px; border: 1px dashed var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fafc; }
@@ -107,10 +121,22 @@
   </nav>
 
   <main class="container">
-    <!-- 搜尋篩選與排序列 -->
+    <!-- 1. 個人管理分頁列（登入後顯示） -->
+    <section id="tabs-bar" class="tabs-bar hidden"></section>
+
+    <!-- 2. 搜尋篩選、校區與排序列 -->
     <section class="filter-box">
       <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或授課教授..." />
-      <select id="dept-filter">
+      <select id="campus-filter" aria-label="校區篩選">
+        <option value="">📍 所有面交校區</option>
+        <option value="建工校區">建工校區</option>
+        <option value="第一校區">第一校區</option>
+        <option value="楠梓校區">楠梓校區</option>
+        <option value="燕巢校區">燕巢校區</option>
+        <option value="旗津校區">旗津校區</option>
+        <option value="不限校區">不限校區</option>
+      </select>
+      <select id="dept-filter" aria-label="系所篩選">
         <option value="">所有系所 / 分類</option>
         <option value="通識課程">通識課程</option>
         <option value="資訊工程學系">資訊工程學系</option>
@@ -119,15 +145,15 @@
         <option value="企業管理學系">企業管理學系</option>
         <option value="其他系所">其他系所</option>
       </select>
-      <select id="type-filter">
-        <option value="">全部交易類型</option>
+      <select id="type-filter" aria-label="交易類型篩選">
+        <option value="">全部類型</option>
         <option value="sell">出售</option>
         <option value="buy">徵求</option>
         <option value="free">免費贈送</option>
       </select>
       <select id="sort-select" aria-label="排序方式">
-        <option value="newest">🕒 刊登時間：由近到遠</option>
-        <option value="oldest">🕒 刊登時間：由遠到近</option>
+        <option value="newest">🕒 刊登：由近到遠</option>
+        <option value="oldest">🕒 刊登：由遠到近</option>
         <option value="price-asc">💰 價格：由低到高</option>
         <option value="price-desc">💰 價格：由高到低</option>
       </select>
@@ -208,6 +234,17 @@
         </select>
       </div>
       <div class="form-group">
+        <label>面交校區 *</label>
+        <select id="book-campus" required>
+          <option value="建工校區">建工校區</option>
+          <option value="第一校區">第一校區</option>
+          <option value="楠梓校區">楠梓校區</option>
+          <option value="燕巢校區">燕巢校區</option>
+          <option value="旗津校區">旗津校區</option>
+          <option value="不限校區">不限校區</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label>價格（新台幣，贈送請填 0）*</label>
         <input type="number" id="book-price" min="0" value="300" required />
       </div>
@@ -224,9 +261,86 @@
       </div>
       <div class="form-group">
         <label>面交地點或備註（選填）</label>
-        <input type="text" id="book-note" placeholder="例如：建工校區圖書館前、平日中午可面交" />
+        <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
       </div>
       <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%;">確認上架</button>
+    </form>
+  </dialog>
+
+  <!-- 3. 編輯書籍資訊彈窗 -->
+  <dialog id="edit-dialog">
+    <div class="modal-header">
+      <h3>✏️ 編輯書籍資訊</h3>
+      <button class="btn-outline" onclick="document.getElementById('edit-dialog').close()">✕</button>
+    </div>
+    <form id="edit-form" onsubmit="saveEditBook(event)">
+      <input type="hidden" id="edit-book-id" />
+      <div class="form-group">
+        <label>交易類型 *</label>
+        <select id="edit-type" required>
+          <option value="sell">出售</option>
+          <option value="buy">徵求</option>
+          <option value="free">免費贈送</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>書名 *</label>
+        <input type="text" id="edit-title" required />
+      </div>
+      <div class="form-group">
+        <label>ISBN 書號</label>
+        <input type="text" id="edit-isbn" />
+      </div>
+      <div class="form-group">
+        <label>適用課程名稱 *</label>
+        <input type="text" id="edit-course" required />
+      </div>
+      <div class="form-group">
+        <label>授課教授</label>
+        <input type="text" id="edit-prof" />
+      </div>
+      <div class="form-group">
+        <label>系所分類 *</label>
+        <select id="edit-dept" required>
+          <option value="通識課程">通識課程</option>
+          <option value="資訊工程學系">資訊工程學系</option>
+          <option value="電機工程學系">電機工程學系</option>
+          <option value="資訊管理學系">資訊管理學系</option>
+          <option value="企業管理學系">企業管理學系</option>
+          <option value="其他系所">其他系所</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>面交校區 *</label>
+        <select id="edit-campus" required>
+          <option value="建工校區">建工校區</option>
+          <option value="第一校區">第一校區</option>
+          <option value="楠梓校區">楠梓校區</option>
+          <option value="燕巢校區">燕巢校區</option>
+          <option value="旗津校區">旗津校區</option>
+          <option value="不限校區">不限校區</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>價格（新台幣，贈送請填 0）*</label>
+        <input type="number" id="edit-price" min="0" required />
+      </div>
+      <div class="form-group">
+        <label>書況說明</label>
+        <select id="edit-condition">
+          <option value="全新未拆（附封膜）">全新未拆（附封膜）</option>
+          <option value="近全新（僅翻閱，無任何畫記）">近全新（僅翻閱，無任何畫記）</option>
+          <option value="九成新（極少量鉛筆畫記，可擦除）">九成新（極少量鉛筆畫記，可擦除）</option>
+          <option value="八成新（有重點螢光筆 / 原子筆筆記）">八成新（有重點螢光筆 / 原子筆筆記）</option>
+          <option value="七成新（重點筆記豐富，適合考前衝刺）">七成新（重點筆記豐富，適合考前衝刺）</option>
+          <option value="六成新以下（封面微損或有使用痕跡，內頁完整）">六成新以下（封面微損或有使用痕跡，內頁完整）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>面交地點或備註</label>
+        <input type="text" id="edit-note" />
+      </div>
+      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%;">儲存修改</button>
     </form>
   </dialog>
 
@@ -259,8 +373,31 @@
 
     let currentUser = JSON.parse(localStorage.getItem('campus_book_user') || 'null');
     let allBooks = [];
+    let currentTab = 'all'; // 'all' | 'my-posts' | 'my-reservations'
     let activeChatBook = null;
     let chatPollTimer = null;
+
+    // 4. 未讀訊息已讀紀錄（儲存在 localStorage）
+    function getReadMap() {
+      if (!currentUser) return {};
+      return JSON.parse(localStorage.getItem(`chat_read_${currentUser.uid}`) || '{}');
+    }
+
+    function markBookChatAsRead(bookId, timestamp = Date.now()) {
+      if (!currentUser) return;
+      const map = getReadMap();
+      map[bookId] = Math.max(map[bookId] || 0, timestamp);
+      localStorage.setItem(`chat_read_${currentUser.uid}`, JSON.stringify(map));
+    }
+
+    function hasUnreadMessage(book) {
+      if (!currentUser || book.status !== 'reserved') return false;
+      const isParticipant = currentUser.uid === book.ownerId || currentUser.uid === book.buyerId;
+      if (!isParticipant) return false;
+      if (!book.lastMsgAt || book.lastMsgSender === currentUser.uid) return false;
+      const lastRead = getReadMap()[book.id] || 0;
+      return book.lastMsgAt > lastRead;
+    }
 
     // Token 自動續期機制
     async function refreshFirebaseToken() {
@@ -344,7 +481,7 @@
     }
 
     // ==========================================
-    // 3. 身份驗證（學校信箱 .edu.tw 登入 / 註冊）
+    // 3. 身份驗證與個人管理分頁列
     // ==========================================
     function renderNav() {
       const nav = document.getElementById('nav-actions');
@@ -359,6 +496,44 @@
           <button class="btn-white" onclick="openLogin()">登入 / 註冊</button>
         `;
       }
+      renderTabs();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabs-bar');
+      if (!currentUser) {
+        bar.classList.add('hidden');
+        currentTab = 'all';
+        return;
+      }
+      bar.classList.remove('hidden');
+
+      const myPosts = allBooks.filter(b => b.ownerId === currentUser.uid);
+      const myPostsReservedCount = myPosts.filter(b => b.status === 'reserved').length;
+      const myPostsUnread = myPosts.some(b => hasUnreadMessage(b));
+
+      const myRes = allBooks.filter(b => b.status === 'reserved' && b.buyerId === currentUser.uid);
+      const myResUnread = myRes.some(b => hasUnreadMessage(b));
+
+      bar.innerHTML = `
+        <button class="tab-btn ${currentTab === 'all' ? 'active' : ''}" onclick="switchTab('all')">
+          📚 全部書單 <span class="tab-badge">${allBooks.length}</span>
+        </button>
+        <button class="tab-btn ${currentTab === 'my-posts' ? 'active' : ''}" onclick="switchTab('my-posts')">
+          🏷️ 我刊登的書 <span class="tab-badge">${myPosts.length}${myPostsReservedCount ? ` · ${myPostsReservedCount}本已預約` : ''}</span>
+          ${myPostsUnread ? '<span class="unread-dot" title="有新訊息"></span>' : ''}
+        </button>
+        <button class="tab-btn ${currentTab === 'my-reservations' ? 'active' : ''}" onclick="switchTab('my-reservations')">
+          📌 我預約的書 <span class="tab-badge">${myRes.length}</span>
+          ${myResUnread ? '<span class="unread-dot" title="有新訊息"></span>' : ''}
+        </button>
+      `;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderTabs();
+      filterBooks();
     }
 
     function openLogin() {
@@ -424,7 +599,7 @@
     }
 
     // ==========================================
-    // 4. 書籍讀取、上架、預約與下架（完全對齊 Firestore Rules）
+    // 4. 書籍讀取、上架、編輯、預約與下架
     // ==========================================
     async function loadBooks() {
       try {
@@ -443,6 +618,7 @@
               course: f.course?.stringValue || '',
               professor: f.professor?.stringValue || '',
               department: f.department?.stringValue || '其他系所',
+              campus: f.campus?.stringValue || '不限校區',
               price: Number(f.price?.integerValue || f.price?.doubleValue || 0),
               condition: f.condition?.stringValue || '',
               note: f.note?.stringValue || '',
@@ -452,10 +628,13 @@
               ownerEmail: f.ownerEmail?.stringValue || '',
               buyerId: f.buyerId?.stringValue || '',
               buyerEmail: f.buyerEmail?.stringValue || '',
+              lastMsgAt: Number(f.lastMsgAt?.integerValue || 0),
+              lastMsgSender: f.lastMsgSender?.stringValue || '',
               createdAt: Number(f.createdAt?.integerValue || 0)
             };
           }).filter(b => b.status === 'available' || b.status === 'reserved');
         }
+        renderTabs();
         filterBooks();
       } catch (err) {
         document.getElementById('books-grid').innerHTML = `<p style="color:red;">載入失敗：${escapeHtml(err.message)}</p>`;
@@ -486,6 +665,7 @@
             course: { stringValue: document.getElementById('book-course').value.trim() },
             professor: { stringValue: document.getElementById('book-prof').value.trim() },
             department: { stringValue: document.getElementById('book-dept').value },
+            campus: { stringValue: document.getElementById('book-campus').value },
             price: { integerValue: String(Number(document.getElementById('book-price').value)) },
             condition: { stringValue: document.getElementById('book-condition').value },
             note: { stringValue: document.getElementById('book-note').value.trim() },
@@ -495,6 +675,8 @@
             ownerEmail: { stringValue: currentUser.email },
             buyerId: { stringValue: "" },
             buyerEmail: { stringValue: "" },
+            lastMsgAt: { integerValue: "0" },
+            lastMsgSender: { stringValue: "" },
             createdAt: { integerValue: String(Date.now()) }
           }
         };
@@ -512,6 +694,68 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "確認上架";
+      }
+    }
+
+    // 3. 開啟與儲存編輯書籍資訊（符合 Rules 情境 A：賣家本人更新）
+    function openEditModal(bookId) {
+      const book = allBooks.find(b => b.id === bookId);
+      if (!book) return;
+
+      document.getElementById('edit-book-id').value = book.id;
+      document.getElementById('edit-type').value = book.type;
+      document.getElementById('edit-title').value = book.title;
+      document.getElementById('edit-isbn').value = book.isbn || '';
+      document.getElementById('edit-course').value = book.course;
+      document.getElementById('edit-prof').value = book.professor || '';
+      document.getElementById('edit-dept').value = book.department || '其他系所';
+      document.getElementById('edit-campus').value = book.campus || '不限校區';
+      document.getElementById('edit-price').value = book.price;
+      document.getElementById('edit-condition').value = book.condition || '八成新（有重點螢光筆 / 原子筆筆記）';
+      document.getElementById('edit-note').value = book.note || '';
+
+      document.getElementById('edit-dialog').showModal();
+    }
+
+    async function saveEditBook(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const bookId = document.getElementById('edit-book-id').value;
+      const btn = document.getElementById('btn-save-edit');
+      btn.disabled = true;
+      btn.textContent = "儲存中...";
+
+      try {
+        const fieldsToUpdate = ['type', 'title', 'isbn', 'course', 'professor', 'department', 'campus', 'price', 'condition', 'note'];
+        const query = fieldsToUpdate.map(f => `updateMask.fieldPaths=${f}`).join('&');
+
+        await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}?${query}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            fields: {
+              type: { stringValue: document.getElementById('edit-type').value },
+              title: { stringValue: document.getElementById('edit-title').value.trim() },
+              isbn: { stringValue: document.getElementById('edit-isbn').value.trim() },
+              course: { stringValue: document.getElementById('edit-course').value.trim() },
+              professor: { stringValue: document.getElementById('edit-prof').value.trim() },
+              department: { stringValue: document.getElementById('edit-dept').value },
+              campus: { stringValue: document.getElementById('edit-campus').value },
+              price: { integerValue: String(Number(document.getElementById('edit-price').value)) },
+              condition: { stringValue: document.getElementById('edit-condition').value },
+              note: { stringValue: document.getElementById('edit-note').value.trim() }
+            }
+          })
+        });
+
+        document.getElementById('edit-dialog').close();
+        alert("書籍資訊已更新！");
+        await loadBooks();
+      } catch (err) {
+        alert("更新失敗：" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "儲存修改";
       }
     }
 
@@ -617,12 +861,16 @@
     }
 
     // ==========================================
-    // 5. 站內一對一私密留言對話
+    // 5. 站內一對一私密留言對話（含未讀狀態同步）
     // ==========================================
     async function openChatModal(bookId) {
       if (!currentUser) return openLogin();
       activeChatBook = allBooks.find(b => b.id === bookId);
       if (!activeChatBook) return;
+
+      markBookChatAsRead(bookId, Date.now());
+      renderTabs();
+      filterBooks();
 
       const isOwner = currentUser.uid === activeChatBook.ownerId;
       document.getElementById('chat-book-title').textContent = `💬 ${activeChatBook.title}`;
@@ -660,6 +908,11 @@
           };
         }).sort((a, b) => a.createdAt - b.createdAt);
 
+        if (msgs.length) {
+          const latestTs = msgs[msgs.length - 1].createdAt;
+          markBookChatAsRead(activeChatBook.id, Math.max(latestTs, Date.now()));
+        }
+
         if (!msgs.length) {
           box.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 2rem; font-size: 0.88rem;">尚無對話紀錄，傳送第一則訊息開始約面交吧！</p>`;
           return;
@@ -685,18 +938,39 @@
     }
 
     async function postMessageToFirestore(bookId, text) {
+      const now = Date.now();
       const payload = {
         fields: {
           senderId: { stringValue: currentUser.uid },
           senderEmail: { stringValue: currentUser.email },
           text: { stringValue: text },
-          createdAt: { integerValue: String(Date.now()) }
+          createdAt: { integerValue: String(now) }
         }
       };
       await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages`, {
         method: 'POST',
         body: JSON.stringify(payload)
       });
+
+      markBookChatAsRead(bookId, now);
+
+      // 同步更新書籍的最新訊息時間戳記（供紅點提醒使用，不影響主流程）
+      try {
+        await firestoreFetch(
+          `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
+          {
+            method: 'PATCH',
+            body: JSON.stringify({
+              fields: {
+                lastMsgAt: { integerValue: String(now) },
+                lastMsgSender: { stringValue: currentUser.uid }
+              }
+            })
+          }
+        );
+      } catch {
+        // 若規則限制僅允許更新特定欄位，靜默略過即可
+      }
     }
 
     async function sendChatMessage(e) {
@@ -736,7 +1010,12 @@
     function renderBooks(books) {
       const grid = document.getElementById('books-grid');
       if (!books.length) {
-        grid.innerHTML = '<p style="color: var(--muted);">目前沒有符合條件的書籍。</p>';
+        const emptyHints = {
+          'all': '目前沒有符合條件的書籍。',
+          'my-posts': '你目前還沒有刊登任何書籍，點擊右上角「+ 刊登書籍」開始吧！',
+          'my-reservations': '你目前還沒有預約任何書籍。'
+        };
+        grid.innerHTML = `<p style="color: var(--muted);">${emptyHints[currentTab] || emptyHints.all}</p>`;
         return;
       }
 
@@ -753,6 +1032,7 @@
         const isOwner = isLoggedIn && currentUser.uid === b.ownerId;
         const isMyReservation = isLoggedIn && b.status === 'reserved' && currentUser.uid === b.buyerId;
         const isReservedByOther = b.status === 'reserved' && !isOwner && !isMyReservation;
+        const unread = hasUnreadMessage(b);
 
         const coverHtml = b.imageData
           ? `<img class="cover-img" src="${b.imageData}" alt="${escapeHtml(b.title)}" loading="lazy" />`
@@ -762,6 +1042,10 @@
           ? `<span class="reserved-banner">⏳ 已預約保留中</span>`
           : '';
 
+        const campusBanner = b.campus
+          ? `<span class="campus-banner">📍 ${escapeHtml(b.campus)}</span>`
+          : '';
+
         let statusNoticeHtml = '';
         if (isOwner && b.status === 'reserved') {
           statusNoticeHtml = `<div class="reserved-info">🔔 已被 <strong>${escapeHtml(b.buyerEmail)}</strong> 預約，請點下方「站內聯絡」約面交</div>`;
@@ -769,18 +1053,21 @@
           statusNoticeHtml = `<div class="reserved-info">✅ 你已成功預約此書，請點下方「站內聯絡」與賣家約面交</div>`;
         }
 
+        const unreadBadgeHtml = unread ? `<span class="btn-unread-badge">新訊息</span>` : '';
+
         let actionsHtml = '';
         if (!isLoggedIn) {
           actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 登入預約與聯絡賣家</button>`;
         } else if (isOwner) {
           actionsHtml = `
-            ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡</button>` : ''}
+            ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡${unreadBadgeHtml}</button>` : ''}
+            <button class="btn-outline" onclick="openEditModal('${b.id}')">✏️ 編輯</button>
             ${b.status === 'reserved' ? `<button class="btn-outline" onclick="resetBookStatus('${b.id}')">釋出</button>` : ''}
             <button class="btn-danger" onclick="takeDownBook('${b.id}')">下架</button>
           `;
         } else if (isMyReservation) {
           actionsHtml = `
-            <button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡賣家</button>
+            <button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡賣家${unreadBadgeHtml}</button>
             <button class="btn-warning" onclick="cancelReservation('${b.id}')">取消預約</button>
           `;
         } else if (isReservedByOther) {
@@ -794,6 +1081,7 @@
             <div class="cover-wrapper">
               ${coverHtml}
               ${reservedBanner}
+              ${campusBanner}
             </div>
             <div class="card-body">
               <div>
@@ -805,7 +1093,7 @@
                 ${b.isbn ? `<p class="book-meta" style="font-family:monospace;font-size:0.78rem;">🔢 ISBN：${escapeHtml(b.isbn)}</p>` : ''}
                 <p class="book-meta">📖 課程：${escapeHtml(b.course)} ${b.professor ? `(${escapeHtml(b.professor)})` : ''}</p>
                 <p class="book-meta">✨ 書況：${escapeHtml(b.condition || '未註明')}</p>
-                ${b.note ? `<p class="book-meta">📍 備註：${escapeHtml(b.note)}</p>` : ''}
+                ${b.note ? `<p class="book-meta">📝 備註：${escapeHtml(b.note)}</p>` : ''}
                 <p class="book-time">🕒 刊登時間：${formatDateTime(b.createdAt)}</p>
                 ${statusNoticeHtml}
               </div>
@@ -822,20 +1110,26 @@
     function filterBooks() {
       const kw = document.getElementById('search-input').value.toLowerCase().trim();
       const cleanKw = kw.replace(/-/g, '');
+      const campus = document.getElementById('campus-filter').value;
       const dept = document.getElementById('dept-filter').value;
       const type = document.getElementById('type-filter').value;
       const sortMode = document.getElementById('sort-select').value;
 
       const filtered = allBooks.filter(b => {
+        // 1. 個人管理分頁過濾
+        if (currentTab === 'my-posts' && (!currentUser || b.ownerId !== currentUser.uid)) return false;
+        if (currentTab === 'my-reservations' && (!currentUser || b.status !== 'reserved' || b.buyerId !== currentUser.uid)) return false;
+
+        // 2. 關鍵字、校區、系所、類型過濾
         const cleanIsbn = (b.isbn || '').toLowerCase().replace(/-/g, '');
         const matchKw = b.title.toLowerCase().includes(kw) ||
                         b.course.toLowerCase().includes(kw) ||
                         (b.professor && b.professor.toLowerCase().includes(kw)) ||
                         (cleanKw && cleanIsbn.includes(cleanKw));
-        return matchKw && (!dept || b.department === dept) && (!type || b.type === type);
+        const matchCampus = !campus || b.campus === campus;
+        return matchKw && matchCampus && (!dept || b.department === dept) && (!type || b.type === type);
       });
 
-      // 依選擇的排序方式排列
       filtered.sort((a, b) => {
         if (sortMode === 'oldest') return a.createdAt - b.createdAt;
         if (sortMode === 'price-asc') {
@@ -848,7 +1142,6 @@
           const pb = b.type === 'free' ? 0 : b.price;
           return pb - pa;
         }
-        // 預設 newest：刊登時間由近到遠
         return b.createdAt - a.createdAt;
       });
 
@@ -860,11 +1153,12 @@
     }
 
     document.getElementById('search-input').addEventListener('input', filterBooks);
+    document.getElementById('campus-filter').addEventListener('change', filterBooks);
     document.getElementById('dept-filter').addEventListener('change', filterBooks);
     document.getElementById('type-filter').addEventListener('change', filterBooks);
     document.getElementById('sort-select').addEventListener('change', filterBooks);
 
-    // 網頁啟動時先自動刷新登入憑證，避免 Token 過期報錯
+    // 網頁啟動時自動刷新登入憑證並載入書單（每 30 秒背景更新一次新訊息紅點狀態）
     (async function init() {
       renderNav();
       if (currentUser?.refreshToken) {
@@ -872,6 +1166,9 @@
         renderNav();
       }
       await loadBooks();
+      setInterval(() => {
+        if (currentUser && !activeChatBook) loadBooks();
+      }, 30000);
     })();
   </script>
 </body>
