@@ -43,9 +43,10 @@
     input, select { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; background: #fff; }
     input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
-    /* 搜尋區塊 */
-    .filter-box { background: var(--card-bg); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin: 1.5rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.75rem; }
-    @media (max-width: 768px) { .filter-box { grid-template-columns: 1fr; } }
+    /* 搜尋與排序區塊 */
+    .filter-box { background: var(--card-bg); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin: 1.5rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr 1.1fr; gap: 0.75rem; }
+    @media (max-width: 900px) { .filter-box { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.25rem; padding-bottom: 3rem; }
@@ -66,6 +67,7 @@
     .badge-free { background: #e0f2fe; color: #0369a1; }
     .book-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
     .book-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .book-time { font-size: 0.78rem; color: #94a3b8; margin-top: 0.35rem; }
     .reserved-info { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 0.82rem; padding: 0.45rem 0.65rem; border-radius: 6px; margin-top: 0.5rem; }
     
     .card-footer { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -105,7 +107,7 @@
   </nav>
 
   <main class="container">
-    <!-- 搜尋篩選列 -->
+    <!-- 搜尋篩選與排序列 -->
     <section class="filter-box">
       <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或授課教授..." />
       <select id="dept-filter">
@@ -122,6 +124,12 @@
         <option value="sell">出售</option>
         <option value="buy">徵求</option>
         <option value="free">免費贈送</option>
+      </select>
+      <select id="sort-select" aria-label="排序方式">
+        <option value="newest">🕒 刊登時間：由近到遠</option>
+        <option value="oldest">🕒 刊登時間：由遠到近</option>
+        <option value="price-asc">💰 價格：由低到高</option>
+        <option value="price-desc">💰 價格：由高到低</option>
       </select>
     </section>
 
@@ -447,7 +455,6 @@
               createdAt: Number(f.createdAt?.integerValue || 0)
             };
           }).filter(b => b.status === 'available' || b.status === 'reserved');
-          allBooks.sort((a, b) => b.createdAt - a.createdAt);
         }
         filterBooks();
       } catch (err) {
@@ -508,7 +515,6 @@
       }
     }
 
-    // 買家一鍵預約（符合 Rules 情境 B，預約後才解鎖一對一私密對話）
     async function reserveBook(bookId) {
       if (!currentUser) return openLogin();
       const book = allBooks.find(b => b.id === bookId);
@@ -540,7 +546,6 @@
       }
     }
 
-    // 原預約買家取消預約（符合 Rules 情境 C）
     async function cancelReservation(bookId) {
       if (!currentUser) return;
       if (!confirm("確定要取消預約嗎？取消後其他同學將可以重新預約此書。")) return;
@@ -567,7 +572,6 @@
       }
     }
 
-    // 賣家重新開放預約（符合 Rules 情境 A）
     async function resetBookStatus(bookId) {
       if (!currentUser) return;
       if (!confirm("確定要取消買家保留，將書籍重新開放給所有人預約嗎？")) return;
@@ -720,8 +724,15 @@
     }
 
     // ==========================================
-    // 6. 搜尋篩選與畫面渲染
+    // 6. 搜尋篩選、排序與畫面渲染
     // ==========================================
+    function formatDateTime(ts) {
+      if (!ts) return '未知時間';
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
     function renderBooks(books) {
       const grid = document.getElementById('books-grid');
       if (!books.length) {
@@ -795,6 +806,7 @@
                 <p class="book-meta">📖 課程：${escapeHtml(b.course)} ${b.professor ? `(${escapeHtml(b.professor)})` : ''}</p>
                 <p class="book-meta">✨ 書況：${escapeHtml(b.condition || '未註明')}</p>
                 ${b.note ? `<p class="book-meta">📍 備註：${escapeHtml(b.note)}</p>` : ''}
+                <p class="book-time">🕒 刊登時間：${formatDateTime(b.createdAt)}</p>
                 ${statusNoticeHtml}
               </div>
               <div class="card-footer">
@@ -812,6 +824,7 @@
       const cleanKw = kw.replace(/-/g, '');
       const dept = document.getElementById('dept-filter').value;
       const type = document.getElementById('type-filter').value;
+      const sortMode = document.getElementById('sort-select').value;
 
       const filtered = allBooks.filter(b => {
         const cleanIsbn = (b.isbn || '').toLowerCase().replace(/-/g, '');
@@ -821,6 +834,24 @@
                         (cleanKw && cleanIsbn.includes(cleanKw));
         return matchKw && (!dept || b.department === dept) && (!type || b.type === type);
       });
+
+      // 依選擇的排序方式排列
+      filtered.sort((a, b) => {
+        if (sortMode === 'oldest') return a.createdAt - b.createdAt;
+        if (sortMode === 'price-asc') {
+          const pa = a.type === 'free' ? 0 : a.price;
+          const pb = b.type === 'free' ? 0 : b.price;
+          return pa - pb;
+        }
+        if (sortMode === 'price-desc') {
+          const pa = a.type === 'free' ? 0 : a.price;
+          const pb = b.type === 'free' ? 0 : b.price;
+          return pb - pa;
+        }
+        // 預設 newest：刊登時間由近到遠
+        return b.createdAt - a.createdAt;
+      });
+
       renderBooks(filtered);
     }
 
@@ -831,6 +862,7 @@
     document.getElementById('search-input').addEventListener('input', filterBooks);
     document.getElementById('dept-filter').addEventListener('change', filterBooks);
     document.getElementById('type-filter').addEventListener('change', filterBooks);
+    document.getElementById('sort-select').addEventListener('change', filterBooks);
 
     // 網頁啟動時先自動刷新登入憑證，避免 Token 過期報錯
     (async function init() {
