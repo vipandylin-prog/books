@@ -40,6 +40,10 @@
     .btn-lock:hover { background: #e2e8f0; color: var(--primary); border-color: var(--primary); }
     .btn-danger { background: #fee2e2; color: #dc2626; font-size: 0.82rem; padding: 0.4rem 0.65rem; }
     
+    /* Google 登入按鈕樣式 */
+    .btn-google { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.65rem 1rem; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .btn-google:hover { background: #f8fafc; border-color: #94a3b8; }
+
     input, select { width: 100%; padding: 0.58rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
     input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
@@ -107,7 +111,6 @@
     .form-group { margin-bottom: 0.85rem; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
     .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
-    .btn-row { display: flex; gap: 0.5rem; margin-top: 1rem; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -157,25 +160,27 @@
     </section>
   </main>
 
-  <!-- 登入 / 註冊彈窗 -->
+  <!-- 高科大 Google 帳號登入彈窗 -->
   <dialog id="login-dialog">
     <div class="modal-header">
-      <h3>學生帳號登入 / 註冊</h3>
+      <h3>高科大單一簽入驗證</h3>
       <button class="btn-outline" onclick="document.getElementById('login-dialog').close()">✕</button>
     </div>
-    <p class="hint" style="margin-bottom: 1rem;">為保護同學隱私，須登入大專院校信箱 (.edu.tw) 後才能預約書籍與開啟一對一私密對話。</p>
-    <div class="form-group">
-      <label>學校信箱 (.edu.tw)</label>
-      <input type="email" id="auth-email" placeholder="例如：s1101234@nkust.edu.tw" />
+    <p style="font-size: 0.92rem; color: var(--text); margin-bottom: 0.75rem;">
+      為確保交易安全並杜絕校外廣告，本平台限使用國立高雄科技大學學校信箱（<strong>@nkust.edu.tw</strong>）登入。
+    </p>
+    <div style="background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; padding: 0.75rem; border-radius: 8px; font-size: 0.84rem; margin-bottom: 1.25rem;">
+      💡 點擊下方按鈕後，請在 Google 帳戶清單中選擇 <strong>「學號@nkust.edu.tw」</strong> 帳號（若選到一般 @gmail.com 將無法登入）。
     </div>
-    <div class="form-group">
-      <label>密碼（至少 6 位數）</label>
-      <input type="password" id="auth-password" placeholder="請輸入密碼" />
-    </div>
-    <div class="btn-row">
-      <button id="btn-login" class="btn-primary" style="flex: 1;" onclick="handleAuth('login')">登入</button>
-      <button id="btn-register" class="btn-outline" style="flex: 1;" onclick="handleAuth('register')">註冊新帳號</button>
-    </div>
+    <button type="button" class="btn-google" style="width: 100%;" onclick="startGoogleLogin()">
+      <svg width="20" height="20" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      <span>使用高科大 Google 帳戶登入 (@nkust.edu.tw)</span>
+    </button>
   </dialog>
 
   <!-- 刊登書籍彈窗 -->
@@ -466,17 +471,87 @@
     }
 
     // ==========================================
-    // 1. Firebase 專案設定（純原生 REST API，零外部套件）
+    // 1. Firebase 與 Google 登入設定（純原生，零外部套件）
     // ==========================================
     const API_KEY = "AIzaSyDBIPy_zFtZYvUaykEWhIoJQZ5MhqjBbgE";
     const PROJECT_ID = "books-be49f";
     const FIRESTORE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+    const GOOGLE_CLIENT_ID = "650494434607-27c9ml1unv0msqnub75ev61plgbcem1e.apps.googleusercontent.com";
 
     let currentUser = JSON.parse(localStorage.getItem('campus_book_user') || 'null');
+    if (currentUser && !currentUser.email?.toLowerCase().endsWith('@nkust.edu.tw')) {
+      currentUser = null;
+      localStorage.removeItem('campus_book_user');
+    }
+
     let allBooks = [];
     let currentTab = 'all';
     let activeChatBook = null;
     let chatPollTimer = null;
+
+    // 啟動 Google OAuth 2.0 登入流程（提示選擇 @nkust.edu.tw 帳號）
+    function startGoogleLogin() {
+      const redirectUri = window.location.origin + window.location.pathname;
+      const nonce = Math.random().toString(36).substring(2) + Date.now().toString(36);
+      sessionStorage.setItem('google_oauth_nonce', nonce);
+
+      const params = new URLSearchParams({
+        client_id: GOOGLE_CLIENT_ID,
+        redirect_uri: redirectUri,
+        response_type: 'id_token',
+        scope: 'openid email profile',
+        prompt: 'select_account',
+        hd: 'nkust.edu.tw',
+        nonce: nonce
+      });
+
+      window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+    }
+
+    // 處理從 Google 帳號選擇頁跳轉回來時的網址 Token
+    async function handleGoogleOAuthCallback() {
+      const hash = window.location.hash;
+      if (!hash || !hash.includes('id_token=')) return;
+
+      const params = new URLSearchParams(hash.substring(1));
+      const googleIdToken = params.get('id_token');
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+
+      if (!googleIdToken) return;
+
+      try {
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${API_KEY}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            postBody: `id_token=${encodeURIComponent(googleIdToken)}&providerId=google.com`,
+            requestUri: window.location.origin + window.location.pathname,
+            returnIdpCredential: true,
+            returnSecureToken: true
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Google 登入驗證失敗");
+
+        const email = (data.email || '').toLowerCase();
+        if (!email.endsWith('@nkust.edu.tw')) {
+          alert(`❌ 登入失敗：你選擇的是「${data.email}」。\n本平台僅限高科大 @nkust.edu.tw 學校信箱使用，請重新點擊登入並選擇學校帳號！`);
+          return;
+        }
+
+        currentUser = {
+          uid: data.localId,
+          email: data.email,
+          displayName: data.displayName || '',
+          idToken: data.idToken,
+          refreshToken: data.refreshToken
+        };
+        localStorage.setItem('campus_book_user', JSON.stringify(currentUser));
+      } catch (err) {
+        alert("Google 登入發生錯誤：" + err.message);
+      }
+    }
 
     function getReadMap() {
       if (!currentUser) return {};
@@ -580,19 +655,22 @@
     }
 
     // ==========================================
-    // 3. 身份驗證與個人管理分頁列
+    // 3. 導覽列與個人管理分頁列
     // ==========================================
     function renderNav() {
       const nav = document.getElementById('nav-actions');
       if (currentUser) {
+        const userLabel = currentUser.displayName
+          ? `${escapeHtml(currentUser.displayName)} (${escapeHtml(currentUser.email)})`
+          : escapeHtml(currentUser.email);
         nav.innerHTML = `
-          <span style="font-size: 0.85rem; margin-right: 0.5rem;">${escapeHtml(currentUser.email)}</span>
+          <span style="font-size: 0.85rem; margin-right: 0.5rem;">${userLabel}</span>
           <button class="btn-white" onclick="openPostModal()">+ 刊登書籍</button>
           <button class="btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4);" onclick="logout()">登出</button>
         `;
       } else {
         nav.innerHTML = `
-          <button class="btn-white" onclick="openLogin()">登入 / 註冊</button>
+          <button class="btn-white" onclick="openLogin()">高科大 Google 登入</button>
         `;
       }
       renderTabs();
@@ -645,48 +723,6 @@
       box.classList.add('hidden');
       box.innerHTML = '';
       document.getElementById('post-dialog').showModal();
-    }
-
-    async function handleAuth(mode) {
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-
-      if (mode === 'register' && !email.endsWith('.edu.tw')) {
-        alert("請使用台灣大專院校信箱 (.edu.tw) 註冊！");
-        return;
-      }
-
-      const endpoint = mode === 'register' ? 'signUp' : 'signInWithPassword';
-      const btn = document.getElementById(mode === 'register' ? 'btn-register' : 'btn-login');
-      const origText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = '處理中...';
-
-      try {
-        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${endpoint}?key=${API_KEY}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password, returnSecureToken: true })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "帳號或密碼錯誤");
-
-        currentUser = {
-          uid: data.localId,
-          email: data.email,
-          idToken: data.idToken,
-          refreshToken: data.refreshToken
-        };
-        localStorage.setItem('campus_book_user', JSON.stringify(currentUser));
-        document.getElementById('login-dialog').close();
-        renderNav();
-        filterBooks();
-      } catch (err) {
-        alert((mode === 'register' ? '註冊失敗：' : '登入失敗：') + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origText;
-      }
     }
 
     function logout() {
@@ -742,7 +778,7 @@
 
     async function submitBook(e) {
       e.preventDefault();
-      if (!currentUser) return alert("請先登入！");
+      if (!currentUser) return alert("請先登入高科大 Google 帳號！");
 
       const btn = document.getElementById('btn-submit-book');
       btn.disabled = true;
@@ -1152,7 +1188,7 @@
 
         let actionsHtml = '';
         if (!isLoggedIn) {
-          actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 登入預約與聯絡賣家</button>`;
+          actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 高科大 Google 登入預約與聯絡</button>`;
         } else if (isOwner) {
           actionsHtml = `
             ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡${unreadBadgeHtml}</button>` : ''}
@@ -1254,6 +1290,7 @@
     // 啟動初始化
     (async function init() {
       populateDepartmentSelects();
+      await handleGoogleOAuthCallback();
       renderNav();
       if (currentUser?.refreshToken) {
         await refreshFirebaseToken();
