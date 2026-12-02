@@ -62,6 +62,7 @@
     .side-item.active-sell { background: #dcfce7; color: #15803d; border-color: #86efac; }
     .side-item.active-buy { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
     .side-item.active-free { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .side-right { display: inline-flex; align-items: center; gap: 0.4rem; }
     .side-count { font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 99px; background: rgba(0,0,0,0.06); font-weight: 700; }
 
     @media (max-width: 860px) {
@@ -84,7 +85,7 @@
     .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: #fff; }
 
     /* 未讀訊息紅點 */
-    .unread-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; }
+    .unread-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; flex-shrink: 0; }
     .btn-unread-badge { position: absolute; top: -6px; right: -6px; background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
@@ -158,15 +159,24 @@
       <div id="side-menu" class="side-menu">
         <button type="button" class="side-item active-sell" data-type="sell" onclick="switchZone('sell')">
           <span>🏷️ 出售專區</span>
-          <span class="side-count" id="count-sell">0</span>
+          <span class="side-right">
+            <span class="unread-dot hidden" id="dot-sell" title="本區有新訊息"></span>
+            <span class="side-count" id="count-sell">0</span>
+          </span>
         </button>
         <button type="button" class="side-item" data-type="buy" onclick="switchZone('buy')">
           <span>🙋 徵求專區</span>
-          <span class="side-count" id="count-buy">0</span>
+          <span class="side-right">
+            <span class="unread-dot hidden" id="dot-buy" title="本區有新訊息"></span>
+            <span class="side-count" id="count-buy">0</span>
+          </span>
         </button>
         <button type="button" class="side-item" data-type="free" onclick="switchZone('free')">
           <span>🎁 免費贈送</span>
-          <span class="side-count" id="count-free">0</span>
+          <span class="side-right">
+            <span class="unread-dot hidden" id="dot-free" title="本區有新訊息"></span>
+            <span class="side-count" id="count-free">0</span>
+          </span>
         </button>
       </div>
     </aside>
@@ -518,7 +528,7 @@
     }
 
     // ==========================================
-    // 1. Firebase 與 Google 登入設定
+    // 1. Firebase 與 Google 登入設定（純原生，零外部套件）
     // ==========================================
     const API_KEY = "AIzaSyDBIPy_zFtZYvUaykEWhIoJQZ5MhqjBbgE";
     const PROJECT_ID = "books-be49f";
@@ -722,9 +732,13 @@
     // 3. 左側專區切換、導覽列與個人管理分頁列
     // ==========================================
     function renderSideMenu() {
-      document.getElementById('count-sell').textContent = allBooks.filter(b => b.type === 'sell').length;
-      document.getElementById('count-buy').textContent = allBooks.filter(b => b.type === 'buy').length;
-      document.getElementById('count-free').textContent = allBooks.filter(b => b.type === 'free').length;
+      ['sell', 'buy', 'free'].forEach(t => {
+        const zoneList = allBooks.filter(b => b.type === t);
+        document.getElementById(`count-${t}`).textContent = zoneList.length;
+
+        const hasUnread = Boolean(currentUser) && zoneList.some(b => hasUnreadMessage(b));
+        document.getElementById(`dot-${t}`).classList.toggle('hidden', !hasUnread);
+      });
 
       document.querySelectorAll('.side-item').forEach(btn => {
         const t = btn.dataset.type;
@@ -784,10 +798,10 @@
       const zoneBooks = allBooks.filter(b => b.type === currentZone);
       const myPosts = zoneBooks.filter(b => b.ownerId === currentUser.uid);
       const myPostsReservedCount = myPosts.filter(b => b.status === 'reserved').length;
-      const myPostsUnread = allBooks.filter(b => b.ownerId === currentUser.uid).some(b => hasUnreadMessage(b));
+      const myPostsUnread = myPosts.some(b => hasUnreadMessage(b));
 
       const myRes = zoneBooks.filter(b => b.status === 'reserved' && b.buyerId === currentUser.uid);
-      const myResUnread = allBooks.filter(b => b.status === 'reserved' && b.buyerId === currentUser.uid).some(b => hasUnreadMessage(b));
+      const myResUnread = myRes.some(b => hasUnreadMessage(b));
 
       bar.innerHTML = `
         <button class="tab-btn ${currentTab === 'all' ? 'active' : ''}" onclick="switchTab('all')">
@@ -1128,6 +1142,7 @@
       if (!activeChatBook) return;
 
       markBookChatAsRead(bookId, Date.now());
+      renderSideMenu();
       renderTabs();
       filterBooks();
 
@@ -1170,6 +1185,8 @@
         if (msgs.length) {
           const latestTs = msgs[msgs.length - 1].createdAt;
           markBookChatAsRead(activeChatBook.id, Math.max(latestTs, Date.now()));
+          renderSideMenu();
+          renderTabs();
         }
 
         if (!msgs.length) {
