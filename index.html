@@ -224,7 +224,7 @@
       <button class="btn-outline" onclick="document.getElementById('login-dialog').close()">✕</button>
     </div>
     <p style="font-size: 0.92rem; color: var(--text); margin-bottom: 0.75rem;">
-      本平台限使用國立高雄科技大學學校信箱（<strong>@nkust.edu.tw</strong>）登入。
+      為確保交易安全並杜絕校外廣告，本平台限使用國立高雄科技大學學校信箱（<strong>@nkust.edu.tw</strong>）登入。
     </p>
     <div style="background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; padding: 0.75rem; border-radius: 8px; font-size: 0.84rem; margin-bottom: 1.25rem;">
       💡 點擊下方按鈕後，請在 Google 帳戶清單中選擇 <strong>「學號@nkust.edu.tw」</strong> 帳號（若選到一般 @gmail.com 將無法登入）。
@@ -681,7 +681,9 @@
         if (ok) return firestoreFetch(url, options, false);
       }
 
-      const data = await res.json();
+      // DELETE 成功時若無內容直接回傳空物件
+      const text = await res.text();
+      const data = text ? JSON.parse(text) : {};
       if (!res.ok) throw new Error(data.error?.message || '操作失敗');
       return data;
     }
@@ -1063,26 +1065,60 @@
       }
     }
 
+    // 新增：刪除該書籍底下所有的站內對話紀錄
+    async function clearBookMessages(bookId) {
+      try {
+        const data = await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages?pageSize=200`);
+        const docs = data.documents || [];
+        
+        await Promise.all(
+          docs.map(doc => {
+            const msgId = doc.name.split('/').pop();
+            return firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages/${msgId}`, {
+              method: 'DELETE'
+            });
+          })
+        );
+
+        if (currentUser) {
+          const map = getReadMap();
+          delete map[bookId];
+          localStorage.setItem(`chat_read_${currentUser.uid}`, JSON.stringify(map));
+        }
+      } catch (err) {
+        console.error("清除舊訊息時發生錯誤：", err);
+      }
+    }
+
+    // 修改：買家取消預約時，刪除所有歷史訊息並重置書籍狀態
     async function cancelReservation(bookId) {
       if (!currentUser) return;
-      if (!confirm("確定要取消預約嗎？取消後其他同學將可以重新預約此書。")) return;
+      if (!confirm("確定要取消預約嗎？取消後先前的對話紀錄將會全部刪除，且其他同學將可以重新預約此書。")) return;
 
       try {
-        await postMessageToFirestore(bookId, `（系統通知：預約同學已取消預約）`);
+        await clearBookMessages(bookId);
+
         await firestoreFetch(
-          `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail`,
+          `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail&updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
           {
             method: 'PATCH',
             body: JSON.stringify({
               fields: {
                 status: { stringValue: "available" },
                 buyerId: { stringValue: "" },
-                buyerEmail: { stringValue: "" }
+                buyerEmail: { stringValue: "" },
+                lastMsgAt: { integerValue: "0" },
+                lastMsgSender: { stringValue: "" }
               }
             })
           }
         );
-        alert("已取消預約！");
+
+        if (activeChatBook && activeChatBook.id === bookId) {
+          closeChatModal();
+        }
+
+        alert("已取消預約，並已清除先前的對話紀錄！");
         await loadBooks();
       } catch (err) {
         alert("取消預約失敗：" + err.message);
