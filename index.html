@@ -6,44 +6,38 @@
   <title>高科大二手教科書交換平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 沉穩高科大海洋藍 + 石板灰商業配色 */
-      --brand: #0f2b5c;
-      --brand-hover: #173b7a;
-      --brand-accent: #2563eb;
-      --brand-soft: #eff4fb;
-      --bg: #f4f6f9;
+      --navy: #0c234b;
+      --navy-mid: #163a75;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+
+      --bg: #f5f7fb;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
+      --surface-2: #f8fafc;
       --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --text-2: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border-2: #cbd5e1;
 
-      /* 語意色（低飽和度更專業） */
-      --sell-bg: #ecfdf5;
-      --sell-text: #047857;
-      --sell-border: #a7f3d0;
-      --buy-bg: #fffbeb;
-      --buy-text: #b45309;
-      --buy-border: #fde68a;
-      --free-bg: #f0f9ff;
-      --free-text: #0369a1;
-      --free-border: #bae6fd;
-      --danger-bg: #fef2f2;
-      --danger-text: #b91c1c;
-      --danger-border: #fecaca;
-
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(12, 35, 75, 0.04);
+      --shadow-sm: 0 4px 12px rgba(12, 35, 75, 0.05), 0 1px 2px rgba(12, 35, 75, 0.03);
+      --shadow-md: 0 14px 30px -10px rgba(12, 35, 75, 0.14), 0 4px 10px -4px rgba(12, 35, 75, 0.06);
+      --shadow-lg: 0 28px 60px -15px rgba(12, 35, 75, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
     }
 
     * {
@@ -55,7 +49,10 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 85% -60px, rgba(37, 99, 235, 0.08), transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(14, 165, 233, 0.06), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
@@ -74,73 +71,137 @@
       stroke-linejoin: round;
     }
 
-    /* 捲軸 */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* 頂部導覽列：白底細線極簡風 */
+    /* 頂部導覽列 */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+      padding: 0.72rem 0;
     }
 
     .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      text-decoration: none;
-      color: var(--text);
-    }
+    .brand-link { display: flex; align-items: center; gap: 0.72rem; color: var(--text); text-decoration: none; }
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      background: var(--brand);
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #fff;
-      border-radius: 9px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
     .brand-text-group { display: flex; flex-direction: column; }
-    .nav-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; color: var(--brand); }
-    .nav-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.02em; }
+    .nav-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); }
+    .nav-sub { font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 
-    .nav-actions-wrap { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .nav-actions-wrap { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     .user-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       font-size: 0.82rem;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.36rem 0.75rem;
+      color: var(--navy);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.8rem;
       border-radius: 99px;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .user-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; }
+    .user-dot { width: 7px; height: 7px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2); }
+
+    /* Hero 品牌橫幅 */
+    .hero-wrap { margin-top: 1.25rem; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      background:
+        radial-gradient(520px 260px at 92% 15%, rgba(56, 189, 248, 0.28), transparent 65%),
+        radial-gradient(400px 240px at 15% 100%, rgba(245, 158, 11, 0.16), transparent 65%),
+        linear-gradient(125deg, #0c234b 0%, #153975 58%, #1d4ed8 100%);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      box-shadow: 0 18px 36px -18px rgba(12, 35, 75, 0.45);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.45), transparent 75%);
+      pointer-events: none;
+    }
+    .hero-content, .hero-stats { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0f2fe;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.24rem 0.7rem;
+      border-radius: 99px;
+      margin-bottom: 0.85rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 0.55rem; }
+    .hero p { font-size: 0.94rem; color: rgba(226, 232, 240, 0.9); max-width: 500px; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 1rem 0.9rem;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .stat-card:hover { background: rgba(255, 255, 255, 0.17); transform: translateY(-2px); }
+    .stat-num { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; color: #fff; }
+    .stat-label { font-size: 0.76rem; color: rgba(226, 232, 240, 0.85); margin-top: 0.3rem; font-weight: 500; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.25rem; }
+      .hero h1 { font-size: 1.45rem; }
+      .stat-num { font-size: 1.35rem; }
+    }
 
     /* 按鈕系統 */
     button {
       cursor: pointer;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.9rem;
+      padding: 0.5rem 0.95rem;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -148,78 +209,68 @@
       gap: 0.4rem;
       white-space: nowrap;
     }
-    button:active { transform: scale(0.98); }
+    button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
     .btn-primary {
-      background: var(--brand);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 3px 10px rgba(12, 35, 75, 0.2);
     }
-    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(12, 35, 75, 0.26); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     .btn-success {
-      background: #0f766e;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
       color: #fff;
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
     }
-    .btn-success:hover { background: #115e59; }
+    .btn-success:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
-    .btn-warning {
-      background: var(--buy-bg);
-      color: var(--buy-text);
-      border-color: var(--buy-border);
-    }
+    .btn-warning { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
     .btn-warning:hover { background: #fef3c7; }
 
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border-strong);
-      color: var(--text-secondary);
-    }
-    .btn-outline:hover { background: var(--surface-subtle); color: var(--text); border-color: #94a3b8; }
+    .btn-outline { background: var(--surface); border-color: var(--border-2); color: var(--text-2); }
+    .btn-outline:hover { background: var(--surface-2); color: var(--text); border-color: #94a3b8; }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-    }
-    .btn-ghost:hover { background: var(--surface-subtle); color: var(--text); }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: #f1f5f9; color: var(--text); }
 
     .btn-lock {
-      background: var(--surface-subtle);
-      border: 1px dashed var(--border-strong);
-      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px dashed #94a3b8;
+      color: var(--text-2);
       font-size: 0.82rem;
       width: 100%;
-      padding: 0.48rem 0.75rem;
+      padding: 0.52rem 0.8rem;
     }
-    .btn-lock:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-accent); }
+    .btn-lock:hover { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
 
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-      font-size: 0.82rem;
-      padding: 0.42rem 0.7rem;
-    }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fecaca; font-size: 0.82rem; padding: 0.44rem 0.72rem; }
     .btn-danger:hover { background: #fee2e2; }
 
     .btn-google {
       background: #fff;
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 0.72rem 1rem;
+      border: 1px solid var(--border-2);
+      padding: 0.75rem 1rem;
       font-size: 0.92rem;
       box-shadow: var(--shadow-xs);
       width: 100%;
     }
-    .btn-google:hover { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn-google:hover { background: var(--surface-2); border-color: #94a3b8; }
 
     /* 輸入框 */
     input, select {
       width: 100%;
-      padding: 0.58rem 0.8rem;
-      border: 1px solid var(--border-strong);
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border-2);
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
       background: #fff;
@@ -229,89 +280,91 @@
     input::placeholder { color: #94a3b8; }
     input:focus, select:focus {
       outline: none;
-      border-color: var(--brand-accent);
+      border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* 主版面 */
+    /* 主雙欄版面 */
     .layout-wrapper {
       display: grid;
-      grid-template-columns: 236px 1fr;
-      gap: 1.75rem;
-      margin-top: 1.75rem;
+      grid-template-columns: 244px 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
       align-items: start;
       flex: 1;
     }
     @media (max-width: 900px) {
-      .layout-wrapper { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+      .layout-wrapper { grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.15rem; }
     }
 
-    /* 左側邊欄 */
+    /* 左側選單 */
     .sidebar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1rem;
+      padding: 1.1rem;
       position: sticky;
       top: 4.9rem;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
     }
     .sidebar-title {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.65rem;
-      padding: 0 0.5rem;
+      margin-bottom: 0.7rem;
+      padding: 0 0.45rem;
     }
-    .side-menu { display: flex; flex-direction: column; gap: 0.35rem; }
+    .side-menu { display: flex; flex-direction: column; gap: 0.4rem; }
     .side-item {
       width: 100%;
       justify-content: space-between;
       background: transparent;
-      color: var(--text-secondary);
-      padding: 0.68rem 0.8rem;
+      color: var(--text-2);
+      padding: 0.72rem 0.85rem;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       border: 1px solid transparent;
     }
-    .side-item:hover { background: var(--surface-subtle); color: var(--text); }
+    .side-item:hover { background: var(--surface-2); color: var(--text); transform: translateX(2px); }
     .side-left { display: inline-flex; align-items: center; gap: 0.55rem; }
     .side-right { display: inline-flex; align-items: center; gap: 0.4rem; }
     .side-count {
       font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.1rem 0.5rem;
+      font-weight: 700;
+      padding: 0.12rem 0.52rem;
       border-radius: 99px;
       background: #f1f5f9;
-      color: var(--text-muted);
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-    .side-item.active-sell { background: var(--sell-bg); color: var(--sell-text); border-color: var(--sell-border); font-weight: 600; }
-    .side-item.active-sell .side-count { background: #fff; color: var(--sell-text); }
-    .side-item.active-buy { background: var(--buy-bg); color: var(--buy-text); border-color: var(--buy-border); font-weight: 600; }
-    .side-item.active-buy .side-count { background: #fff; color: var(--buy-text); }
-    .side-item.active-free { background: var(--free-bg); color: var(--free-text); border-color: var(--free-border); font-weight: 600; }
-    .side-item.active-free .side-count { background: #fff; color: var(--free-text); }
+    .side-item.active-sell { background: var(--emerald-soft); color: #047857; border-color: #a7f3d0; }
+    .side-item.active-sell .side-count { background: #fff; color: #047857; }
+    .side-item.active-buy { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .side-item.active-buy .side-count { background: #fff; color: var(--amber); }
+    .side-item.active-free { background: var(--sky-soft); color: var(--sky); border-color: #bae6fd; }
+    .side-item.active-free .side-count { background: #fff; color: var(--sky); }
 
-    .sidebar-tip {
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--text-muted);
+    .sidebar-card {
+      margin-top: 1.1rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      font-size: 0.78rem;
+      color: var(--text-2);
       line-height: 1.5;
-      padding-left: 0.35rem;
-      padding-right: 0.35rem;
     }
+    .sidebar-card strong { color: var(--navy); display: block; margin-bottom: 0.25rem; }
 
     @media (max-width: 900px) {
-      .sidebar { position: static; padding: 0.7rem; }
-      .sidebar-title, .sidebar-tip { display: none; }
+      .sidebar { position: static; padding: 0.75rem; }
+      .sidebar-title, .sidebar-card { display: none; }
       .side-menu { flex-direction: row; overflow-x: auto; }
-      .side-item { white-space: nowrap; padding: 0.55rem 0.85rem; font-size: 0.86rem; }
+      .side-item { white-space: nowrap; padding: 0.58rem 0.85rem; }
+      .side-item:hover { transform: none; }
     }
 
     /* 專區標題列 */
@@ -319,52 +372,79 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      box-shadow: var(--shadow-xs);
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
     }
-    .zone-title-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
-    .zone-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-    .zone-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+    .zone-title-wrap { display: flex; align-items: center; gap: 0.75rem; }
+    .zone-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .zone-icon-sell { background: var(--emerald-soft); color: #047857; }
+    .zone-icon-buy { background: var(--amber-soft); color: var(--amber); }
+    .zone-icon-free { background: var(--sky-soft); color: var(--sky); }
+    .zone-title { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1.25; }
+    .zone-subtitle { font-size: 0.82rem; color: var(--muted); }
 
-    /* 個人分頁列（Segment Control 質感） */
+    /* 個人管理分頁 */
     .tabs-bar {
       display: inline-flex;
       background: #e2e8f0;
       padding: 3px;
-      border-radius: 10px;
-      margin-bottom: 1rem;
+      border-radius: 11px;
+      margin-bottom: 0.95rem;
       flex-wrap: wrap;
       gap: 2px;
     }
     .tab-btn {
       background: transparent;
       border: none;
-      color: var(--text-secondary);
-      padding: 0.44rem 0.9rem;
-      border-radius: 7px;
+      color: var(--text-2);
+      padding: 0.44rem 0.95rem;
+      border-radius: 8px;
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
     }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
+    .tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow-xs); }
+    .tab-badge { font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 99px; background: rgba(12, 35, 75, 0.08); font-variant-numeric: tabular-nums; }
+
+    /* 校區快捷膠囊 */
+    .campus-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .campus-pill {
       background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 0.36rem 0.82rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
       font-weight: 600;
       box-shadow: var(--shadow-xs);
     }
-    .tab-badge {
-      font-size: 0.72rem;
-      padding: 0.08rem 0.42rem;
-      border-radius: 99px;
-      background: rgba(15, 23, 42, 0.08);
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+    .campus-pill:hover { border-color: var(--border-2); color: var(--navy); }
+    .campus-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 3px 8px rgba(12, 35, 75, 0.2);
     }
 
     /* 未讀紅點 */
@@ -388,63 +468,56 @@
       font-weight: 700;
       padding: 0.08rem 0.42rem;
       border-radius: 99px;
-      box-shadow: 0 2px 5px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.38);
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.2); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
-    /* 篩選工具列 */
+    /* 搜尋列 */
     .filter-box {
       background: var(--surface);
-      padding: 0.9rem;
+      padding: 0.85rem;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
       display: grid;
-      grid-template-columns: 1.9fr 1fr 1.2fr 1.05fr;
+      grid-template-columns: 1.9fr 1.25fr 1fr;
       gap: 0.65rem;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
     }
     .search-field { position: relative; display: flex; align-items: center; }
-    .search-field svg.icon {
-      position: absolute;
-      left: 0.75rem;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-    .search-field input { padding-left: 2.25rem; }
+    .search-field svg.icon { position: absolute; left: 0.8rem; color: #94a3b8; pointer-events: none; }
+    .search-field input { padding-left: 2.3rem; }
 
-    @media (max-width: 1080px) { .filter-box { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 580px) { .filter-box { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+      gap: 1.3rem;
       padding-bottom: 3rem;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(226, 232, 240, 0.9);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
+      border-color: #cbd5e1;
     }
 
-    /* 封面區 */
+    /* 封面區與專屬質感佔位 */
     .cover-wrapper {
       width: 100%;
-      height: 196px;
-      background: #f1f5f9;
+      height: 204px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -452,66 +525,91 @@
       position: relative;
       border-bottom: 1px solid var(--border);
     }
-    .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .card:hover .cover-img { transform: scale(1.03); }
+    .cover-wrapper.has-img { cursor: zoom-in; }
+    .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .card:hover .cover-img { transform: scale(1.04); }
 
     .cover-placeholder {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: #94a3b8;
-      font-size: 0.8rem;
+      justify-content: center;
       gap: 0.5rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
-    .cover-placeholder svg { width: 34px; height: 34px; opacity: 0.65; }
+    .cover-placeholder.ph-sell {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      color: #047857;
+    }
+    .cover-placeholder.ph-buy {
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      color: #b45309;
+    }
+    .cover-placeholder.ph-free {
+      background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%);
+      color: #0369a1;
+    }
+    .ph-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
 
     .reserved-banner {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(180, 83, 9, 0.92);
+      background: rgba(180, 83, 9, 0.94);
       color: #fff;
-      padding: 0.22rem 0.62rem;
+      padding: 0.24rem 0.65rem;
       border-radius: 6px;
       font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-weight: 700;
       backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
     .campus-banner {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(12, 35, 75, 0.82);
       color: #fff;
-      padding: 0.2rem 0.58rem;
+      padding: 0.22rem 0.62rem;
       border-radius: 6px;
       font-size: 0.72rem;
-      font-weight: 500;
-      backdrop-filter: blur(4px);
+      font-weight: 600;
+      backdrop-filter: blur(6px);
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.28rem;
     }
 
     .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; gap: 0.5rem; }
     .dept-tag {
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 0.18rem 0.52rem;
-      border-radius: 5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--blue-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
     }
-    .badge { font-size: 0.72rem; padding: 0.16rem 0.55rem; border-radius: 99px; font-weight: 600; white-space: nowrap; }
-    .badge-sell { background: var(--sell-bg); color: var(--sell-text); border: 1px solid var(--sell-border); }
-    .badge-buy { background: var(--buy-bg); color: var(--buy-text); border: 1px solid var(--buy-border); }
-    .badge-free { background: var(--free-bg); color: var(--free-text); border: 1px solid var(--free-border); }
+    .badge { font-size: 0.72rem; padding: 0.16rem 0.58rem; border-radius: 99px; font-weight: 700; white-space: nowrap; }
+    .badge-sell { background: var(--emerald-soft); color: #047857; border: 1px solid #a7f3d0; }
+    .badge-buy { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .badge-free { background: var(--sky-soft); color: var(--sky); border: 1px solid #bae6fd; }
 
     .book-title {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
       margin-bottom: 0.55rem;
       color: var(--text);
@@ -521,32 +619,42 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .meta-list { display: flex; flex-direction: column; gap: 0.28rem; }
-    .meta-row {
+    .meta-row { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; color: var(--text-2); line-height: 1.4; }
+    .meta-label { color: var(--muted); font-size: 0.74rem; font-weight: 600; flex-shrink: 0; min-width: 32px; }
+    .isbn-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); }
+
+    .seller-row {
       display: flex;
-      align-items: baseline;
-      gap: 0.45rem;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
-    .meta-label {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 500;
-      flex-shrink: 0;
-      min-width: 34px;
+    .seller-info { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+    .seller-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
     }
-    .isbn-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
-    .book-time { font-size: 0.74rem; color: #94a3b8; margin-top: 0.65rem; }
 
     .reserved-info {
-      background: var(--buy-bg);
-      border: 1px solid var(--buy-border);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
       color: #92400e;
       font-size: 0.79rem;
-      padding: 0.5rem 0.68rem;
+      padding: 0.5rem 0.7rem;
       border-radius: 8px;
       margin-top: 0.65rem;
       line-height: 1.45;
@@ -554,8 +662,8 @@
 
     .card-footer {
       border-top: 1px solid #f1f5f9;
-      margin-top: 1rem;
-      padding-top: 0.85rem;
+      margin-top: 0.75rem;
+      padding-top: 0.8rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -563,41 +671,41 @@
       flex-wrap: wrap;
     }
     .price {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--brand);
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .price.is-free { color: var(--free-text); }
-    .action-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 0.35rem; }
+    .price.is-free { color: var(--sky); }
+    .action-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 0.3rem; }
     .action-group.inline-price { width: auto; margin-top: 0; }
 
     /* 空狀態 */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 3.5rem 1.5rem;
+      padding: 4rem 1.5rem;
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      border: 1px dashed var(--border-2);
       border-radius: var(--radius-lg);
-      color: var(--text-muted);
+      color: var(--muted);
     }
-    .empty-state svg { width: 38px; height: 38px; color: #94a3b8; margin-bottom: 0.65rem; }
+    .empty-state svg { width: 42px; height: 42px; color: #94a3b8; margin-bottom: 0.75rem; }
 
     /* 圖片上傳預覽 */
     .preview-box {
       margin-top: 0.55rem;
       width: 100%;
       height: 150px;
-      border: 1.5px dashed var(--border-strong);
+      border: 1.5px dashed var(--border-2);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: var(--surface-subtle);
+      background: var(--surface-2);
     }
     .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
@@ -608,7 +716,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1rem;
-      background: var(--surface-subtle);
+      background: var(--surface-2);
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
@@ -622,12 +730,12 @@
       word-break: break-word;
       box-shadow: var(--shadow-xs);
     }
-    .msg-mine { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 3px; }
+    .msg-mine { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; }
     .msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 3px; }
     .msg-meta { font-size: 0.7rem; opacity: 0.75; margin-bottom: 0.18rem; }
     .chat-input-row { display: flex; gap: 0.55rem; }
 
-    /* Dialog 彈窗 */
+    /* 彈窗 */
     dialog {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -644,7 +752,7 @@
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); }
+    dialog::backdrop { background: rgba(12, 35, 75, 0.5); backdrop-filter: blur(5px); }
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -654,31 +762,42 @@
       border-bottom: 1px solid #f1f5f9;
       gap: 0.75rem;
     }
-    .modal-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); }
-    .modal-close { padding: 0.3rem; border-radius: 6px; background: transparent; color: var(--text-muted); }
+    .modal-header h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); }
+    .modal-close { padding: 0.3rem; border-radius: 6px; background: transparent; color: var(--muted); }
     .modal-close:hover { background: #f1f5f9; color: var(--text); }
 
+    /* 圖片放大燈箱 */
+    #lightbox-dialog {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: 90vw;
+      padding: 0;
+      overflow: visible;
+    }
+    #lightbox-dialog img {
+      max-width: 90vw;
+      max-height: 82vh;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
     .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.3rem; }
-    .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-2); margin-bottom: 0.3rem; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
     .hidden { display: none !important; }
 
     /* 頁尾 */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 1.25rem 0;
+      padding: 1.35rem 0;
       margin-top: auto;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
   </style>
 </head>
 <body>
@@ -687,7 +806,7 @@
     <div class="container nav-inner">
       <div class="brand-link">
         <div class="brand-logo" aria-hidden="true">
-          <svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24">
+          <svg class="icon" style="width:19px;height:19px;" viewBox="0 0 24 24">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
@@ -700,6 +819,31 @@
       <div id="nav-actions" class="nav-actions-wrap"></div>
     </div>
   </nav>
+
+  <!-- 頂部視覺橫幅與即時數據 -->
+  <section class="container hero-wrap">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">限 @nkust.edu.tw 校內師生認證使用</div>
+        <h1>讓每本課本，在下一個學期繼續發光</h1>
+        <p>跨越建工、第一、楠梓、燕巢、旗津五校區的二手教科書交流市集，站內一對一私訊約面交，省錢又環保。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-sell">-</div>
+          <div class="stat-label">出售中書籍</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-buy">-</div>
+          <div class="stat-label">徵求中書籍</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-free">-</div>
+          <div class="stat-label">免費贈書</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main class="container layout-wrapper">
     <!-- 左側選單 -->
@@ -737,8 +881,9 @@
           </span>
         </button>
       </div>
-      <div class="sidebar-tip">
-        限使用高科大 <strong>@nkust.edu.tw</strong> 帳號驗證登入，建議於校內公共空間當面驗書交易。
+      <div class="sidebar-card">
+        <strong>安全交易小提醒</strong>
+        建議於圖書館、學餐或系辦等校內公共空間當面驗書與銀貨兩訖。
       </div>
     </aside>
 
@@ -747,20 +892,23 @@
       <section id="zone-header" class="zone-header"></section>
       <section id="tabs-bar" class="tabs-bar hidden"></section>
 
+      <!-- 校區快捷膠囊 -->
+      <section id="campus-pills" class="campus-pills" aria-label="校區快捷篩選">
+        <button type="button" class="campus-pill active" data-campus="" onclick="selectCampusPill('')">全部校區</button>
+        <button type="button" class="campus-pill" data-campus="建工校區" onclick="selectCampusPill('建工校區')">建工校區</button>
+        <button type="button" class="campus-pill" data-campus="第一校區" onclick="selectCampusPill('第一校區')">第一校區</button>
+        <button type="button" class="campus-pill" data-campus="楠梓校區" onclick="selectCampusPill('楠梓校區')">楠梓校區</button>
+        <button type="button" class="campus-pill" data-campus="燕巢校區" onclick="selectCampusPill('燕巢校區')">燕巢校區</button>
+        <button type="button" class="campus-pill" data-campus="旗津校區" onclick="selectCampusPill('旗津校區')">旗津校區</button>
+        <button type="button" class="campus-pill" data-campus="不限校區" onclick="selectCampusPill('不限校區')">不限校區</button>
+      </section>
+
+      <!-- 搜尋與系所排序 -->
       <section class="filter-box">
         <div class="search-field">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或教授..." />
         </div>
-        <select id="campus-filter" aria-label="校區篩選">
-          <option value="">所有面交校區</option>
-          <option value="建工校區">建工校區</option>
-          <option value="第一校區">第一校區</option>
-          <option value="楠梓校區">楠梓校區</option>
-          <option value="燕巢校區">燕巢校區</option>
-          <option value="旗津校區">旗津校區</option>
-          <option value="不限校區">不限校區</option>
-        </select>
         <select id="dept-filter" aria-label="系所篩選"></select>
         <select id="sort-select" aria-label="排序方式">
           <option value="newest">刊登：由近到遠</option>
@@ -786,6 +934,11 @@
     </div>
   </footer>
 
+  <!-- 圖片放大燈箱 -->
+  <dialog id="lightbox-dialog" onclick="this.close()">
+    <img id="lightbox-img" src="" alt="書籍封面預覽" />
+  </dialog>
+
   <!-- 高科大 Google 登入彈窗 -->
   <dialog id="login-dialog">
     <div class="modal-header">
@@ -794,10 +947,10 @@
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+    <p style="font-size: 0.9rem; color: var(--text-2); margin-bottom: 0.9rem;">
       為確保校內交易安全並杜絕外部廣告，本平台限使用國立高雄科技大學信箱（<strong>@nkust.edu.tw</strong>）登入。
     </p>
-    <div style="background: var(--brand-soft); border: 1px solid #cbd9f0; color: var(--brand); padding: 0.85rem; border-radius: 8px; font-size: 0.83rem; margin-bottom: 1.25rem;">
+    <div style="background: var(--blue-soft); border: 1px solid #bfdbfe; color: var(--navy); padding: 0.85rem; border-radius: 8px; font-size: 0.83rem; margin-bottom: 1.25rem;">
       請在 Google 帳戶清單中選擇 <strong>學號@nkust.edu.tw</strong>（一般 @gmail.com 無法登入）。
     </div>
     <button type="button" class="btn-google" onclick="startGoogleLogin()">
@@ -883,7 +1036,7 @@
         <label>面交地點或備註（選填）</label>
         <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
       </div>
-      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.7rem;">確認上架</button>
+      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.72rem;">確認上架</button>
     </form>
   </dialog>
 
@@ -955,7 +1108,7 @@
         <label>面交地點或備註</label>
         <input type="text" id="edit-note" />
       </div>
-      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.7rem;">儲存修改</button>
+      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.72rem;">儲存修改</button>
     </form>
   </dialog>
 
@@ -972,7 +1125,7 @@
     </div>
     <p class="hint" style="margin-bottom: 0.65rem;">一對一私密對話，僅刊登者與預約同學可見。</p>
     <div id="chat-messages" class="chat-box">
-      <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
+      <p style="color: var(--muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
     </div>
     <form class="chat-input-row" onsubmit="sendChatMessage(event)">
       <input type="text" id="chat-input" placeholder="輸入訊息約面交時間或地點..." required autocomplete="off" />
@@ -1028,22 +1181,39 @@
     let allBooks = [];
     let currentZone = 'sell';
     let currentTab = 'all';
+    let currentCampus = '';
     let activeChatBook = null;
     let chatPollTimer = null;
-
-    const ZONE_CONFIG = {
-      sell: { title: '出售專區', subtitle: '瀏覽同學釋出的二手課本，校內面交省運費', postBtn: '刊登出售書籍', modalTitle: '刊登出售書籍' },
-      buy: { title: '徵求專區', subtitle: '找不到需要的課本？發文徵求讓有書的同學主動聯繫', postBtn: '刊登徵求書籍', modalTitle: '刊登徵求書籍' },
-      free: { title: '免費贈送專區', subtitle: '學長姐愛心傳承，讓好書繼續發揮價值', postBtn: '刊登免費贈書', modalTitle: '刊登免費贈送書籍' }
-    };
 
     const ICONS = {
       plus: `<svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
       lock: `<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
       pin: `<svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
       chat: `<svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
-      book: `<svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
+      book: `<svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      tag: `<svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>`,
+      search: `<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+      gift: `<svg class="icon" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>`
     };
+
+    const ZONE_CONFIG = {
+      sell: { title: '出售專區', subtitle: '瀏覽同學釋出的二手課本，校內面交省運費', postBtn: '刊登出售書籍', modalTitle: '刊登出售書籍', icon: ICONS.tag, iconCls: 'zone-icon-sell' },
+      buy: { title: '徵求專區', subtitle: '找不到需要的課本？發文徵求讓有書的同學主動聯繫', postBtn: '刊登徵求書籍', modalTitle: '刊登徵求書籍', icon: ICONS.search, iconCls: 'zone-icon-buy' },
+      free: { title: '免費贈送專區', subtitle: '學長姐愛心傳承，讓好書繼續發揮價值', postBtn: '刊登免費贈書', modalTitle: '刊登免費贈送書籍', icon: ICONS.gift, iconCls: 'zone-icon-free' }
+    };
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-dialog').showModal();
+    }
+
+    function selectCampusPill(campus) {
+      currentCampus = campus;
+      document.querySelectorAll('.campus-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.campus === campus);
+      });
+      filterBooks();
+    }
 
     function startGoogleLogin() {
       const redirectUri = window.location.origin + window.location.pathname;
@@ -1210,6 +1380,8 @@
       ['sell', 'buy', 'free'].forEach(t => {
         const zoneList = allBooks.filter(b => b.type === t);
         document.getElementById(`count-${t}`).textContent = zoneList.length;
+        const statEl = document.getElementById(`stat-${t}`);
+        if (statEl) statEl.textContent = zoneList.length;
         const hasUnread = Boolean(currentUser) && zoneList.some(b => hasUnreadMessage(b));
         document.getElementById(`dot-${t}`).classList.toggle('hidden', !hasUnread);
       });
@@ -1222,13 +1394,16 @@
 
       const cfg = ZONE_CONFIG[currentZone];
       const actionBtn = currentUser
-        ? `<button class="btn-primary" onclick="openPostModal('${currentZone}')">${ICONS.plus}<span>${cfg.postBtn}</span></button>`
+        ? `<button class="btn-accent" onclick="openPostModal('${currentZone}')">${ICONS.plus}<span>${cfg.postBtn}</span></button>`
         : `<button class="btn-outline" onclick="openLogin()">${ICONS.lock}<span>登入後${cfg.postBtn}</span></button>`;
 
       document.getElementById('zone-header').innerHTML = `
         <div class="zone-title-wrap">
-          <div class="zone-title">${cfg.title}</div>
-          <div class="zone-subtitle">${cfg.subtitle}</div>
+          <div class="zone-icon-box ${cfg.iconCls}">${cfg.icon}</div>
+          <div>
+            <div class="zone-title">${cfg.title}</div>
+            <div class="zone-subtitle">${cfg.subtitle}</div>
+          </div>
         </div>
         <div>${actionBtn}</div>
       `;
@@ -1298,9 +1473,7 @@
       filterBooks();
     }
 
-    function openLogin() {
-      document.getElementById('login-dialog').showModal();
-    }
+    function openLogin() { document.getElementById('login-dialog').showModal(); }
 
     function onPostTypeChange() {
       const selectedType = document.getElementById('book-type').value;
@@ -1375,7 +1548,7 @@
         filterBooks();
       } catch (err) {
         document.getElementById('books-grid').innerHTML = `
-          <div class="empty-state" style="color: var(--danger-text);">
+          <div class="empty-state" style="color: var(--rose);">
             <p>載入失敗：${escapeHtml(err.message)}</p>
           </div>
         `;
@@ -1425,11 +1598,7 @@
           }
         };
 
-        await firestoreFetch(`${FIRESTORE_URL}/books`, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
-
+        await firestoreFetch(`${FIRESTORE_URL}/books`, { method: 'POST', body: JSON.stringify(payload) });
         document.getElementById('post-dialog').close();
         currentZone = selectedType;
         alert("書籍已成功上架！");
@@ -1445,7 +1614,6 @@
     function openEditModal(bookId) {
       const book = allBooks.find(b => b.id === bookId);
       if (!book) return;
-
       document.getElementById('edit-book-id').value = book.id;
       document.getElementById('edit-type').value = book.type;
       document.getElementById('edit-title').value = book.title;
@@ -1463,16 +1631,13 @@
     async function saveEditBook(e) {
       e.preventDefault();
       if (!currentUser) return;
-
       const bookId = document.getElementById('edit-book-id').value;
       const btn = document.getElementById('btn-save-edit');
       btn.disabled = true;
       btn.textContent = "儲存中...";
-
       try {
         const fieldsToUpdate = ['type', 'title', 'isbn', 'course', 'professor', 'department', 'campus', 'price', 'condition', 'note'];
         const query = fieldsToUpdate.map(f => `updateMask.fieldPaths=${f}`).join('&');
-
         await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}?${query}`, {
           method: 'PATCH',
           body: JSON.stringify({
@@ -1490,7 +1655,6 @@
             }
           })
         });
-
         document.getElementById('edit-dialog').close();
         alert("書籍資訊已更新！");
         await loadBooks();
@@ -1506,24 +1670,12 @@
       if (!currentUser) return openLogin();
       const book = allBooks.find(b => b.id === bookId);
       if (!book) return;
-
       if (!confirm(`確定要預約「${book.title}」嗎？預約後將自動開啟一對一私密對話聯絡對方。`)) return;
-
       try {
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail`,
-          {
-            method: 'PATCH',
-            body: JSON.stringify({
-              fields: {
-                status: { stringValue: "reserved" },
-                buyerId: { stringValue: currentUser.uid },
-                buyerEmail: { stringValue: currentUser.email }
-              }
-            })
-          }
+          { method: 'PATCH', body: JSON.stringify({ fields: { status: { stringValue: "reserved" }, buyerId: { stringValue: currentUser.uid }, buyerEmail: { stringValue: currentUser.email } } }) }
         );
-
         await postMessageToFirestore(bookId, `您好，我已預約這本「${book.title}」，請問什麼時候方便面交？`);
         await loadBooks();
         openChatModal(bookId);
@@ -1537,12 +1689,7 @@
       try {
         const data = await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages?pageSize=200`);
         const docs = data.documents || [];
-        await Promise.all(
-          docs.map(doc => {
-            const msgId = doc.name.split('/').pop();
-            return firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages/${msgId}`, { method: 'DELETE' });
-          })
-        );
+        await Promise.all(docs.map(doc => firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages/${doc.name.split('/').pop()}`, { method: 'DELETE' })));
         if (currentUser) {
           const map = getReadMap();
           delete map[bookId];
@@ -1556,25 +1703,12 @@
     async function cancelReservation(bookId) {
       if (!currentUser) return;
       if (!confirm("確定要取消預約嗎？取消後先前的對話紀錄將會全部刪除，且其他同學將可以重新預約此書。")) return;
-
       try {
         await clearBookMessages(bookId);
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail&updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
-          {
-            method: 'PATCH',
-            body: JSON.stringify({
-              fields: {
-                status: { stringValue: "available" },
-                buyerId: { stringValue: "" },
-                buyerEmail: { stringValue: "" },
-                lastMsgAt: { integerValue: "0" },
-                lastMsgSender: { stringValue: "" }
-              }
-            })
-          }
+          { method: 'PATCH', body: JSON.stringify({ fields: { status: { stringValue: "available" }, buyerId: { stringValue: "" }, buyerEmail: { stringValue: "" }, lastMsgAt: { integerValue: "0" }, lastMsgSender: { stringValue: "" } } }) }
         );
-
         if (activeChatBook && activeChatBook.id === bookId) closeChatModal();
         alert("已取消預約，並已清除先前的對話紀錄！");
         await loadBooks();
@@ -1586,21 +1720,11 @@
     async function resetBookStatus(bookId) {
       if (!currentUser) return;
       if (!confirm("確定要取消保留，將書籍重新開放給所有人預約嗎？")) return;
-
       try {
         await postMessageToFirestore(bookId, `（系統通知：刊登者已重新釋出此書籍）`);
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail`,
-          {
-            method: 'PATCH',
-            body: JSON.stringify({
-              fields: {
-                status: { stringValue: "available" },
-                buyerId: { stringValue: "" },
-                buyerEmail: { stringValue: "" }
-              }
-            })
-          }
+          { method: 'PATCH', body: JSON.stringify({ fields: { status: { stringValue: "available" }, buyerId: { stringValue: "" }, buyerEmail: { stringValue: "" } } }) }
         );
         alert("書籍已重新開放預約！");
         await loadBooks();
@@ -1612,12 +1736,8 @@
     async function takeDownBook(bookId) {
       if (!currentUser) return alert("請先登入！");
       if (!confirm("確定要下架 / 標記為已完成嗎？下架後將不再顯示於書單中。")) return;
-
       try {
-        await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status`, {
-          method: 'PATCH',
-          body: JSON.stringify({ fields: { status: { stringValue: "sold" } } })
-        });
+        await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status`, { method: 'PATCH', body: JSON.stringify({ fields: { status: { stringValue: "sold" } } }) });
         alert("書籍已成功下架！");
         await loadBooks();
       } catch (err) {
@@ -1629,21 +1749,15 @@
       if (!currentUser) return openLogin();
       activeChatBook = allBooks.find(b => b.id === bookId);
       if (!activeChatBook) return;
-
       markBookChatAsRead(bookId, Date.now());
       renderSideMenu();
       renderTabs();
       filterBooks();
-
       const isOwner = currentUser.uid === activeChatBook.ownerId;
       document.getElementById('chat-book-title').textContent = activeChatBook.title;
-      document.getElementById('chat-sub-info').textContent = isOwner
-        ? `預約同學：${activeChatBook.buyerEmail}`
-        : `刊登同學：${activeChatBook.ownerEmail}`;
-
+      document.getElementById('chat-sub-info').textContent = isOwner ? `預約同學：${activeChatBook.buyerEmail}` : `刊登同學：${activeChatBook.ownerEmail}`;
       document.getElementById('chat-dialog').showModal();
       await fetchChatMessages();
-
       clearInterval(chatPollTimer);
       chatPollTimer = setInterval(fetchChatMessages, 4000);
     }
@@ -1663,74 +1777,40 @@
         const data = await firestoreFetch(`${FIRESTORE_URL}/books/${activeChatBook.id}/messages?pageSize=100`);
         const msgs = (data.documents || []).map(doc => {
           const f = doc.fields || {};
-          return {
-            senderId: f.senderId?.stringValue || '',
-            senderEmail: f.senderEmail?.stringValue || '同學',
-            text: f.text?.stringValue || '',
-            createdAt: Number(f.createdAt?.integerValue || 0)
-          };
+          return { senderId: f.senderId?.stringValue || '', senderEmail: f.senderEmail?.stringValue || '同學', text: f.text?.stringValue || '', createdAt: Number(f.createdAt?.integerValue || 0) };
         }).sort((a, b) => a.createdAt - b.createdAt);
-
         if (msgs.length) {
-          const latestTs = msgs[msgs.length - 1].createdAt;
-          markBookChatAsRead(activeChatBook.id, Math.max(latestTs, Date.now()));
+          markBookChatAsRead(activeChatBook.id, Math.max(msgs[msgs.length - 1].createdAt, Date.now()));
           renderSideMenu();
           renderTabs();
         }
-
         if (!msgs.length) {
-          box.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem; font-size: 0.85rem;">尚無對話紀錄，傳送第一則訊息開始約面交吧！</p>`;
+          box.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 2rem; font-size: 0.85rem;">尚無對話紀錄，傳送第一則訊息開始約面交吧！</p>`;
           return;
         }
-
         const shouldScroll = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
         box.innerHTML = msgs.map(m => {
           const isMine = m.senderId === currentUser?.uid;
           const timeStr = new Date(m.createdAt).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-          const shortEmail = m.senderEmail.split('@')[0];
-          return `
-            <div class="msg-item ${isMine ? 'msg-mine' : 'msg-other'}">
-              <div class="msg-meta">${isMine ? '我' : escapeHtml(shortEmail)} · ${timeStr}</div>
-              <div>${escapeHtml(m.text)}</div>
-            </div>
-          `;
+          return `<div class="msg-item ${isMine ? 'msg-mine' : 'msg-other'}"><div class="msg-meta">${isMine ? '我' : escapeHtml(m.senderEmail.split('@')[0])} · ${timeStr}</div><div>${escapeHtml(m.text)}</div></div>`;
         }).join('');
-
         if (shouldScroll) box.scrollTop = box.scrollHeight;
       } catch (err) {
-        box.innerHTML = `<p style="color: var(--danger-text); font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
+        box.innerHTML = `<p style="color: var(--rose); font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
       }
     }
 
     async function postMessageToFirestore(bookId, text) {
       const now = Date.now();
-      const payload = {
-        fields: {
-          senderId: { stringValue: currentUser.uid },
-          senderEmail: { stringValue: currentUser.email },
-          text: { stringValue: text },
-          createdAt: { integerValue: String(now) }
-        }
-      };
       await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages`, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ fields: { senderId: { stringValue: currentUser.uid }, senderEmail: { stringValue: currentUser.email }, text: { stringValue: text }, createdAt: { integerValue: String(now) } } })
       });
-
       markBookChatAsRead(bookId, now);
-
       try {
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
-          {
-            method: 'PATCH',
-            body: JSON.stringify({
-              fields: {
-                lastMsgAt: { integerValue: String(now) },
-                lastMsgSender: { stringValue: currentUser.uid }
-              }
-            })
-          }
+          { method: 'PATCH', body: JSON.stringify({ fields: { lastMsgAt: { integerValue: String(now) }, lastMsgSender: { stringValue: currentUser.uid } } }) }
         );
       } catch {}
     }
@@ -1738,19 +1818,16 @@
     async function sendChatMessage(e) {
       e.preventDefault();
       if (!currentUser || !activeChatBook) return;
-
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
-
       const btn = document.getElementById('btn-send-msg');
       btn.disabled = true;
       try {
         await postMessageToFirestore(activeChatBook.id, text);
         input.value = '';
         await fetchChatMessages();
-        const box = document.getElementById('chat-messages');
-        box.scrollTop = box.scrollHeight;
+        document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
       } catch (err) {
         alert("訊息傳送失敗：" + err.message);
       } finally {
@@ -1763,7 +1840,7 @@
       if (!ts) return '未知時間';
       const d = new Date(ts);
       const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      return `${d.getMonth() + 1}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     function renderBooks(books) {
@@ -1775,41 +1852,33 @@
           'my-posts': `你在「${zoneLabel}專區」尚未刊登書籍，點擊右上角按鈕即可新增。`,
           'my-reservations': `你在「${zoneLabel}專區」目前沒有預約中的書籍。`
         };
-        grid.innerHTML = `
-          <div class="empty-state">
-            ${ICONS.book}
-            <p>${emptyHints[currentTab] || emptyHints.all}</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="empty-state">${ICONS.book}<p>${emptyHints[currentTab] || emptyHints.all}</p></div>`;
         return;
       }
 
       const typeMap = {
-        sell: { text: '出售', cls: 'badge-sell' },
-        buy: { text: '徵求', cls: 'badge-buy' },
-        free: { text: '贈送', cls: 'badge-free' }
+        sell: { text: '出售', cls: 'badge-sell', phCls: 'ph-sell', phIcon: ICONS.tag },
+        buy: { text: '徵求', cls: 'badge-buy', phCls: 'ph-buy', phIcon: ICONS.search },
+        free: { text: '贈送', cls: 'badge-free', phCls: 'ph-free', phIcon: ICONS.gift }
       };
 
       const isLoggedIn = Boolean(currentUser);
 
       grid.innerHTML = books.map(b => {
-        const badge = typeMap[b.type] || { text: b.type, cls: '' };
+        const t = typeMap[b.type] || { text: b.type, cls: '', phCls: 'ph-sell', phIcon: ICONS.book };
         const isOwner = isLoggedIn && currentUser.uid === b.ownerId;
         const isMyReservation = isLoggedIn && b.status === 'reserved' && currentUser.uid === b.buyerId;
         const isReservedByOther = b.status === 'reserved' && !isOwner && !isMyReservation;
         const unread = hasUnreadMessage(b);
+        const ownerShort = (b.ownerEmail || 'NKUST').split('@')[0];
+        const avatarChar = ownerShort.charAt(0).toUpperCase();
 
         const coverHtml = b.imageData
           ? `<img class="cover-img" src="${b.imageData}" alt="${escapeHtml(b.title)}" loading="lazy" />`
-          : `<div class="cover-placeholder">${ICONS.book}<span>未提供封面照片</span></div>`;
+          : `<div class="cover-placeholder ${t.phCls}"><div class="ph-icon">${t.phIcon}</div><span>尚未上傳封面</span></div>`;
 
-        const reservedBanner = b.status === 'reserved'
-          ? `<span class="reserved-banner">已預約保留中</span>`
-          : '';
-
-        const campusBanner = b.campus
-          ? `<span class="campus-banner">${ICONS.pin}<span>${escapeHtml(b.campus)}</span></span>`
-          : '';
+        const reservedBanner = b.status === 'reserved' ? `<span class="reserved-banner">已預約保留中</span>` : '';
+        const campusBanner = b.campus ? `<span class="campus-banner">${ICONS.pin}<span>${escapeHtml(b.campus)}</span></span>` : '';
 
         let statusNoticeHtml = '';
         if (isOwner && b.status === 'reserved') {
@@ -1827,14 +1896,14 @@
           actionsHtml = `<button class="btn-lock" onclick="openLogin()">${ICONS.lock}<span>登入以預約與聯絡</span></button>`;
         } else if (isOwner) {
           actionsHtml = `
-            ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>` : ''}
+            ${b.status === 'reserved' ? `<button class="btn-accent" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>` : ''}
             <button class="btn-outline" onclick="openEditModal('${b.id}')">編輯</button>
             ${b.status === 'reserved' ? `<button class="btn-outline" onclick="resetBookStatus('${b.id}')">釋出</button>` : ''}
             <button class="btn-danger" onclick="takeDownBook('${b.id}')">下架</button>
           `;
         } else if (isMyReservation) {
           actionsHtml = `
-            <button class="btn-primary" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>
+            <button class="btn-accent" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>
             <button class="btn-warning" onclick="cancelReservation('${b.id}')">取消預約</button>
           `;
         } else if (isReservedByOther) {
@@ -1848,7 +1917,7 @@
 
         return `
           <article class="card">
-            <div class="cover-wrapper">
+            <div class="cover-wrapper ${b.imageData ? 'has-img' : ''}" ${b.imageData ? `onclick="openLightbox('${b.imageData}')"` : ''}>
               ${coverHtml}
               ${reservedBanner}
               ${campusBanner}
@@ -1857,7 +1926,7 @@
               <div>
                 <div class="card-header">
                   <span class="dept-tag">${escapeHtml(b.department)}</span>
-                  <span class="badge ${badge.cls}">${badge.text}</span>
+                  <span class="badge ${t.cls}">${t.text}</span>
                 </div>
                 <h2 class="book-title">${escapeHtml(b.title)}</h2>
                 <div class="meta-list">
@@ -1866,7 +1935,10 @@
                   <div class="meta-row"><span class="meta-label">書況</span><span>${escapeHtml(b.condition || '未註明')}</span></div>
                   ${b.note ? `<div class="meta-row"><span class="meta-label">備註</span><span>${escapeHtml(b.note)}</span></div>` : ''}
                 </div>
-                <p class="book-time">刊登於 ${formatDateTime(b.createdAt)}</p>
+                <div class="seller-row">
+                  <span class="seller-info"><span class="seller-avatar">${escapeHtml(avatarChar)}</span>${escapeHtml(ownerShort)}</span>
+                  <span>${formatDateTime(b.createdAt)}</span>
+                </div>
                 ${statusNoticeHtml}
               </div>
               <div class="card-footer">
@@ -1882,7 +1954,6 @@
     function filterBooks() {
       const kw = document.getElementById('search-input').value.toLowerCase().trim();
       const cleanKw = kw.replace(/-/g, '');
-      const campus = document.getElementById('campus-filter').value;
       const dept = document.getElementById('dept-filter').value;
       const sortMode = document.getElementById('sort-select').value;
 
@@ -1896,7 +1967,7 @@
                         b.course.toLowerCase().includes(kw) ||
                         (b.professor && b.professor.toLowerCase().includes(kw)) ||
                         (cleanKw && cleanIsbn.includes(cleanKw));
-        const matchCampus = !campus || b.campus === campus;
+        const matchCampus = !currentCampus || b.campus === currentCampus;
         return matchKw && matchCampus && (!dept || b.department === dept);
       });
 
@@ -1915,7 +1986,6 @@
     }
 
     document.getElementById('search-input').addEventListener('input', filterBooks);
-    document.getElementById('campus-filter').addEventListener('change', filterBooks);
     document.getElementById('dept-filter').addEventListener('change', filterBooks);
     document.getElementById('sort-select').addEventListener('change', filterBooks);
 
