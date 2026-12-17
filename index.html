@@ -6,25 +6,44 @@
   <title>高科大二手教科書交換平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-light: #eef2ff;
-      --bg: #f1f5f9;
-      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%);
-      --card-bg: #ffffff;
+      /* 沉穩高科大海洋藍 + 石板灰商業配色 */
+      --brand: #0f2b5c;
+      --brand-hover: #173b7a;
+      --brand-accent: #2563eb;
+      --brand-soft: #eff4fb;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
       --text: #0f172a;
       --text-secondary: #475569;
-      --muted: #64748b;
+      --text-muted: #64748b;
       --border: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.16);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --border-strong: #cbd5e1;
+
+      /* 語意色（低飽和度更專業） */
+      --sell-bg: #ecfdf5;
+      --sell-text: #047857;
+      --sell-border: #a7f3d0;
+      --buy-bg: #fffbeb;
+      --buy-text: #b45309;
+      --buy-border: #fde68a;
+      --free-bg: #f0f9ff;
+      --free-text: #0369a1;
+      --free-border: #bae6fd;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
     }
 
     * {
@@ -32,397 +51,469 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background: var(--bg-gradient);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* 美化捲軸 */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    svg.icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 捲軸 */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* 導覽列（毛玻璃漸層） */
+    /* 頂部導覽列：白底細線極簡風 */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(79, 70, 229, 0.92);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #fff;
-      padding: 0.9rem 0;
-      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
     }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .nav-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    .brand-link {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
     }
-    .nav-actions-wrap { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+    .brand-text-group { display: flex; flex-direction: column; }
+    .nav-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; color: var(--brand); }
+    .nav-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.02em; }
+
+    .nav-actions-wrap { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .user-pill {
-      font-size: 0.84rem;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 0.35rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.75rem;
       border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
       font-weight: 500;
     }
+    .user-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; }
 
     /* 按鈕系統 */
     button {
       cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 0.55rem 1rem;
-      font-size: 0.87rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.16s ease;
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
+      white-space: nowrap;
     }
-    button:active { transform: scale(0.97); }
+    button:active { transform: scale(0.98); }
     button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .btn-white {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-    .btn-white:hover { background: #f8fafc; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
-
     .btn-primary {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      background: var(--brand);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+      box-shadow: var(--shadow-xs);
     }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
-    }
+    .btn-primary:hover { background: var(--brand-hover); }
 
     .btn-success {
-      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      background: #0f766e;
       color: #fff;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+      box-shadow: var(--shadow-xs);
     }
-    .btn-success:hover { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); transform: translateY(-1px); }
+    .btn-success:hover { background: #115e59; }
 
-    .btn-warning { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
-    .btn-warning:hover { background: #fde68a; }
-
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text-secondary); }
-    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--text); }
-
-    .btn-nav-outline {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
+    .btn-warning {
+      background: var(--buy-bg);
+      color: var(--buy-text);
+      border-color: var(--buy-border);
     }
-    .btn-nav-outline:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-warning:hover { background: #fef3c7; }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .btn-outline:hover { background: var(--surface-subtle); color: var(--text); border-color: #94a3b8; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover { background: var(--surface-subtle); color: var(--text); }
 
     .btn-lock {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      color: #475569;
-      font-size: 0.83rem;
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
       width: 100%;
-      padding: 0.55rem 0.8rem;
+      padding: 0.48rem 0.75rem;
     }
-    .btn-lock:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .btn-lock:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-accent); }
 
-    .btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 0.82rem; padding: 0.45rem 0.7rem; }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+      font-size: 0.82rem;
+      padding: 0.42rem 0.7rem;
+    }
     .btn-danger:hover { background: #fee2e2; }
 
-    /* Google 登入按鈕 */
     .btn-google {
       background: #fff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      padding: 0.75rem 1.1rem;
-      font-size: 0.95rem;
-      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 0.72rem 1rem;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-xs);
+      width: 100%;
     }
-    .btn-google:hover { background: #f8fafc; border-color: #94a3b8; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-google:hover { background: var(--surface-subtle); border-color: #94a3b8; }
 
-    /* 輸入框與下拉選單 */
+    /* 輸入框 */
     input, select {
       width: 100%;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 0.58rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
       background: #fff;
       color: var(--text);
-      transition: all 0.2s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input::placeholder { color: #94a3b8; }
     input:focus, select:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* 雙欄主版面 */
+    /* 主版面 */
     .layout-wrapper {
       display: grid;
-      grid-template-columns: 248px 1fr;
+      grid-template-columns: 236px 1fr;
       gap: 1.75rem;
       margin-top: 1.75rem;
       align-items: start;
+      flex: 1;
     }
     @media (max-width: 900px) {
-      .layout-wrapper { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+      .layout-wrapper { grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
     }
 
-    /* 左側選單 */
+    /* 左側邊欄 */
     .sidebar {
-      background: var(--card-bg);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.25rem;
+      padding: 1rem;
       position: sticky;
-      top: 5.2rem;
-      box-shadow: var(--shadow-sm);
+      top: 4.9rem;
+      box-shadow: var(--shadow-xs);
     }
     .sidebar-title {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.85rem;
-      padding-left: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding: 0 0.5rem;
     }
-    .side-menu { display: flex; flex-direction: column; gap: 0.5rem; }
+    .side-menu { display: flex; flex-direction: column; gap: 0.35rem; }
     .side-item {
       width: 100%;
       justify-content: space-between;
-      text-align: left;
       background: transparent;
       color: var(--text-secondary);
-      padding: 0.8rem 1rem;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      padding: 0.68rem 0.8rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
       border: 1px solid transparent;
     }
-    .side-item:hover { background: #f8fafc; color: var(--text); transform: translateX(2px); }
-    .side-item.active-sell { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.08); }
-    .side-item.active-buy { background: #fffbeb; color: #b45309; border-color: #fde68a; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08); }
-    .side-item.active-free { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08); }
-
-    .side-right { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .side-item:hover { background: var(--surface-subtle); color: var(--text); }
+    .side-left { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .side-right { display: inline-flex; align-items: center; gap: 0.4rem; }
     .side-count {
-      font-size: 0.76rem;
-      padding: 0.15rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
       border-radius: 99px;
-      background: rgba(15, 23, 42, 0.06);
-      font-weight: 700;
-      min-width: 24px;
-      text-align: center;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .side-item.active-sell { background: var(--sell-bg); color: var(--sell-text); border-color: var(--sell-border); font-weight: 600; }
+    .side-item.active-sell .side-count { background: #fff; color: var(--sell-text); }
+    .side-item.active-buy { background: var(--buy-bg); color: var(--buy-text); border-color: var(--buy-border); font-weight: 600; }
+    .side-item.active-buy .side-count { background: #fff; color: var(--buy-text); }
+    .side-item.active-free { background: var(--free-bg); color: var(--free-text); border-color: var(--free-border); font-weight: 600; }
+    .side-item.active-free .side-count { background: #fff; color: var(--free-text); }
+
+    .sidebar-tip {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
     }
 
     @media (max-width: 900px) {
-      .sidebar { position: static; padding: 0.85rem; border-radius: var(--radius-md); }
-      .sidebar-title { display: none; }
-      .side-menu { flex-direction: row; overflow-x: auto; padding-bottom: 2px; }
-      .side-item { justify-content: center; white-space: nowrap; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
-      .side-item:hover { transform: none; }
+      .sidebar { position: static; padding: 0.7rem; }
+      .sidebar-title, .sidebar-tip { display: none; }
+      .side-menu { flex-direction: row; overflow-x: auto; }
+      .side-item { white-space: nowrap; padding: 0.55rem 0.85rem; font-size: 0.86rem; }
     }
 
     /* 專區標題列 */
     .zone-header {
-      background: var(--card-bg);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.25rem 1.5rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
-    .zone-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .zone-subtitle { font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; font-weight: 400; }
+    .zone-title-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
+    .zone-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+    .zone-subtitle { font-size: 0.85rem; color: var(--text-muted); }
 
-    /* 個人管理分頁列 */
-    .tabs-bar { display: flex; gap: 0.6rem; margin-bottom: 1.15rem; flex-wrap: wrap; }
+    /* 個人分頁列（Segment Control 質感） */
+    .tabs-bar {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
     .tab-btn {
-      background: #fff;
-      border: 1px solid var(--border);
+      background: transparent;
+      border: none;
       color: var(--text-secondary);
-      padding: 0.52rem 1.05rem;
-      border-radius: 99px;
-      font-size: 0.88rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      padding: 0.44rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 500;
     }
-    .tab-btn:hover { background: #f8fafc; color: var(--text); border-color: #cbd5e1; }
+    .tab-btn:hover { color: var(--text); }
     .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
     }
-    .tab-badge { background: rgba(15, 23, 42, 0.08); padding: 0.12rem 0.5rem; border-radius: 99px; font-size: 0.76rem; }
-    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* 未讀訊息紅點 */
+    /* 未讀紅點 */
     .unread-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       background: #ef4444;
       border-radius: 50%;
       display: inline-block;
       box-shadow: 0 0 0 2px #fff;
-      animation: pulse 1.6s infinite;
+      animation: pulse 1.8s infinite;
       flex-shrink: 0;
     }
     .btn-unread-badge {
       position: absolute;
       top: -7px;
       right: -7px;
-      background: #ef4444;
+      background: #dc2626;
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 0.1rem 0.45rem;
+      padding: 0.08rem 0.42rem;
       border-radius: 99px;
-      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 2px 5px rgba(220, 38, 38, 0.35);
     }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.2); } }
 
-    /* 搜尋篩選區塊 */
+    /* 篩選工具列 */
     .filter-box {
-      background: var(--card-bg);
-      padding: 1.1rem;
+      background: var(--surface);
+      padding: 0.9rem;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.4rem;
       display: grid;
-      grid-template-columns: 1.8fr 1fr 1.25fr 1.1fr;
-      gap: 0.75rem;
-      box-shadow: var(--shadow-sm);
+      grid-template-columns: 1.9fr 1fr 1.2fr 1.05fr;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-xs);
     }
+    .search-field { position: relative; display: flex; align-items: center; }
+    .search-field svg.icon {
+      position: absolute;
+      left: 0.75rem;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .search-field input { padding-left: 2.25rem; }
+
     @media (max-width: 1080px) { .filter-box { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 580px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 1.4rem;
-      padding-bottom: 3.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+      padding-bottom: 3rem;
     }
     .card {
-      background: var(--card-bg);
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: var(--border-strong);
     }
 
-    /* 封面圖片區 */
+    /* 封面區 */
     .cover-wrapper {
       width: 100%;
-      height: 205px;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      height: 196px;
+      background: #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+      border-bottom: 1px solid var(--border);
     }
-    .cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .card:hover .cover-img { transform: scale(1.04); }
+    .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .card:hover .cover-img { transform: scale(1.03); }
 
     .cover-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: #64748b;
-      font-size: 0.86rem;
-      gap: 0.4rem;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      gap: 0.5rem;
       font-weight: 500;
     }
+    .cover-placeholder svg { width: 34px; height: 34px; opacity: 0.65; }
+
     .reserved-banner {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(217, 119, 6, 0.94);
+      top: 10px;
+      right: 10px;
+      background: rgba(180, 83, 9, 0.92);
       color: #fff;
-      padding: 0.3rem 0.75rem;
-      border-radius: 99px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      padding: 0.22rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       backdrop-filter: blur(4px);
     }
     .campus-banner {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(15, 23, 42, 0.72);
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
       color: #fff;
-      padding: 0.25rem 0.68rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      backdrop-filter: blur(6px);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
-    .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; gap: 0.5rem; }
+    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; gap: 0.5rem; }
     .dept-tag {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
     }
-    .badge { font-size: 0.74rem; padding: 0.2rem 0.65rem; border-radius: 99px; font-weight: 700; white-space: nowrap; }
-    .badge-sell { background: #dcfce7; color: #15803d; }
-    .badge-buy { background: #fef3c7; color: #b45309; }
-    .badge-free { background: #e0f2fe; color: #0369a1; }
+    .badge { font-size: 0.72rem; padding: 0.16rem 0.55rem; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+    .badge-sell { background: var(--sell-bg); color: var(--sell-text); border: 1px solid var(--sell-border); }
+    .badge-buy { background: var(--buy-bg); color: var(--buy-text); border: 1px solid var(--buy-border); }
+    .badge-free { background: var(--free-bg); color: var(--free-text); border: 1px solid var(--free-border); }
 
     .book-title {
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
       color: var(--text);
       line-height: 1.4;
       display: -webkit-box;
@@ -430,200 +521,239 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .book-meta { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.3rem; }
-    .isbn-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
-    .book-time { font-size: 0.76rem; color: #94a3b8; margin-top: 0.55rem; }
+
+    .meta-list { display: flex; flex-direction: column; gap: 0.28rem; }
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .meta-label {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 34px;
+    }
+    .isbn-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--text-muted); }
+    .book-time { font-size: 0.74rem; color: #94a3b8; margin-top: 0.65rem; }
 
     .reserved-info {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--buy-bg);
+      border: 1px solid var(--buy-border);
       color: #92400e;
-      font-size: 0.82rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 10px;
+      font-size: 0.79rem;
+      padding: 0.5rem 0.68rem;
+      border-radius: 8px;
       margin-top: 0.65rem;
       line-height: 1.45;
     }
 
     .card-footer {
       border-top: 1px solid #f1f5f9;
-      margin-top: 1.1rem;
-      padding-top: 0.9rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
     .price {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+    .price.is-free { color: var(--free-text); }
+    .action-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 0.35rem; }
+    .action-group.inline-price { width: auto; margin-top: 0; }
 
-    /* 空狀態提示 */
+    /* 空狀態 */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 3.5rem 1.5rem;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px dashed #cbd5e1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius-lg);
-      color: var(--muted);
+      color: var(--text-muted);
     }
-    .empty-state-icon { font-size: 2.6rem; margin-bottom: 0.6rem; }
+    .empty-state svg { width: 38px; height: 38px; color: #94a3b8; margin-bottom: 0.65rem; }
 
     /* 圖片上傳預覽 */
     .preview-box {
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
       width: 100%;
-      height: 160px;
-      border: 2px dashed #cbd5e1;
-      border-radius: 10px;
+      height: 150px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: #f8fafc;
+      background: var(--surface-subtle);
     }
     .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* 站內聊天室介面 */
+    /* 聊天室 */
     .chat-box {
-      height: 320px;
+      height: 310px;
       overflow-y: auto;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 1rem;
-      background: #f8fafc;
+      background: var(--surface-subtle);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
     }
     .msg-item {
       max-width: 82%;
-      padding: 0.65rem 0.95rem;
-      border-radius: 14px;
-      font-size: 0.92rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
       word-break: break-word;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-xs);
     }
-    .msg-mine {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-    .msg-other {
-      align-self: flex-start;
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
-    .msg-meta { font-size: 0.72rem; opacity: 0.75; margin-bottom: 0.22rem; }
-    .chat-input-row { display: flex; gap: 0.6rem; }
+    .msg-mine { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 3px; }
+    .msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 3px; }
+    .msg-meta { font-size: 0.7rem; opacity: 0.75; margin-bottom: 0.18rem; }
+    .chat-input-row { display: flex; gap: 0.55rem; }
 
-    /* 原生彈窗 (Dialog) */
+    /* Dialog 彈窗 */
     dialog {
-      border: none;
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.75rem;
+      padding: 1.5rem;
       width: 92%;
-      max-width: 500px;
+      max-width: 490px;
       max-height: 90vh;
       overflow-y: auto;
       margin: auto;
       box-shadow: var(--shadow-lg);
-      animation: modalIn 0.22s ease-out;
+      animation: modalIn 0.2s ease-out;
     }
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    dialog::backdrop {
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
-    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); }
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.25rem;
-      gap: 0.75rem;
+      margin-bottom: 1.15rem;
       padding-bottom: 0.85rem;
       border-bottom: 1px solid #f1f5f9;
+      gap: 0.75rem;
     }
-    .modal-header h3 { font-size: 1.18rem; font-weight: 700; color: var(--text); }
-    .modal-close {
-      padding: 0.35rem 0.65rem;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: var(--muted);
-    }
-    .modal-close:hover { background: #e2e8f0; color: var(--text); }
+    .modal-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .modal-close { padding: 0.3rem; border-radius: 6px; background: transparent; color: var(--text-muted); }
+    .modal-close:hover { background: #f1f5f9; color: var(--text); }
 
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
-    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.3rem; }
+    .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
     .hidden { display: none !important; }
+
+    /* 頁尾 */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0;
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
 
   <nav>
     <div class="container nav-inner">
-      <div class="nav-title">📚 高科大二手教科書交換平台</div>
+      <div class="brand-link">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text-group">
+          <span class="nav-title">高科大二手教科書交換平台</span>
+          <span class="nav-sub">NKUST Textbook Exchange</span>
+        </div>
+      </div>
       <div id="nav-actions" class="nav-actions-wrap"></div>
     </div>
   </nav>
 
   <main class="container layout-wrapper">
-    <!-- 左側獨立交易專區選單 -->
+    <!-- 左側選單 -->
     <aside class="sidebar">
-      <div class="sidebar-title">交易專區分類</div>
+      <div class="sidebar-title">交易專區</div>
       <div id="side-menu" class="side-menu">
         <button type="button" class="side-item active-sell" data-type="sell" onclick="switchZone('sell')">
-          <span>🏷️ 出售專區</span>
+          <span class="side-left">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            <span>出售專區</span>
+          </span>
           <span class="side-right">
             <span class="unread-dot hidden" id="dot-sell" title="本區有新訊息"></span>
             <span class="side-count" id="count-sell">0</span>
           </span>
         </button>
         <button type="button" class="side-item" data-type="buy" onclick="switchZone('buy')">
-          <span>🙋 徵求專區</span>
+          <span class="side-left">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>徵求專區</span>
+          </span>
           <span class="side-right">
             <span class="unread-dot hidden" id="dot-buy" title="本區有新訊息"></span>
             <span class="side-count" id="count-buy">0</span>
           </span>
         </button>
         <button type="button" class="side-item" data-type="free" onclick="switchZone('free')">
-          <span>🎁 免費贈送</span>
+          <span class="side-left">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+            <span>免費贈送</span>
+          </span>
           <span class="side-right">
             <span class="unread-dot hidden" id="dot-free" title="本區有新訊息"></span>
             <span class="side-count" id="count-free">0</span>
           </span>
         </button>
       </div>
+      <div class="sidebar-tip">
+        限使用高科大 <strong>@nkust.edu.tw</strong> 帳號驗證登入，建議於校內公共空間當面驗書交易。
+      </div>
     </aside>
 
-    <!-- 右側書籍與管理區 -->
+    <!-- 右側主內容 -->
     <div class="main-content">
-      <!-- 目前專區標題與快速刊登按鈕 -->
       <section id="zone-header" class="zone-header"></section>
-
-      <!-- 個人管理分頁列（登入後顯示） -->
       <section id="tabs-bar" class="tabs-bar hidden"></section>
 
-      <!-- 搜尋篩選、校區與排序列 -->
       <section class="filter-box">
-        <input type="text" id="search-input" placeholder="🔍 搜尋書名、ISBN、課程名稱或教授..." />
+        <div class="search-field">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或教授..." />
+        </div>
         <select id="campus-filter" aria-label="校區篩選">
-          <option value="">📍 所有面交校區</option>
+          <option value="">所有面交校區</option>
           <option value="建工校區">建工校區</option>
           <option value="第一校區">第一校區</option>
           <option value="楠梓校區">楠梓校區</option>
@@ -633,43 +763,51 @@
         </select>
         <select id="dept-filter" aria-label="系所篩選"></select>
         <select id="sort-select" aria-label="排序方式">
-          <option value="newest">🕒 刊登：由近到遠</option>
-          <option value="oldest">🕒 刊登：由遠到近</option>
-          <option value="price-asc">💰 價格：由低到高</option>
-          <option value="price-desc">💰 價格：由高到低</option>
+          <option value="newest">刊登：由近到遠</option>
+          <option value="oldest">刊登：由遠到近</option>
+          <option value="price-asc">價格：由低到高</option>
+          <option value="price-desc">價格：由高到低</option>
         </select>
       </section>
 
-      <!-- 書籍列表 -->
       <section id="books-grid" class="grid">
         <div class="empty-state">
-          <div class="empty-state-icon">📖</div>
-          <p>載入書籍資料中...</p>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <p>正在同步書籍資料...</p>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- 高科大 Google 帳號登入彈窗 -->
+  <footer>
+    <div class="container footer-inner">
+      <div>國立高雄科技大學 校內二手教科書交流平台</div>
+      <div>涵蓋建工 · 第一 · 楠梓 · 燕巢 · 旗津五校區</div>
+    </div>
+  </footer>
+
+  <!-- 高科大 Google 登入彈窗 -->
   <dialog id="login-dialog">
     <div class="modal-header">
       <h3>高科大單一簽入驗證</h3>
-      <button class="modal-close" onclick="document.getElementById('login-dialog').close()">✕</button>
+      <button class="modal-close" aria-label="關閉" onclick="document.getElementById('login-dialog').close()">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <p style="font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 1rem;">
-      為確保交易安全並杜絕校外廣告，本平台限使用國立高雄科技大學學校信箱（<strong>@nkust.edu.tw</strong>）登入。
+    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.9rem;">
+      為確保校內交易安全並杜絕外部廣告，本平台限使用國立高雄科技大學信箱（<strong>@nkust.edu.tw</strong>）登入。
     </p>
-    <div style="background: var(--primary-light); border: 1px solid #c7d2fe; color: #3730a3; padding: 0.9rem; border-radius: 12px; font-size: 0.85rem; margin-bottom: 1.35rem; line-height: 1.55;">
-      💡 點擊下方按鈕後，請在 Google 帳戶清單中選擇 <strong>「學號@nkust.edu.tw」</strong> 帳號（若選到一般 @gmail.com 將無法登入）。
+    <div style="background: var(--brand-soft); border: 1px solid #cbd9f0; color: var(--brand); padding: 0.85rem; border-radius: 8px; font-size: 0.83rem; margin-bottom: 1.25rem;">
+      請在 Google 帳戶清單中選擇 <strong>學號@nkust.edu.tw</strong>（一般 @gmail.com 無法登入）。
     </div>
-    <button type="button" class="btn-google" style="width: 100%;" onclick="startGoogleLogin()">
-      <svg width="20" height="20" viewBox="0 0 48 48">
+    <button type="button" class="btn-google" onclick="startGoogleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
         <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
         <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
       </svg>
-      <span>使用高科大 Google 帳戶登入 (@nkust.edu.tw)</span>
+      <span>使用 Google 學校帳戶登入 (@nkust.edu.tw)</span>
     </button>
   </dialog>
 
@@ -677,11 +815,13 @@
   <dialog id="post-dialog">
     <div class="modal-header">
       <h3 id="post-modal-title">刊登二手教科書</h3>
-      <button class="modal-close" onclick="document.getElementById('post-dialog').close()">✕</button>
+      <button class="modal-close" aria-label="關閉" onclick="document.getElementById('post-dialog').close()">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <form id="post-form" onsubmit="submitBook(event)">
       <div class="form-group">
-        <label>書籍封面照片（選填，系統自動壓縮儲存）</label>
+        <label>書籍封面照片（選填，自動壓縮儲存）</label>
         <input type="file" id="book-cover" accept="image/*" onchange="previewCover(event)" />
         <div id="cover-preview" class="preview-box hidden"></div>
       </div>
@@ -710,7 +850,7 @@
         <input type="text" id="book-prof" placeholder="例如：王大明" />
       </div>
       <div class="form-group">
-        <label>系所分類（高科大各學院系所） *</label>
+        <label>系所分類 *</label>
         <select id="book-dept" required></select>
       </div>
       <div class="form-group">
@@ -743,15 +883,17 @@
         <label>面交地點或備註（選填）</label>
         <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
       </div>
-      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.75rem;">確認上架</button>
+      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.7rem;">確認上架</button>
     </form>
   </dialog>
 
-  <!-- 編輯書籍資訊彈窗 -->
+  <!-- 編輯書籍彈窗 -->
   <dialog id="edit-dialog">
     <div class="modal-header">
-      <h3>✏️ 編輯書籍資訊</h3>
-      <button class="modal-close" onclick="document.getElementById('edit-dialog').close()">✕</button>
+      <h3>編輯書籍資訊</h3>
+      <button class="modal-close" aria-label="關閉" onclick="document.getElementById('edit-dialog').close()">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <form id="edit-form" onsubmit="saveEditBook(event)">
       <input type="hidden" id="edit-book-id" />
@@ -813,131 +955,43 @@
         <label>面交地點或備註</label>
         <input type="text" id="edit-note" />
       </div>
-      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.75rem;">儲存修改</button>
+      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.7rem;">儲存修改</button>
     </form>
   </dialog>
 
-  <!-- 站內一對一私密聯絡對話彈窗 -->
+  <!-- 私密聯絡對話彈窗 -->
   <dialog id="chat-dialog">
     <div class="modal-header">
       <div>
-        <h3 id="chat-book-title" style="font-size: 1.08rem;">私密聯絡</h3>
+        <h3 id="chat-book-title">私密聯絡</h3>
         <p id="chat-sub-info" class="hint"></p>
       </div>
-      <button class="modal-close" onclick="closeChatModal()">✕</button>
+      <button class="modal-close" aria-label="關閉" onclick="closeChatModal()">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <p class="hint" style="margin-bottom: 0.75rem;">🔒 此為一對一私密對話，僅賣家與預約買家可見。</p>
+    <p class="hint" style="margin-bottom: 0.65rem;">一對一私密對話，僅刊登者與預約同學可見。</p>
     <div id="chat-messages" class="chat-box">
-      <p style="color: var(--muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
+      <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
     </div>
     <form class="chat-input-row" onsubmit="sendChatMessage(event)">
       <input type="text" id="chat-input" placeholder="輸入訊息約面交時間或地點..." required autocomplete="off" />
-      <button type="submit" id="btn-send-msg" class="btn-primary" style="white-space: nowrap;">傳送</button>
+      <button type="submit" id="btn-send-msg" class="btn-primary">傳送</button>
     </form>
   </dialog>
 
   <script>
-    // ==========================================
-    // 0. 高科大完整學院與系所清單
-    // ==========================================
     const NKUST_DEPARTMENTS = [
-      {
-        college: "通識 / 共同課程",
-        depts: ["通識教育課程", "共同科目（國文/英文）"]
-      },
-      {
-        college: "工學院",
-        depts: [
-          "化學工程與材料工程系",
-          "土木工程系",
-          "機械工程系",
-          "模具工程系",
-          "工業工程與管理系",
-          "環境與安全衛生工程系",
-          "營建工程系",
-          "機電工程系"
-        ]
-      },
-      {
-        college: "電機與資訊學院",
-        depts: [
-          "電機工程系",
-          "電子工程系",
-          "資訊工程系",
-          "電腦與通訊工程系",
-          "光電工程系",
-          "半導體工程系"
-        ]
-      },
-      {
-        college: "管理學院",
-        depts: [
-          "工業管理系",
-          "企業管理系",
-          "資訊管理系",
-          "行銷與流通管理系",
-          "運籌管理系",
-          "風險管理與保險系",
-          "科技法律研究所",
-          "人力資源發展系",
-          "國際企業系",
-          "會計資訊系",
-          "金融資訊系",
-          "財政稅務系",
-          "財務管理系",
-          "觀光管理系",
-          "國際管理碩士學位學程"
-        ]
-      },
-      {
-        college: "海洋商務學院",
-        depts: [
-          "航運管理系",
-          "供應鏈管理系",
-          "海洋休閒管理系",
-          "商務資訊應用系"
-        ]
-      },
-      {
-        college: "海事學院",
-        depts: [
-          "輪機工程系",
-          "航運技術系",
-          "造船及海洋工程系",
-          "電訊工程系",
-          "海事資訊科技系"
-        ]
-      },
-      {
-        college: "水圈學院",
-        depts: [
-          "水產食品科學系",
-          "水產養殖系",
-          "海洋生物技術系",
-          "海洋環境工程系",
-          "漁業科技與管理系"
-        ]
-      },
-      {
-        college: "人文社會學院",
-        depts: [
-          "應用英語系",
-          "應用日語系",
-          "應用德語系",
-          "文化創意產業系"
-        ]
-      },
-      {
-        college: "創新設計學院",
-        depts: [
-          "工業設計系",
-          "智慧自動化系統系"
-        ]
-      },
-      {
-        college: "其他",
-        depts: ["其他系所 / 學程"]
-      }
+      { college: "通識 / 共同課程", depts: ["通識教育課程", "共同科目（國文/英文）"] },
+      { college: "工學院", depts: ["化學工程與材料工程系", "土木工程系", "機械工程系", "模具工程系", "工業工程與管理系", "環境與安全衛生工程系", "營建工程系", "機電工程系"] },
+      { college: "電機與資訊學院", depts: ["電機工程系", "電子工程系", "資訊工程系", "電腦與通訊工程系", "光電工程系", "半導體工程系"] },
+      { college: "管理學院", depts: ["工業管理系", "企業管理系", "資訊管理系", "行銷與流通管理系", "運籌管理系", "風險管理與保險系", "科技法律研究所", "人力資源發展系", "國際企業系", "會計資訊系", "金融資訊系", "財政稅務系", "財務管理系", "觀光管理系", "國際管理碩士學位學程"] },
+      { college: "海洋商務學院", depts: ["航運管理系", "供應鏈管理系", "海洋休閒管理系", "商務資訊應用系"] },
+      { college: "海事學院", depts: ["輪機工程系", "航運技術系", "造船及海洋工程系", "電訊工程系", "海事資訊科技系"] },
+      { college: "水圈學院", depts: ["水產食品科學系", "水產養殖系", "海洋生物技術系", "海洋環境工程系", "漁業科技與管理系"] },
+      { college: "人文社會學院", depts: ["應用英語系", "應用日語系", "應用德語系", "文化創意產業系"] },
+      { college: "創新設計學院", depts: ["工業設計系", "智慧自動化系統系"] },
+      { college: "其他", depts: ["其他系所 / 學程"] }
     ];
 
     function populateDepartmentSelects() {
@@ -947,7 +1001,7 @@
         </optgroup>
       `).join('');
 
-      document.getElementById('dept-filter').innerHTML = `<option value="">🎓 所有系所 / 分類</option>${groupsHtml}`;
+      document.getElementById('dept-filter').innerHTML = `<option value="">所有系所 / 分類</option>${groupsHtml}`;
       document.getElementById('book-dept').innerHTML = groupsHtml;
       document.getElementById('edit-dept').innerHTML = groupsHtml;
     }
@@ -960,9 +1014,6 @@
       return dept.replace(/學系$/, '系');
     }
 
-    // ==========================================
-    // 1. Firebase 與 Google 登入設定（純原生，零外部套件）
-    // ==========================================
     const API_KEY = "AIzaSyDBIPy_zFtZYvUaykEWhIoJQZ5MhqjBbgE";
     const PROJECT_ID = "books-be49f";
     const FIRESTORE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
@@ -981,24 +1032,17 @@
     let chatPollTimer = null;
 
     const ZONE_CONFIG = {
-      sell: {
-        title: '🏷️ 出售專區',
-        subtitle: '瀏覽同學釋出的二手課本，校內面交省運費',
-        postBtn: '+ 刊登出售書籍',
-        modalTitle: '🏷️ 刊登出售書籍'
-      },
-      buy: {
-        title: '🙋 徵求專區',
-        subtitle: '找不到需要的課本？發文徵求或幫忙同學圓夢',
-        postBtn: '+ 刊登徵求書籍',
-        modalTitle: '🙋 刊登徵求書籍'
-      },
-      free: {
-        title: '🎁 免費贈送專區',
-        subtitle: '學長姐愛心傳承，讓好書繼續發揮價值',
-        postBtn: '+ 刊登免費贈書',
-        modalTitle: '🎁 刊登免費贈送書籍'
-      }
+      sell: { title: '出售專區', subtitle: '瀏覽同學釋出的二手課本，校內面交省運費', postBtn: '刊登出售書籍', modalTitle: '刊登出售書籍' },
+      buy: { title: '徵求專區', subtitle: '找不到需要的課本？發文徵求讓有書的同學主動聯繫', postBtn: '刊登徵求書籍', modalTitle: '刊登徵求書籍' },
+      free: { title: '免費贈送專區', subtitle: '學長姐愛心傳承，讓好書繼續發揮價值', postBtn: '刊登免費贈書', modalTitle: '刊登免費贈送書籍' }
+    };
+
+    const ICONS = {
+      plus: `<svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+      lock: `<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
+      pin: `<svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+      chat: `<svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+      book: `<svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
     };
 
     function startGoogleLogin() {
@@ -1046,7 +1090,7 @@
 
         const email = (data.email || '').toLowerCase();
         if (!email.endsWith('@nkust.edu.tw')) {
-          alert(`❌ 登入失敗：你選擇的是「${data.email}」。\n本平台僅限高科大 @nkust.edu.tw 學校信箱使用，請重新點擊登入並選擇學校帳號！`);
+          alert(`登入失敗：你選擇的是「${data.email}」。\n本平台僅限高科大 @nkust.edu.tw 學校信箱使用。`);
           return;
         }
 
@@ -1123,9 +1167,6 @@
       return data;
     }
 
-    // ==========================================
-    // 2. 封面照片預覽與壓縮
-    // ==========================================
     function previewCover(event) {
       const file = event.target.files[0];
       const box = document.getElementById('cover-preview');
@@ -1165,14 +1206,10 @@
       });
     }
 
-    // ==========================================
-    // 3. 左側專區切換、導覽列與個人管理分頁列
-    // ==========================================
     function renderSideMenu() {
       ['sell', 'buy', 'free'].forEach(t => {
         const zoneList = allBooks.filter(b => b.type === t);
         document.getElementById(`count-${t}`).textContent = zoneList.length;
-
         const hasUnread = Boolean(currentUser) && zoneList.some(b => hasUnreadMessage(b));
         document.getElementById(`dot-${t}`).classList.toggle('hidden', !hasUnread);
       });
@@ -1180,18 +1217,16 @@
       document.querySelectorAll('.side-item').forEach(btn => {
         const t = btn.dataset.type;
         btn.classList.remove('active-sell', 'active-buy', 'active-free');
-        if (t === currentZone) {
-          btn.classList.add(`active-${t}`);
-        }
+        if (t === currentZone) btn.classList.add(`active-${t}`);
       });
 
       const cfg = ZONE_CONFIG[currentZone];
       const actionBtn = currentUser
-        ? `<button class="btn-primary" onclick="openPostModal('${currentZone}')">${cfg.postBtn}</button>`
-        : `<button class="btn-outline" onclick="openLogin()">🔒 登入後可${cfg.postBtn.replace('+ ', '')}</button>`;
+        ? `<button class="btn-primary" onclick="openPostModal('${currentZone}')">${ICONS.plus}<span>${cfg.postBtn}</span></button>`
+        : `<button class="btn-outline" onclick="openLogin()">${ICONS.lock}<span>登入後${cfg.postBtn}</span></button>`;
 
       document.getElementById('zone-header').innerHTML = `
-        <div>
+        <div class="zone-title-wrap">
           <div class="zone-title">${cfg.title}</div>
           <div class="zone-subtitle">${cfg.subtitle}</div>
         </div>
@@ -1211,15 +1246,15 @@
       if (currentUser) {
         const userLabel = currentUser.displayName
           ? `${escapeHtml(currentUser.displayName)} (${escapeHtml(currentUser.email.split('@')[0])})`
-          : escapeHtml(currentUser.email);
+          : escapeHtml(currentUser.email.split('@')[0]);
         nav.innerHTML = `
-          <span class="user-pill">🎓 ${userLabel}</span>
-          <button class="btn-white" onclick="openPostModal(currentZone)">+ 刊登書籍</button>
-          <button class="btn-nav-outline" onclick="logout()">登出</button>
+          <span class="user-pill"><span class="user-dot"></span>${userLabel}</span>
+          <button class="btn-primary" onclick="openPostModal(currentZone)">${ICONS.plus}<span>刊登書籍</span></button>
+          <button class="btn-ghost" onclick="logout()">登出</button>
         `;
       } else {
         nav.innerHTML = `
-          <button class="btn-white" onclick="openLogin()">高科大 Google 登入</button>
+          <button class="btn-primary" onclick="openLogin()">高科大 Google 登入</button>
         `;
       }
       renderSideMenu();
@@ -1239,20 +1274,19 @@
       const myPosts = zoneBooks.filter(b => b.ownerId === currentUser.uid);
       const myPostsReservedCount = myPosts.filter(b => b.status === 'reserved').length;
       const myPostsUnread = myPosts.some(b => hasUnreadMessage(b));
-
       const myRes = zoneBooks.filter(b => b.status === 'reserved' && b.buyerId === currentUser.uid);
       const myResUnread = myRes.some(b => hasUnreadMessage(b));
 
       bar.innerHTML = `
         <button class="tab-btn ${currentTab === 'all' ? 'active' : ''}" onclick="switchTab('all')">
-          📚 本區全部書單 <span class="tab-badge">${zoneBooks.length}</span>
+          本區全部 <span class="tab-badge">${zoneBooks.length}</span>
         </button>
         <button class="tab-btn ${currentTab === 'my-posts' ? 'active' : ''}" onclick="switchTab('my-posts')">
-          🏷️ 我刊登的書 <span class="tab-badge">${myPosts.length}${myPostsReservedCount ? ` · ${myPostsReservedCount}本已預約` : ''}</span>
+          我刊登的書 <span class="tab-badge">${myPosts.length}${myPostsReservedCount ? ` · ${myPostsReservedCount} 已預約` : ''}</span>
           ${myPostsUnread ? '<span class="unread-dot" title="有新訊息"></span>' : ''}
         </button>
         <button class="tab-btn ${currentTab === 'my-reservations' ? 'active' : ''}" onclick="switchTab('my-reservations')">
-          📌 我預約的書 <span class="tab-badge">${myRes.length}</span>
+          我預約的書 <span class="tab-badge">${myRes.length}</span>
           ${myResUnread ? '<span class="unread-dot" title="有新訊息"></span>' : ''}
         </button>
       `;
@@ -1281,9 +1315,7 @@
       } else {
         priceInput.readOnly = false;
         if (Number(priceInput.value) === 0) priceInput.value = 300;
-        priceLabel.textContent = selectedType === 'buy'
-          ? '預算價格（新台幣）*'
-          : '出售價格（新台幣）*';
+        priceLabel.textContent = selectedType === 'buy' ? '預算價格（新台幣）*' : '出售價格（新台幣）*';
       }
     }
 
@@ -1292,10 +1324,8 @@
       const box = document.getElementById('cover-preview');
       box.classList.add('hidden');
       box.innerHTML = '';
-
       document.getElementById('book-type').value = presetType;
       onPostTypeChange();
-
       document.getElementById('post-dialog').showModal();
     }
 
@@ -1307,9 +1337,6 @@
       filterBooks();
     }
 
-    // ==========================================
-    // 4. 書籍讀取、上架、編輯、預約與下架
-    // ==========================================
     async function loadBooks() {
       try {
         const res = await fetch(`${FIRESTORE_URL}/books?pageSize=300`);
@@ -1348,8 +1375,7 @@
         filterBooks();
       } catch (err) {
         document.getElementById('books-grid').innerHTML = `
-          <div class="empty-state" style="color: #dc2626;">
-            <div class="empty-state-icon">⚠️</div>
+          <div class="empty-state" style="color: var(--danger-text);">
             <p>載入失敗：${escapeHtml(err.message)}</p>
           </div>
         `;
@@ -1431,7 +1457,6 @@
       document.getElementById('edit-price').value = book.price;
       document.getElementById('edit-condition').value = book.condition || '八成新（有重點螢光筆 / 原子筆筆記）';
       document.getElementById('edit-note').value = book.note || '';
-
       document.getElementById('edit-dialog').showModal();
     }
 
@@ -1512,16 +1537,12 @@
       try {
         const data = await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages?pageSize=200`);
         const docs = data.documents || [];
-        
         await Promise.all(
           docs.map(doc => {
             const msgId = doc.name.split('/').pop();
-            return firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages/${msgId}`, {
-              method: 'DELETE'
-            });
+            return firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages/${msgId}`, { method: 'DELETE' });
           })
         );
-
         if (currentUser) {
           const map = getReadMap();
           delete map[bookId];
@@ -1538,7 +1559,6 @@
 
       try {
         await clearBookMessages(bookId);
-
         await firestoreFetch(
           `${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status&updateMask.fieldPaths=buyerId&updateMask.fieldPaths=buyerEmail&updateMask.fieldPaths=lastMsgAt&updateMask.fieldPaths=lastMsgSender`,
           {
@@ -1555,10 +1575,7 @@
           }
         );
 
-        if (activeChatBook && activeChatBook.id === bookId) {
-          closeChatModal();
-        }
-
+        if (activeChatBook && activeChatBook.id === bookId) closeChatModal();
         alert("已取消預約，並已清除先前的對話紀錄！");
         await loadBooks();
       } catch (err) {
@@ -1599,9 +1616,7 @@
       try {
         await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}?updateMask.fieldPaths=status`, {
           method: 'PATCH',
-          body: JSON.stringify({
-            fields: { status: { stringValue: "sold" } }
-          })
+          body: JSON.stringify({ fields: { status: { stringValue: "sold" } } })
         });
         alert("書籍已成功下架！");
         await loadBooks();
@@ -1610,9 +1625,6 @@
       }
     }
 
-    // ==========================================
-    // 5. 站內一對一私密留言對話
-    // ==========================================
     async function openChatModal(bookId) {
       if (!currentUser) return openLogin();
       activeChatBook = allBooks.find(b => b.id === bookId);
@@ -1624,7 +1636,7 @@
       filterBooks();
 
       const isOwner = currentUser.uid === activeChatBook.ownerId;
-      document.getElementById('chat-book-title').textContent = `💬 ${activeChatBook.title}`;
+      document.getElementById('chat-book-title').textContent = activeChatBook.title;
       document.getElementById('chat-sub-info').textContent = isOwner
         ? `預約同學：${activeChatBook.buyerEmail}`
         : `刊登同學：${activeChatBook.ownerEmail}`;
@@ -1667,7 +1679,7 @@
         }
 
         if (!msgs.length) {
-          box.innerHTML = `<p style="color: var(--muted); text-align: center; margin-top: 2rem; font-size: 0.88rem;">尚無對話紀錄，傳送第一則訊息開始約面交吧！</p>`;
+          box.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem; font-size: 0.85rem;">尚無對話紀錄，傳送第一則訊息開始約面交吧！</p>`;
           return;
         }
 
@@ -1686,7 +1698,7 @@
 
         if (shouldScroll) box.scrollTop = box.scrollHeight;
       } catch (err) {
-        box.innerHTML = `<p style="color: #dc2626; font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
+        box.innerHTML = `<p style="color: var(--danger-text); font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
       }
     }
 
@@ -1747,9 +1759,6 @@
       }
     }
 
-    // ==========================================
-    // 6. 搜尋篩選、排序與畫面渲染
-    // ==========================================
     function formatDateTime(ts) {
       if (!ts) return '未知時間';
       const d = new Date(ts);
@@ -1763,12 +1772,12 @@
         const zoneLabel = { sell: '出售', buy: '徵求', free: '免費贈送' }[currentZone];
         const emptyHints = {
           'all': `目前「${zoneLabel}專區」沒有符合條件的書籍。`,
-          'my-posts': `你在「${zoneLabel}專區」還沒有刊登任何書籍，點擊上方「${ZONE_CONFIG[currentZone].postBtn}」開始吧！`,
-          'my-reservations': `你在「${zoneLabel}專區」目前還沒有預約任何書籍。`
+          'my-posts': `你在「${zoneLabel}專區」尚未刊登書籍，點擊右上角按鈕即可新增。`,
+          'my-reservations': `你在「${zoneLabel}專區」目前沒有預約中的書籍。`
         };
         grid.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-icon">📭</div>
+            ${ICONS.book}
             <p>${emptyHints[currentTab] || emptyHints.all}</p>
           </div>
         `;
@@ -1792,44 +1801,48 @@
 
         const coverHtml = b.imageData
           ? `<img class="cover-img" src="${b.imageData}" alt="${escapeHtml(b.title)}" loading="lazy" />`
-          : `<div class="cover-placeholder"><span style="font-size:2.4rem;">📘</span><span>未提供封面照片</span></div>`;
+          : `<div class="cover-placeholder">${ICONS.book}<span>未提供封面照片</span></div>`;
 
         const reservedBanner = b.status === 'reserved'
-          ? `<span class="reserved-banner">⏳ 已預約保留中</span>`
+          ? `<span class="reserved-banner">已預約保留中</span>`
           : '';
 
         const campusBanner = b.campus
-          ? `<span class="campus-banner">📍 ${escapeHtml(b.campus)}</span>`
+          ? `<span class="campus-banner">${ICONS.pin}<span>${escapeHtml(b.campus)}</span></span>`
           : '';
 
         let statusNoticeHtml = '';
         if (isOwner && b.status === 'reserved') {
-          statusNoticeHtml = `<div class="reserved-info">🔔 已被 <strong>${escapeHtml(b.buyerEmail)}</strong> 預約，請點下方「站內聯絡」約面交</div>`;
+          statusNoticeHtml = `<div class="reserved-info">已被 <strong>${escapeHtml(b.buyerEmail)}</strong> 預約，請點選「站內聯絡」確認面交。</div>`;
         } else if (isMyReservation) {
-          statusNoticeHtml = `<div class="reserved-info">✅ 你已成功預約此書，請點下方「站內聯絡」與對方約面交</div>`;
+          statusNoticeHtml = `<div class="reserved-info">已預約成功，請點選「站內聯絡」與對方確認面交。</div>`;
         }
 
         const unreadBadgeHtml = unread ? `<span class="btn-unread-badge">新訊息</span>` : '';
+        const isFree = b.type === 'free' || b.price === 0;
 
         let actionsHtml = '';
+        let inlinePrice = false;
         if (!isLoggedIn) {
-          actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 登入預約與聯絡</button>`;
+          actionsHtml = `<button class="btn-lock" onclick="openLogin()">${ICONS.lock}<span>登入以預約與聯絡</span></button>`;
         } else if (isOwner) {
           actionsHtml = `
-            ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡${unreadBadgeHtml}</button>` : ''}
-            <button class="btn-outline" onclick="openEditModal('${b.id}')">✏️ 編輯</button>
+            ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>` : ''}
+            <button class="btn-outline" onclick="openEditModal('${b.id}')">編輯</button>
             ${b.status === 'reserved' ? `<button class="btn-outline" onclick="resetBookStatus('${b.id}')">釋出</button>` : ''}
             <button class="btn-danger" onclick="takeDownBook('${b.id}')">下架</button>
           `;
         } else if (isMyReservation) {
           actionsHtml = `
-            <button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡對方${unreadBadgeHtml}</button>
+            <button class="btn-primary" onclick="openChatModal('${b.id}')">${ICONS.chat}<span>站內聯絡</span>${unreadBadgeHtml}</button>
             <button class="btn-warning" onclick="cancelReservation('${b.id}')">取消預約</button>
           `;
         } else if (isReservedByOther) {
-          actionsHtml = `<button class="btn-outline" disabled>已被其他同學預約</button>`;
+          inlinePrice = true;
+          actionsHtml = `<button class="btn-outline" disabled>已被預約</button>`;
         } else {
-          const reserveLabel = b.type === 'buy' ? '📌 我有此書（接單聯絡）' : '📌 預約此書';
+          inlinePrice = true;
+          const reserveLabel = b.type === 'buy' ? '我有此書' : '預約此書';
           actionsHtml = `<button class="btn-success" onclick="reserveBook('${b.id}')">${reserveLabel}</button>`;
         }
 
@@ -1847,16 +1860,18 @@
                   <span class="badge ${badge.cls}">${badge.text}</span>
                 </div>
                 <h2 class="book-title">${escapeHtml(b.title)}</h2>
-                ${b.isbn ? `<p class="book-meta isbn-tag">ISBN：${escapeHtml(b.isbn)}</p>` : ''}
-                <p class="book-meta">📖 課程：${escapeHtml(b.course)} ${b.professor ? `(${escapeHtml(b.professor)})` : ''}</p>
-                <p class="book-meta">✨ 書況：${escapeHtml(b.condition || '未註明')}</p>
-                ${b.note ? `<p class="book-meta">📝 備註：${escapeHtml(b.note)}</p>` : ''}
-                <p class="book-time">🕒 刊登於 ${formatDateTime(b.createdAt)}</p>
+                <div class="meta-list">
+                  ${b.isbn ? `<div class="meta-row"><span class="meta-label">ISBN</span><span class="isbn-code">${escapeHtml(b.isbn)}</span></div>` : ''}
+                  <div class="meta-row"><span class="meta-label">課程</span><span>${escapeHtml(b.course)} ${b.professor ? `· ${escapeHtml(b.professor)}` : ''}</span></div>
+                  <div class="meta-row"><span class="meta-label">書況</span><span>${escapeHtml(b.condition || '未註明')}</span></div>
+                  ${b.note ? `<div class="meta-row"><span class="meta-label">備註</span><span>${escapeHtml(b.note)}</span></div>` : ''}
+                </div>
+                <p class="book-time">刊登於 ${formatDateTime(b.createdAt)}</p>
                 ${statusNoticeHtml}
               </div>
               <div class="card-footer">
-                <span class="price">${b.type === 'free' || b.price === 0 ? '免費' : `NT$ ${b.price}`}</span>
-                <div class="action-group">${actionsHtml}</div>
+                <span class="price ${isFree ? 'is-free' : ''}">${isFree ? '免費' : `NT$ ${b.price}`}</span>
+                <div class="action-group ${inlinePrice ? 'inline-price' : ''}">${actionsHtml}</div>
               </div>
             </div>
           </article>
@@ -1873,7 +1888,6 @@
 
       const filtered = allBooks.filter(b => {
         if (b.type !== currentZone) return false;
-
         if (currentTab === 'my-posts' && (!currentUser || b.ownerId !== currentUser.uid)) return false;
         if (currentTab === 'my-reservations' && (!currentUser || b.status !== 'reserved' || b.buyerId !== currentUser.uid)) return false;
 
@@ -1888,16 +1902,8 @@
 
       filtered.sort((a, b) => {
         if (sortMode === 'oldest') return a.createdAt - b.createdAt;
-        if (sortMode === 'price-asc') {
-          const pa = a.type === 'free' ? 0 : a.price;
-          const pb = b.type === 'free' ? 0 : b.price;
-          return pa - pb;
-        }
-        if (sortMode === 'price-desc') {
-          const pa = a.type === 'free' ? 0 : a.price;
-          const pb = b.type === 'free' ? 0 : b.price;
-          return pb - pa;
-        }
+        if (sortMode === 'price-asc') return (a.type === 'free' ? 0 : a.price) - (b.type === 'free' ? 0 : b.price);
+        if (sortMode === 'price-desc') return (b.type === 'free' ? 0 : b.price) - (a.type === 'free' ? 0 : a.price);
         return b.createdAt - a.createdAt;
       });
 
@@ -1913,7 +1919,6 @@
     document.getElementById('dept-filter').addEventListener('change', filterBooks);
     document.getElementById('sort-select').addEventListener('change', filterBooks);
 
-    // 啟動初始化
     (async function init() {
       populateDepartmentSelects();
       await handleGoogleOAuthCallback();
