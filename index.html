@@ -4,142 +4,572 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>高科大二手教科書交換平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #4f46e5;
       --primary-hover: #4338ca;
-      --bg: #f8fafc;
+      --primary-light: #eef2ff;
+      --bg: #f1f5f9;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%);
       --card-bg: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
+      --text-secondary: #475569;
       --muted: #64748b;
       --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    
-    /* 導覽列 */
-    nav { background: var(--primary); color: #fff; padding: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .nav-title { font-size: 1.25rem; font-weight: 700; }
-    
-    /* 按鈕與輸入框 */
-    button { cursor: pointer; border: none; border-radius: 6px; padding: 0.5rem 0.85rem; font-size: 0.86rem; font-weight: 600; transition: 0.2s; position: relative; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-white { background: #fff; color: var(--primary); }
-    .btn-white:hover { background: #eef2ff; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-success:hover { background: #15803d; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* 美化捲軸 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* 導覽列（毛玻璃漸層） */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(79, 70, 229, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 0.9rem 0;
+      box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .nav-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .nav-actions-wrap { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .user-pill {
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 500;
+    }
+
+    /* 按鈕系統 */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .btn-white:hover { background: #f8fafc; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    }
+    .btn-success:hover { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); transform: translateY(-1px); }
+
     .btn-warning { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .btn-warning:hover { background: #fde68a; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-lock { background: #f1f5f9; border: 1px dashed #94a3b8; color: #475569; font-size: 0.85rem; }
-    .btn-lock:hover { background: #e2e8f0; color: var(--primary); border-color: var(--primary); }
-    .btn-danger { background: #fee2e2; color: #dc2626; font-size: 0.82rem; padding: 0.4rem 0.65rem; }
-    
-    /* Google 登入按鈕樣式 */
-    .btn-google { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.65rem 1rem; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .btn-google:hover { background: #f8fafc; border-color: #94a3b8; }
 
-    input, select { width: 100%; padding: 0.58rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; background: #fff; }
-    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--text); }
 
-    /* 雙欄主版面（左側選單 + 右側內容區） */
-    .layout-wrapper { display: grid; grid-template-columns: 230px 1fr; gap: 1.5rem; margin-top: 1.25rem; align-items: start; }
-    @media (max-width: 860px) {
-      .layout-wrapper { grid-template-columns: 1fr; gap: 1rem; }
+    .btn-nav-outline {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+    .btn-nav-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-lock {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      color: #475569;
+      font-size: 0.83rem;
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+    }
+    .btn-lock:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+    .btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 0.82rem; padding: 0.45rem 0.7rem; }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* Google 登入按鈕 */
+    .btn-google {
+      background: #fff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem 1.1rem;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-google:hover { background: #f8fafc; border-color: #94a3b8; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* 輸入框與下拉選單 */
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    input::placeholder { color: #94a3b8; }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
     }
 
-    /* 左側交易專區選單 */
-    .sidebar { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; position: sticky; top: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-    .sidebar-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem; padding-left: 0.4rem; }
-    .side-menu { display: flex; flex-direction: column; gap: 0.4rem; }
-    .side-item { width: 100%; text-align: left; background: transparent; color: var(--text); padding: 0.7rem 0.85rem; border-radius: 8px; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid transparent; }
-    .side-item:hover { background: #f1f5f9; }
-    .side-item.active-sell { background: #dcfce7; color: #15803d; border-color: #86efac; }
-    .side-item.active-buy { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
-    .side-item.active-free { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
-    .side-right { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .side-count { font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 99px; background: rgba(0,0,0,0.06); font-weight: 700; }
+    /* 雙欄主版面 */
+    .layout-wrapper {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 1.75rem;
+      margin-top: 1.75rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout-wrapper { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+    }
 
-    @media (max-width: 860px) {
-      .sidebar { position: static; padding: 0.75rem; }
+    /* 左側選單 */
+    .sidebar {
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      position: sticky;
+      top: 5.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+      padding-left: 0.5rem;
+    }
+    .side-menu { display: flex; flex-direction: column; gap: 0.5rem; }
+    .side-item {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .side-item:hover { background: #f8fafc; color: var(--text); transform: translateX(2px); }
+    .side-item.active-sell { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.08); }
+    .side-item.active-buy { background: #fffbeb; color: #b45309; border-color: #fde68a; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08); }
+    .side-item.active-free { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08); }
+
+    .side-right { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .side-count {
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.06);
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { position: static; padding: 0.85rem; border-radius: var(--radius-md); }
       .sidebar-title { display: none; }
-      .side-menu { flex-direction: row; overflow-x: auto; }
-      .side-item { justify-content: center; gap: 0.4rem; white-space: nowrap; padding: 0.55rem 0.75rem; font-size: 0.9rem; }
+      .side-menu { flex-direction: row; overflow-x: auto; padding-bottom: 2px; }
+      .side-item { justify-content: center; white-space: nowrap; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+      .side-item:hover { transform: none; }
     }
 
     /* 專區標題列 */
-    .zone-header { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.2rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .zone-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .zone-header {
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .zone-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .zone-subtitle { font-size: 0.86rem; color: var(--muted); margin-top: 0.15rem; font-weight: 400; }
 
     /* 個人管理分頁列 */
-    .tabs-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .tab-btn { background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 0.5rem 0.95rem; border-radius: 99px; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem; }
-    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .tab-badge { background: rgba(0,0,0,0.08); padding: 0.1rem 0.5rem; border-radius: 99px; font-size: 0.76rem; }
-    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: #fff; }
+    .tabs-bar { display: flex; gap: 0.6rem; margin-bottom: 1.15rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.52rem 1.05rem;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .tab-btn:hover { background: #f8fafc; color: var(--text); border-color: #cbd5e1; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .tab-badge { background: rgba(15, 23, 42, 0.08); padding: 0.12rem 0.5rem; border-radius: 99px; font-size: 0.76rem; }
+    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
     /* 未讀訊息紅點 */
-    .unread-dot { width: 10px; height: 10px; background: #ef4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; animation: pulse 1.6s infinite; flex-shrink: 0; }
-    .btn-unread-badge { position: absolute; top: -6px; right: -6px; background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    .unread-dot {
+      width: 9px;
+      height: 9px;
+      background: #ef4444;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 2px #fff;
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+    .btn-unread-badge {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 99px;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
 
-    /* 搜尋、校區與排序區塊 */
-    .filter-box { background: var(--card-bg); padding: 1rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem; display: grid; grid-template-columns: 1.8fr 1fr 1.3fr 1.1fr; gap: 0.65rem; }
-    @media (max-width: 1024px) { .filter-box { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .filter-box { grid-template-columns: 1fr; } }
+    /* 搜尋篩選區塊 */
+    .filter-box {
+      background: var(--card-bg);
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1.25fr 1.1fr;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 1080px) { .filter-box { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px) { .filter-box { grid-template-columns: 1fr; } }
 
     /* 書籍卡片網格 */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.2rem; padding-bottom: 3rem; }
-    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1.4rem;
+      padding-bottom: 3.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
     /* 封面圖片區 */
-    .cover-wrapper { width: 100%; height: 195px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--border); position: relative; }
-    .cover-img { width: 100%; height: 100%; object-fit: cover; }
-    .cover-placeholder { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 0.85rem; gap: 0.35rem; }
-    .reserved-banner { position: absolute; top: 10px; right: 10px; background: rgba(217, 119, 6, 0.95); color: #fff; padding: 0.25rem 0.65rem; border-radius: 99px; font-size: 0.78rem; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
-    .campus-banner { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.78); color: #fff; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(2px); }
-    
-    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.5rem; }
-    .dept-tag { font-size: 0.8rem; font-weight: 600; color: var(--primary); }
-    .badge { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+    .cover-wrapper {
+      width: 100%;
+      height: 205px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .cover-img { transform: scale(1.04); }
+
+    .cover-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #64748b;
+      font-size: 0.86rem;
+      gap: 0.4rem;
+      font-weight: 500;
+    }
+    .reserved-banner {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(217, 119, 6, 0.94);
+      color: #fff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .campus-banner {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      padding: 0.25rem 0.68rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; gap: 0.5rem; }
+    .dept-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+    .badge { font-size: 0.74rem; padding: 0.2rem 0.65rem; border-radius: 99px; font-weight: 700; white-space: nowrap; }
     .badge-sell { background: #dcfce7; color: #15803d; }
     .badge-buy { background: #fef3c7; color: #b45309; }
     .badge-free { background: #e0f2fe; color: #0369a1; }
-    .book-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .book-meta { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.25rem; }
-    .book-time { font-size: 0.78rem; color: #94a3b8; margin-top: 0.35rem; }
-    .reserved-info { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 0.82rem; padding: 0.45rem 0.65rem; border-radius: 6px; margin-top: 0.5rem; }
-    
-    .card-footer { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .price { font-size: 1.08rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    .book-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-meta { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.3rem; }
+    .isbn-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+    .book-time { font-size: 0.76rem; color: #94a3b8; margin-top: 0.55rem; }
+
+    .reserved-info {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      margin-top: 0.65rem;
+      line-height: 1.45;
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
     .action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
 
+    /* 空狀態提示 */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+    .empty-state-icon { font-size: 2.6rem; margin-bottom: 0.6rem; }
+
     /* 圖片上傳預覽 */
-    .preview-box { margin-top: 0.5rem; width: 100%; height: 150px; border: 1px dashed var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8fafc; }
+    .preview-box {
+      margin-top: 0.6rem;
+      width: 100%;
+      height: 160px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #f8fafc;
+    }
     .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
     /* 站內聊天室介面 */
-    .chat-box { height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.85rem; }
-    .msg-item { max-width: 82%; padding: 0.55rem 0.8rem; border-radius: 10px; font-size: 0.9rem; word-break: break-word; }
-    .msg-mine { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 2px; }
-    .msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 2px; }
-    .msg-meta { font-size: 0.72rem; opacity: 0.75; margin-bottom: 0.2rem; }
-    .chat-input-row { display: flex; gap: 0.5rem; }
+    .chat-box {
+      height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .msg-item {
+      max-width: 82%;
+      padding: 0.65rem 0.95rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .msg-mine {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-other {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta { font-size: 0.72rem; opacity: 0.75; margin-bottom: 0.22rem; }
+    .chat-input-row { display: flex; gap: 0.6rem; }
 
     /* 原生彈窗 (Dialog) */
-    dialog { border: none; border-radius: 12px; padding: 1.5rem; width: 92%; max-width: 480px; max-height: 90vh; overflow-y: auto; margin: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
-    dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 0.5rem; }
-    .form-group { margin-bottom: 0.85rem; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+    dialog {
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      width: 92%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      margin: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.22s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-header h3 { font-size: 1.18rem; font-weight: 700; color: var(--text); }
+    .modal-close {
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -148,7 +578,7 @@
   <nav>
     <div class="container nav-inner">
       <div class="nav-title">📚 高科大二手教科書交換平台</div>
-      <div id="nav-actions"></div>
+      <div id="nav-actions" class="nav-actions-wrap"></div>
     </div>
   </nav>
 
@@ -191,7 +621,7 @@
 
       <!-- 搜尋篩選、校區與排序列 -->
       <section class="filter-box">
-        <input type="text" id="search-input" placeholder="搜尋書名、ISBN、課程名稱或授課教授..." />
+        <input type="text" id="search-input" placeholder="🔍 搜尋書名、ISBN、課程名稱或教授..." />
         <select id="campus-filter" aria-label="校區篩選">
           <option value="">📍 所有面交校區</option>
           <option value="建工校區">建工校區</option>
@@ -212,7 +642,10 @@
 
       <!-- 書籍列表 -->
       <section id="books-grid" class="grid">
-        <p style="color: var(--muted);">載入書籍資料中...</p>
+        <div class="empty-state">
+          <div class="empty-state-icon">📖</div>
+          <p>載入書籍資料中...</p>
+        </div>
       </section>
     </div>
   </main>
@@ -221,12 +654,12 @@
   <dialog id="login-dialog">
     <div class="modal-header">
       <h3>高科大單一簽入驗證</h3>
-      <button class="btn-outline" onclick="document.getElementById('login-dialog').close()">✕</button>
+      <button class="modal-close" onclick="document.getElementById('login-dialog').close()">✕</button>
     </div>
-    <p style="font-size: 0.92rem; color: var(--text); margin-bottom: 0.75rem;">
+    <p style="font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 1rem;">
       為確保交易安全並杜絕校外廣告，本平台限使用國立高雄科技大學學校信箱（<strong>@nkust.edu.tw</strong>）登入。
     </p>
-    <div style="background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; padding: 0.75rem; border-radius: 8px; font-size: 0.84rem; margin-bottom: 1.25rem;">
+    <div style="background: var(--primary-light); border: 1px solid #c7d2fe; color: #3730a3; padding: 0.9rem; border-radius: 12px; font-size: 0.85rem; margin-bottom: 1.35rem; line-height: 1.55;">
       💡 點擊下方按鈕後，請在 Google 帳戶清單中選擇 <strong>「學號@nkust.edu.tw」</strong> 帳號（若選到一般 @gmail.com 將無法登入）。
     </div>
     <button type="button" class="btn-google" style="width: 100%;" onclick="startGoogleLogin()">
@@ -244,7 +677,7 @@
   <dialog id="post-dialog">
     <div class="modal-header">
       <h3 id="post-modal-title">刊登二手教科書</h3>
-      <button class="btn-outline" onclick="document.getElementById('post-dialog').close()">✕</button>
+      <button class="modal-close" onclick="document.getElementById('post-dialog').close()">✕</button>
     </div>
     <form id="post-form" onsubmit="submitBook(event)">
       <div class="form-group">
@@ -310,7 +743,7 @@
         <label>面交地點或備註（選填）</label>
         <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
       </div>
-      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%;">確認上架</button>
+      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.75rem;">確認上架</button>
     </form>
   </dialog>
 
@@ -318,7 +751,7 @@
   <dialog id="edit-dialog">
     <div class="modal-header">
       <h3>✏️ 編輯書籍資訊</h3>
-      <button class="btn-outline" onclick="document.getElementById('edit-dialog').close()">✕</button>
+      <button class="modal-close" onclick="document.getElementById('edit-dialog').close()">✕</button>
     </div>
     <form id="edit-form" onsubmit="saveEditBook(event)">
       <input type="hidden" id="edit-book-id" />
@@ -380,7 +813,7 @@
         <label>面交地點或備註</label>
         <input type="text" id="edit-note" />
       </div>
-      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%;">儲存修改</button>
+      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.75rem;">儲存修改</button>
     </form>
   </dialog>
 
@@ -388,12 +821,12 @@
   <dialog id="chat-dialog">
     <div class="modal-header">
       <div>
-        <h3 id="chat-book-title" style="font-size: 1.05rem;">私密聯絡</h3>
+        <h3 id="chat-book-title" style="font-size: 1.08rem;">私密聯絡</h3>
         <p id="chat-sub-info" class="hint"></p>
       </div>
-      <button class="btn-outline" onclick="closeChatModal()">✕</button>
+      <button class="modal-close" onclick="closeChatModal()">✕</button>
     </div>
-    <p class="hint" style="margin-bottom: 0.6rem;">🔒 此為一對一私密對話，僅賣家與預約買家可見。</p>
+    <p class="hint" style="margin-bottom: 0.75rem;">🔒 此為一對一私密對話，僅賣家與預約買家可見。</p>
     <div id="chat-messages" class="chat-box">
       <p style="color: var(--muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
     </div>
@@ -542,24 +975,27 @@
     }
 
     let allBooks = [];
-    let currentZone = 'sell'; // 左側專區狀態：'sell' | 'buy' | 'free'
-    let currentTab = 'all';   // 個人分頁狀態：'all' | 'my-posts' | 'my-reservations'
+    let currentZone = 'sell';
+    let currentTab = 'all';
     let activeChatBook = null;
     let chatPollTimer = null;
 
     const ZONE_CONFIG = {
       sell: {
         title: '🏷️ 出售專區',
+        subtitle: '瀏覽同學釋出的二手課本，校內面交省運費',
         postBtn: '+ 刊登出售書籍',
         modalTitle: '🏷️ 刊登出售書籍'
       },
       buy: {
         title: '🙋 徵求專區',
+        subtitle: '找不到需要的課本？發文徵求或幫忙同學圓夢',
         postBtn: '+ 刊登徵求書籍',
         modalTitle: '🙋 刊登徵求書籍'
       },
       free: {
         title: '🎁 免費贈送專區',
+        subtitle: '學長姐愛心傳承，讓好書繼續發揮價值',
         postBtn: '+ 刊登免費贈書',
         modalTitle: '🎁 刊登免費贈送書籍'
       }
@@ -681,7 +1117,6 @@
         if (ok) return firestoreFetch(url, options, false);
       }
 
-      // DELETE 成功時若無內容直接回傳空物件
       const text = await res.text();
       const data = text ? JSON.parse(text) : {};
       if (!res.ok) throw new Error(data.error?.message || '操作失敗');
@@ -756,7 +1191,10 @@
         : `<button class="btn-outline" onclick="openLogin()">🔒 登入後可${cfg.postBtn.replace('+ ', '')}</button>`;
 
       document.getElementById('zone-header').innerHTML = `
-        <div class="zone-title">${cfg.title}</div>
+        <div>
+          <div class="zone-title">${cfg.title}</div>
+          <div class="zone-subtitle">${cfg.subtitle}</div>
+        </div>
         <div>${actionBtn}</div>
       `;
     }
@@ -772,12 +1210,12 @@
       const nav = document.getElementById('nav-actions');
       if (currentUser) {
         const userLabel = currentUser.displayName
-          ? `${escapeHtml(currentUser.displayName)} (${escapeHtml(currentUser.email)})`
+          ? `${escapeHtml(currentUser.displayName)} (${escapeHtml(currentUser.email.split('@')[0])})`
           : escapeHtml(currentUser.email);
         nav.innerHTML = `
-          <span style="font-size: 0.85rem; margin-right: 0.5rem;">${userLabel}</span>
+          <span class="user-pill">🎓 ${userLabel}</span>
           <button class="btn-white" onclick="openPostModal(currentZone)">+ 刊登書籍</button>
-          <button class="btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4);" onclick="logout()">登出</button>
+          <button class="btn-nav-outline" onclick="logout()">登出</button>
         `;
       } else {
         nav.innerHTML = `
@@ -909,7 +1347,12 @@
         renderTabs();
         filterBooks();
       } catch (err) {
-        document.getElementById('books-grid').innerHTML = `<p style="color:red;">載入失敗：${escapeHtml(err.message)}</p>`;
+        document.getElementById('books-grid').innerHTML = `
+          <div class="empty-state" style="color: #dc2626;">
+            <div class="empty-state-icon">⚠️</div>
+            <p>載入失敗：${escapeHtml(err.message)}</p>
+          </div>
+        `;
       }
     }
 
@@ -1065,7 +1508,6 @@
       }
     }
 
-    // 新增：刪除該書籍底下所有的站內對話紀錄
     async function clearBookMessages(bookId) {
       try {
         const data = await firestoreFetch(`${FIRESTORE_URL}/books/${bookId}/messages?pageSize=200`);
@@ -1090,7 +1532,6 @@
       }
     }
 
-    // 修改：買家取消預約時，刪除所有歷史訊息並重置書籍狀態
     async function cancelReservation(bookId) {
       if (!currentUser) return;
       if (!confirm("確定要取消預約嗎？取消後先前的對話紀錄將會全部刪除，且其他同學將可以重新預約此書。")) return;
@@ -1325,7 +1766,12 @@
           'my-posts': `你在「${zoneLabel}專區」還沒有刊登任何書籍，點擊上方「${ZONE_CONFIG[currentZone].postBtn}」開始吧！`,
           'my-reservations': `你在「${zoneLabel}專區」目前還沒有預約任何書籍。`
         };
-        grid.innerHTML = `<p style="color: var(--muted);">${emptyHints[currentTab] || emptyHints.all}</p>`;
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <p>${emptyHints[currentTab] || emptyHints.all}</p>
+          </div>
+        `;
         return;
       }
 
@@ -1346,7 +1792,7 @@
 
         const coverHtml = b.imageData
           ? `<img class="cover-img" src="${b.imageData}" alt="${escapeHtml(b.title)}" loading="lazy" />`
-          : `<div class="cover-placeholder"><span style="font-size:2rem;">📘</span><span>未提供封面照片</span></div>`;
+          : `<div class="cover-placeholder"><span style="font-size:2.4rem;">📘</span><span>未提供封面照片</span></div>`;
 
         const reservedBanner = b.status === 'reserved'
           ? `<span class="reserved-banner">⏳ 已預約保留中</span>`
@@ -1367,7 +1813,7 @@
 
         let actionsHtml = '';
         if (!isLoggedIn) {
-          actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 高科大 Google 登入預約與聯絡</button>`;
+          actionsHtml = `<button class="btn-lock" onclick="openLogin()">🔒 登入預約與聯絡</button>`;
         } else if (isOwner) {
           actionsHtml = `
             ${b.status === 'reserved' ? `<button class="btn-primary" onclick="openChatModal('${b.id}')">💬 站內聯絡${unreadBadgeHtml}</button>` : ''}
@@ -1401,11 +1847,11 @@
                   <span class="badge ${badge.cls}">${badge.text}</span>
                 </div>
                 <h2 class="book-title">${escapeHtml(b.title)}</h2>
-                ${b.isbn ? `<p class="book-meta" style="font-family:monospace;font-size:0.78rem;">🔢 ISBN：${escapeHtml(b.isbn)}</p>` : ''}
+                ${b.isbn ? `<p class="book-meta isbn-tag">ISBN：${escapeHtml(b.isbn)}</p>` : ''}
                 <p class="book-meta">📖 課程：${escapeHtml(b.course)} ${b.professor ? `(${escapeHtml(b.professor)})` : ''}</p>
                 <p class="book-meta">✨ 書況：${escapeHtml(b.condition || '未註明')}</p>
                 ${b.note ? `<p class="book-meta">📝 備註：${escapeHtml(b.note)}</p>` : ''}
-                <p class="book-time">🕒 刊登時間：${formatDateTime(b.createdAt)}</p>
+                <p class="book-time">🕒 刊登於 ${formatDateTime(b.createdAt)}</p>
                 ${statusNoticeHtml}
               </div>
               <div class="card-footer">
