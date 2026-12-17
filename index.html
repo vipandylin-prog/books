@@ -9,35 +9,65 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0c234b;
-      --navy-mid: #163a75;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --sky: #0284c7;
-      --sky-soft: #f0f9ff;
-      --rose: #dc2626;
-      --rose-soft: #fef2f2;
+      /* 主品牌與墨色 */
+      --ink: #1b2e4b;
+      --ink-deep: #132138;
+      --ink-light: #2b4570;
+      --gold: #d49b35;
+      --gold-soft: #fdf3dc;
 
-      --bg: #f5f7fb;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --text-2: #475569;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-2: #cbd5e1;
+      /* 頁面與卡片暖紙底色（告別純白） */
+      --canvas: #efece4;
+      --paper: #faf7f0;
+      --paper-inner: #f1ebe0;
+      --paper-border: #cfc6b4;
+      --paper-border-strong: #b8ad98;
 
-      --shadow-xs: 0 1px 2px rgba(12, 35, 75, 0.04);
-      --shadow-sm: 0 4px 12px rgba(12, 35, 75, 0.05), 0 1px 2px rgba(12, 35, 75, 0.03);
-      --shadow-md: 0 14px 30px -10px rgba(12, 35, 75, 0.14), 0 4px 10px -4px rgba(12, 35, 75, 0.06);
-      --shadow-lg: 0 28px 60px -15px rgba(12, 35, 75, 0.25);
+      /* 各小區塊專屬莫蘭迪分色 */
+      --sand-bg: #e7dfd1;
+      --sand-border: #c5b9a5;
+
+      --lavender-bg: #e6e9f3;
+      --lavender-border: #bec5dc;
+
+      --slate-bg: #e0ebf2;
+      --slate-border: #b3c9d9;
+
+      --terracotta-bg: #f6e7e0;
+      --terracotta-border: #dbbba9;
+      --terracotta-text: #8c3d24;
+
+      /* 三大交易專區主題色 */
+      --sell-bg: #e4f1ea;
+      --sell-border: #9ec8b2;
+      --sell-accent: #1e6b4e;
+
+      --buy-bg: #fcf0dc;
+      --buy-border: #e5be82;
+      --buy-accent: #b25d12;
+
+      --free-bg: #e2eff8;
+      --free-border: #9bc3de;
+      --free-accent: #18608c;
+
+      --danger-bg: #fbe8e8;
+      --danger-border: #e4a9a9;
+      --danger-text: #a92828;
+
+      /* 文字層次 */
+      --text: #1c2431;
+      --text-2: #465366;
+      --muted: #677487;
+
+      /* 實體感手札陰影 */
+      --shadow-block: 0 3px 0 rgba(27, 46, 75, 0.08);
+      --shadow-card: 0 4px 0 rgba(27, 46, 75, 0.09), 0 8px 18px rgba(27, 46, 75, 0.05);
+      --shadow-card-hover: 0 7px 0 rgba(27, 46, 75, 0.14), 0 16px 28px rgba(27, 46, 75, 0.1);
+      --shadow-dialog: 0 16px 40px rgba(19, 33, 56, 0.28);
+
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 18px;
+      --radius-lg: 16px;
     }
 
     * {
@@ -49,10 +79,9 @@
     }
 
     body {
-      background:
-        radial-gradient(900px 420px at 85% -60px, rgba(37, 99, 235, 0.08), transparent 60%),
-        radial-gradient(700px 380px at 10% 10%, rgba(14, 165, 233, 0.06), transparent 60%),
-        var(--bg);
+      background-color: var(--canvas);
+      background-image: radial-gradient(rgba(27, 46, 75, 0.075) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
@@ -72,40 +101,40 @@
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-track { background: var(--canvas); }
+    ::-webkit-scrollbar-thumb { background: #bfb5a3; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9c907b; }
 
-    /* 頂部導覽列 */
+    /* 1. 頂部導覽列：深靛海藍 + 暖金底線 */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-      padding: 0.72rem 0;
+      background: var(--ink);
+      border-bottom: 3px solid var(--gold);
+      padding: 0.78rem 0;
+      box-shadow: 0 4px 14px rgba(19, 33, 56, 0.18);
     }
 
     .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
-    .brand-link { display: flex; align-items: center; gap: 0.72rem; color: var(--text); text-decoration: none; }
+    .brand-link { display: flex; align-items: center; gap: 0.75rem; color: #faf7f0; text-decoration: none; }
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: #fff;
+      width: 38px;
+      height: 38px;
+      background: var(--gold);
+      color: var(--ink-deep);
+      border: 2px solid #f4d694;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
     }
     .brand-text-group { display: flex; flex-direction: column; }
-    .nav-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); }
-    .nav-sub { font-size: 0.7rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-title { font-size: 1.04rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; color: #faf7f0; }
+    .nav-sub { font-size: 0.7rem; color: #cbd5e1; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
     .nav-actions-wrap { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
     .user-pill {
@@ -113,42 +142,41 @@
       align-items: center;
       gap: 0.45rem;
       font-size: 0.82rem;
-      color: var(--navy);
-      background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
+      color: #faf7f0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(244, 214, 148, 0.45);
       padding: 0.35rem 0.8rem;
       border-radius: 99px;
       font-weight: 600;
     }
-    .user-dot { width: 7px; height: 7px; background: var(--emerald); border-radius: 50%; box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2); }
+    .user-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; border: 1.5px solid #14532d; }
 
-    /* Hero 品牌橫幅 */
-    .hero-wrap { margin-top: 1.25rem; }
+    /* 2. Hero 橫幅：深海松綠底 + 三色分框統計小卡 */
+    .hero-wrap { margin-top: 1.3rem; }
     .hero {
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
-      padding: 2rem 2.25rem;
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 2.1rem;
       background:
-        radial-gradient(520px 260px at 92% 15%, rgba(56, 189, 248, 0.28), transparent 65%),
-        radial-gradient(400px 240px at 15% 100%, rgba(245, 158, 11, 0.16), transparent 65%),
-        linear-gradient(125deg, #0c234b 0%, #153975 58%, #1d4ed8 100%);
-      color: #fff;
+        radial-gradient(460px 220px at 90% 10%, rgba(212, 155, 53, 0.22), transparent 65%),
+        linear-gradient(125deg, #1d3a4c 0%, #244b61 60%, #2c5b6e 100%);
+      border: 2px solid #162c3a;
+      box-shadow: 0 5px 0 rgba(22, 44, 58, 0.22);
+      color: #faf7f0;
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 1.75rem;
+      gap: 1.65rem;
       align-items: center;
-      box-shadow: 0 18px 36px -18px rgba(12, 35, 75, 0.45);
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(to left, rgba(0,0,0,0.45), transparent 75%);
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
       pointer-events: none;
     }
     .hero-content, .hero-stats { position: relative; z-index: 1; }
@@ -156,302 +184,350 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e0f2fe;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: #7a4b07;
       font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.24rem 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.72rem;
       border-radius: 99px;
-      margin-bottom: 0.85rem;
-      backdrop-filter: blur(6px);
+      margin-bottom: 0.8rem;
     }
-    .hero h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 0.55rem; }
-    .hero p { font-size: 0.94rem; color: rgba(226, 232, 240, 0.9); max-width: 500px; }
+    .hero h1 { font-size: 1.78rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.28; margin-bottom: 0.48rem; color: #fffdf8; }
+    .hero p { font-size: 0.92rem; color: #dbe7ee; max-width: 500px; }
 
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
     .stat-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(10px);
-      border-radius: 14px;
-      padding: 1rem 0.9rem;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.75rem;
       text-align: center;
-      transition: transform 0.2s ease, background 0.2s ease;
+      border: 2px solid;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+      transition: transform 0.18s ease;
     }
-    .stat-card:hover { background: rgba(255, 255, 255, 0.17); transform: translateY(-2px); }
-    .stat-num { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; color: #fff; }
-    .stat-label { font-size: 0.76rem; color: rgba(226, 232, 240, 0.85); margin-top: 0.3rem; font-weight: 500; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-sell { background: var(--sell-bg); border-color: var(--sell-border); color: var(--sell-accent); }
+    .stat-buy { background: var(--buy-bg); border-color: var(--buy-border); color: var(--buy-accent); }
+    .stat-free { background: var(--free-bg); border-color: var(--free-border); color: var(--free-accent); }
+    .stat-num { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .stat-label { font-size: 0.75rem; font-weight: 700; margin-top: 0.28rem; opacity: 0.88; }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.25rem; }
-      .hero h1 { font-size: 1.45rem; }
+      .hero { grid-template-columns: 1fr; padding: 1.4rem; gap: 1.15rem; }
+      .hero h1 { font-size: 1.42rem; }
       .stat-num { font-size: 1.35rem; }
     }
 
-    /* 按鈕系統 */
+    /* 按鈕系統（明確邊框 + 按壓手感） */
     button {
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.95rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
       white-space: nowrap;
     }
-    button:active { transform: scale(0.97); }
+    button:active { transform: translateY(1px); }
     button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(12, 35, 75, 0.2);
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink-deep);
+      border-color: #b58021;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
     }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 14px rgba(12, 35, 75, 0.26); }
+    .btn-gold:hover { background: #dfa63f; }
+
+    .btn-nav-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #faf7f0;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-nav-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #faf7f0;
+      border-color: var(--ink-deep);
+      box-shadow: 0 2px 0 rgba(19, 33, 56, 0.28);
+    }
+    .btn-primary:hover { background: var(--ink-light); }
 
     .btn-accent {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: #235789;
       color: #fff;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+      border-color: #173d63;
+      box-shadow: 0 2px 0 rgba(23, 61, 99, 0.25);
     }
-    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-accent:hover { background: #2c6aa5; }
 
     .btn-success {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      background: var(--sell-accent);
       color: #fff;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+      border-color: #134a35;
+      box-shadow: 0 2px 0 rgba(19, 74, 53, 0.28);
     }
-    .btn-success:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-success:hover { background: #24805d; }
 
-    .btn-warning { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
-    .btn-warning:hover { background: #fef3c7; }
+    .btn-warning { background: var(--buy-bg); color: var(--buy-accent); border-color: var(--buy-border); }
+    .btn-warning:hover { background: #f8e4c1; }
 
-    .btn-outline { background: var(--surface); border-color: var(--border-2); color: var(--text-2); }
-    .btn-outline:hover { background: var(--surface-2); color: var(--text); border-color: #94a3b8; }
-
-    .btn-ghost { background: transparent; color: var(--muted); }
-    .btn-ghost:hover { background: #f1f5f9; color: var(--text); }
+    .btn-outline { background: var(--paper); border-color: var(--paper-border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--paper-inner); border-color: var(--ink); }
 
     .btn-lock {
-      background: var(--surface-2);
-      border: 1px dashed #94a3b8;
-      color: var(--text-2);
+      background: var(--lavender-bg);
+      border: 1.5px dashed #8d99be;
+      color: var(--ink);
       font-size: 0.82rem;
       width: 100%;
-      padding: 0.52rem 0.8rem;
+      padding: 0.5rem 0.8rem;
     }
-    .btn-lock:hover { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+    .btn-lock:hover { background: #dbe0f0; border-style: solid; border-color: var(--ink); }
 
-    .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: #fecaca; font-size: 0.82rem; padding: 0.44rem 0.72rem; }
-    .btn-danger:hover { background: #fee2e2; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); font-size: 0.82rem; padding: 0.42rem 0.7rem; }
+    .btn-danger:hover { background: #f6d5d5; }
 
     .btn-google {
-      background: #fff;
+      background: var(--paper);
       color: var(--text);
-      border: 1px solid var(--border-2);
+      border: 1.5px solid var(--paper-border-strong);
       padding: 0.75rem 1rem;
       font-size: 0.92rem;
-      box-shadow: var(--shadow-xs);
+      box-shadow: 0 2px 0 rgba(27, 46, 75, 0.1);
       width: 100%;
     }
-    .btn-google:hover { background: var(--surface-2); border-color: #94a3b8; }
+    .btn-google:hover { background: #fff; border-color: var(--ink); }
 
-    /* 輸入框 */
+    /* 輸入框與下拉選單 */
     input, select {
       width: 100%;
-      padding: 0.6rem 0.85rem;
-      border: 1px solid var(--border-2);
+      padding: 0.58rem 0.82rem;
+      border: 1.5px solid #9eb4c6;
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
-      background: #fff;
+      background: #fdfcf9;
       color: var(--text);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input::placeholder { color: #94a3b8; }
+    input::placeholder { color: #7e8e9f; }
     input:focus, select:focus {
       outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--ink);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(27, 46, 75, 0.14);
     }
 
     /* 主雙欄版面 */
     .layout-wrapper {
       display: grid;
-      grid-template-columns: 244px 1fr;
+      grid-template-columns: 248px 1fr;
       gap: 1.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       align-items: start;
       flex: 1;
     }
     @media (max-width: 900px) {
-      .layout-wrapper { grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.15rem; }
+      .layout-wrapper { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.1rem; }
     }
 
-    /* 左側選單 */
+    /* 3. 左側選單區塊：暖奶茶沙底 + 清楚邊框 */
     .sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--sand-bg);
+      border: 1.5px solid var(--sand-border);
       border-radius: var(--radius-lg);
       padding: 1.1rem;
       position: sticky;
-      top: 4.9rem;
-      box-shadow: var(--shadow-sm);
+      top: 5.1rem;
+      box-shadow: var(--shadow-block);
     }
     .sidebar-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #6b5e4b;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.7rem;
-      padding: 0 0.45rem;
+      margin-bottom: 0.72rem;
+      padding: 0 0.4rem 0.45rem;
+      border-bottom: 1.5px dashed #cbbda7;
     }
-    .side-menu { display: flex; flex-direction: column; gap: 0.4rem; }
+    .side-menu { display: flex; flex-direction: column; gap: 0.48rem; }
     .side-item {
       width: 100%;
       justify-content: space-between;
-      background: transparent;
+      background: rgba(250, 247, 240, 0.72);
       color: var(--text-2);
       padding: 0.72rem 0.85rem;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid transparent;
+      font-weight: 700;
+      border: 1.5px solid #d5cab6;
     }
-    .side-item:hover { background: var(--surface-2); color: var(--text); transform: translateX(2px); }
-    .side-left { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .side-item:hover { background: var(--paper); color: var(--ink); border-color: #a99b84; transform: translateX(2px); }
+    .side-left { display: inline-flex; align-items: center; gap: 0.52rem; }
     .side-right { display: inline-flex; align-items: center; gap: 0.4rem; }
     .side-count {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 0.12rem 0.52rem;
       border-radius: 99px;
-      background: #f1f5f9;
-      color: var(--muted);
+      background: rgba(27, 46, 75, 0.08);
+      color: var(--text-2);
       font-variant-numeric: tabular-nums;
     }
-    .side-item.active-sell { background: var(--emerald-soft); color: #047857; border-color: #a7f3d0; }
-    .side-item.active-sell .side-count { background: #fff; color: #047857; }
-    .side-item.active-buy { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
-    .side-item.active-buy .side-count { background: #fff; color: var(--amber); }
-    .side-item.active-free { background: var(--sky-soft); color: var(--sky); border-color: #bae6fd; }
-    .side-item.active-free .side-count { background: #fff; color: var(--sky); }
+    .side-item.active-sell { background: var(--sell-bg); color: var(--sell-accent); border: 2px solid var(--sell-accent); box-shadow: 0 2px 0 rgba(30, 107, 78, 0.2); }
+    .side-item.active-sell .side-count { background: var(--sell-accent); color: #fff; }
+    .side-item.active-buy { background: var(--buy-bg); color: var(--buy-accent); border: 2px solid var(--buy-accent); box-shadow: 0 2px 0 rgba(178, 93, 18, 0.2); }
+    .side-item.active-buy .side-count { background: var(--buy-accent); color: #fff; }
+    .side-item.active-free { background: var(--free-bg); color: var(--free-accent); border: 2px solid var(--free-accent); box-shadow: 0 2px 0 rgba(24, 96, 140, 0.2); }
+    .side-item.active-free .side-count { background: var(--free-accent); color: #fff; }
 
+    /* 左側下方安全提醒小卡：柔陶土粉色塊 */
     .sidebar-card {
-      margin-top: 1.1rem;
-      padding: 0.9rem;
+      margin-top: 1.05rem;
+      padding: 0.92rem;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-      border: 1px solid #dbeafe;
+      background: var(--terracotta-bg);
+      border: 1.5px solid var(--terracotta-border);
       font-size: 0.78rem;
-      color: var(--text-2);
-      line-height: 1.5;
+      color: #6b3b2a;
+      line-height: 1.55;
     }
-    .sidebar-card strong { color: var(--navy); display: block; margin-bottom: 0.25rem; }
+    .sidebar-card strong {
+      color: var(--terracotta-text);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.82rem;
+    }
 
     @media (max-width: 900px) {
       .sidebar { position: static; padding: 0.75rem; }
       .sidebar-title, .sidebar-card { display: none; }
       .side-menu { flex-direction: row; overflow-x: auto; }
-      .side-item { white-space: nowrap; padding: 0.58rem 0.85rem; }
+      .side-item { white-space: nowrap; padding: 0.55rem 0.85rem; }
       .side-item:hover { transform: none; }
     }
 
-    /* 專區標題列 */
+    /* 4. 專區標題列：依專區自動換色 + 左側加粗飾條 */
     .zone-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.15rem 1.4rem;
+      padding: 1.15rem 1.35rem;
       margin-bottom: 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.85rem;
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid;
+      border-left-width: 6px;
+      box-shadow: var(--shadow-block);
     }
-    .zone-title-wrap { display: flex; align-items: center; gap: 0.75rem; }
+    .zone-theme-sell { background: var(--sell-bg); border-color: var(--sell-border); border-left-color: var(--sell-accent); }
+    .zone-theme-buy { background: var(--buy-bg); border-color: var(--buy-border); border-left-color: var(--buy-accent); }
+    .zone-theme-free { background: var(--free-bg); border-color: var(--free-border); border-left-color: var(--free-accent); }
+
+    .zone-title-wrap { display: flex; align-items: center; gap: 0.78rem; }
     .zone-icon-box {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      border: 1.5px solid;
+      background: rgba(255, 255, 255, 0.78);
     }
-    .zone-icon-sell { background: var(--emerald-soft); color: #047857; }
-    .zone-icon-buy { background: var(--amber-soft); color: var(--amber); }
-    .zone-icon-free { background: var(--sky-soft); color: var(--sky); }
-    .zone-title { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1.25; }
-    .zone-subtitle { font-size: 0.82rem; color: var(--muted); }
+    .zone-icon-sell { color: var(--sell-accent); border-color: var(--sell-border); }
+    .zone-icon-buy { color: var(--buy-accent); border-color: var(--buy-border); }
+    .zone-icon-free { color: var(--free-accent); border-color: var(--free-border); }
+    .zone-title { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.25; }
+    .zone-subtitle { font-size: 0.82rem; color: var(--text-2); margin-top: 0.1rem; }
 
-    /* 個人管理分頁 */
+    /* 5. 個人管理分頁列：淺亞麻框 */
     .tabs-bar {
       display: inline-flex;
-      background: #e2e8f0;
-      padding: 3px;
+      background: #e1dacb;
+      border: 1.5px solid #c4baaa;
+      padding: 4px;
       border-radius: 11px;
       margin-bottom: 0.95rem;
       flex-wrap: wrap;
-      gap: 2px;
+      gap: 4px;
     }
     .tab-btn {
       background: transparent;
-      border: none;
-      color: var(--text-2);
-      padding: 0.44rem 0.95rem;
+      border: 1.5px solid transparent;
+      color: #554c3e;
+      padding: 0.42rem 0.9rem;
       border-radius: 8px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow-xs); }
-    .tab-badge { font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 99px; background: rgba(12, 35, 75, 0.08); font-variant-numeric: tabular-nums; }
+    .tab-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.45); }
+    .tab-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 2px 0 rgba(27, 46, 75, 0.14);
+    }
+    .tab-badge { font-size: 0.72rem; padding: 0.08rem 0.45rem; border-radius: 99px; background: rgba(27, 46, 75, 0.1); font-variant-numeric: tabular-nums; }
 
-    /* 校區快捷膠囊 */
-    .campus-pills {
+    /* 6. 校區快篩帶：柔薰衣草灰藍獨立框 */
+    .campus-bar {
+      background: var(--lavender-bg);
+      border: 1.5px solid var(--lavender-border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.85rem;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding-bottom: 0.2rem;
-      margin-bottom: 0.85rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-block);
     }
+    .campus-bar-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #3c466b;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-right: 0.15rem;
+      white-space: nowrap;
+    }
+    .campus-pills { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .campus-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-      padding: 0.36rem 0.82rem;
+      background: var(--paper);
+      border: 1.5px solid #b8c0da;
+      color: #364161;
+      padding: 0.32rem 0.78rem;
       border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-xs);
+      font-size: 0.79rem;
+      font-weight: 700;
     }
-    .campus-pill:hover { border-color: var(--border-2); color: var(--navy); }
+    .campus-pill:hover { border-color: var(--ink); color: var(--ink); background: #fff; }
     .campus-pill.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-      box-shadow: 0 3px 8px rgba(12, 35, 75, 0.2);
+      background: var(--ink);
+      color: #faf7f0;
+      border-color: var(--ink-deep);
+      box-shadow: 0 2px 0 rgba(19, 33, 56, 0.25);
     }
 
     /* 未讀紅點 */
     .unread-dot {
       width: 8px;
       height: 8px;
-      background: #ef4444;
+      background: #dc2626;
       border-radius: 50%;
       display: inline-block;
       box-shadow: 0 0 0 2px #fff;
@@ -460,73 +536,75 @@
     }
     .btn-unread-badge {
       position: absolute;
-      top: -7px;
-      right: -7px;
+      top: -8px;
+      right: -8px;
       background: #dc2626;
       color: #fff;
-      font-size: 0.66rem;
-      font-weight: 700;
+      border: 1.5px solid #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
       padding: 0.08rem 0.42rem;
       border-radius: 99px;
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.38);
     }
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
-    /* 搜尋列 */
+    /* 7. 搜尋與篩選列：霧灰藍獨立框 */
     .filter-box {
-      background: var(--surface);
-      padding: 0.85rem;
+      background: var(--slate-bg);
+      padding: 0.88rem;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--slate-border);
       margin-bottom: 1.35rem;
       display: grid;
       grid-template-columns: 1.9fr 1.25fr 1fr;
       gap: 0.65rem;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-block);
     }
     .search-field { position: relative; display: flex; align-items: center; }
-    .search-field svg.icon { position: absolute; left: 0.8rem; color: #94a3b8; pointer-events: none; }
+    .search-field svg.icon { position: absolute; left: 0.8rem; color: #5c758c; pointer-events: none; }
     .search-field input { padding-left: 2.3rem; }
 
     @media (max-width: 780px) { .filter-box { grid-template-columns: 1fr; } }
 
-    /* 書籍卡片網格 */
+    /* 8. 書籍卡片：象牙紙底 + 內部資訊小卡 + 分色底部欄 */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fill, minmax(294px, 1fr));
+      gap: 1.35rem;
       padding-bottom: 3rem;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: var(--paper);
+      border: 1.5px solid var(--paper-border-strong);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--ink);
     }
 
-    /* 封面區與專屬質感佔位 */
+    /* 封面區 */
     .cover-wrapper {
       width: 100%;
-      height: 204px;
+      height: 198px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--paper-border);
+      background: #e9e3d7;
     }
     .cover-wrapper.has-img { cursor: zoom-in; }
-    .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .cover-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.38s ease; }
     .card:hover .cover-img { transform: scale(1.04); }
 
     .cover-placeholder {
@@ -538,111 +616,123 @@
       justify-content: center;
       gap: 0.5rem;
       font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
-    .cover-placeholder.ph-sell {
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      color: #047857;
-    }
-    .cover-placeholder.ph-buy {
-      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
-      color: #b45309;
-    }
-    .cover-placeholder.ph-free {
-      background: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%);
-      color: #0369a1;
-    }
+    .cover-placeholder.ph-sell { background: linear-gradient(135deg, #dcece3 0%, #c6e2d3 100%); color: var(--sell-accent); }
+    .cover-placeholder.ph-buy { background: linear-gradient(135deg, #faebd0 0%, #f3d8ab 100%); color: var(--buy-accent); }
+    .cover-placeholder.ph-free { background: linear-gradient(135deg, #d8eaf6 0%, #bddbed 100%); color: var(--free-accent); }
     .ph-icon {
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.75);
+      background: var(--paper);
+      border: 1.5px solid currentColor;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
     }
 
     .reserved-banner {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(180, 83, 9, 0.94);
-      color: #fff;
-      padding: 0.24rem 0.65rem;
-      border-radius: 6px;
+      background: #b45309;
+      color: #fffdf8;
+      border: 1.5px solid #fde68a;
+      padding: 0.22rem 0.65rem;
+      border-radius: 7px;
       font-size: 0.72rem;
       font-weight: 700;
-      backdrop-filter: blur(4px);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
     .campus-banner {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(12, 35, 75, 0.82);
-      color: #fff;
+      background: var(--ink);
+      color: #faf7f0;
+      border: 1.5px solid rgba(250, 247, 240, 0.35);
       padding: 0.22rem 0.62rem;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 0.72rem;
-      font-weight: 600;
-      backdrop-filter: blur(6px);
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
     }
 
-    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-body { padding: 1.05rem 1.1rem 0.9rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; gap: 0.5rem; }
     .dept-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--navy);
-      background: var(--blue-soft);
-      padding: 0.2rem 0.55rem;
+      color: #273d66;
+      background: var(--lavender-bg);
+      border: 1px solid var(--lavender-border);
+      padding: 0.18rem 0.55rem;
       border-radius: 6px;
     }
-    .badge { font-size: 0.72rem; padding: 0.16rem 0.58rem; border-radius: 99px; font-weight: 700; white-space: nowrap; }
-    .badge-sell { background: var(--emerald-soft); color: #047857; border: 1px solid #a7f3d0; }
-    .badge-buy { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
-    .badge-free { background: var(--sky-soft); color: var(--sky); border: 1px solid #bae6fd; }
+    .badge { font-size: 0.72rem; padding: 0.16rem 0.58rem; border-radius: 99px; font-weight: 800; white-space: nowrap; border: 1.5px solid; }
+    .badge-sell { background: var(--sell-bg); color: var(--sell-accent); border-color: var(--sell-border); }
+    .badge-buy { background: var(--buy-bg); color: var(--buy-accent); border-color: var(--buy-border); }
+    .badge-free { background: var(--free-bg); color: var(--free-accent); border-color: var(--free-border); }
 
     .book-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-bottom: 0.55rem;
-      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      color: var(--ink);
       line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .meta-list { display: flex; flex-direction: column; gap: 0.28rem; }
-    .meta-row { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; color: var(--text-2); line-height: 1.4; }
-    .meta-label { color: var(--muted); font-size: 0.74rem; font-weight: 600; flex-shrink: 0; min-width: 32px; }
-    .isbn-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); }
+
+    /* 卡片內的淺卡其資訊小框 */
+    .meta-list {
+      background: var(--paper-inner);
+      border: 1px solid #dcd3c1;
+      border-radius: 10px;
+      padding: 0.62rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .meta-row { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.81rem; color: var(--text-2); line-height: 1.42; }
+    .meta-label {
+      color: #6b5e4b;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #d5cab6;
+      border-radius: 4px;
+      padding: 0.04rem 0.34rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .isbn-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--text-2); }
 
     .seller-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 0.75rem;
-      padding-top: 0.65rem;
-      border-top: 1px dashed #e2e8f0;
+      margin-top: 0.72rem;
       font-size: 0.74rem;
       color: var(--muted);
+      font-weight: 600;
     }
-    .seller-info { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+    .seller-info { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-2); }
     .seller-avatar {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-      color: #fff;
+      background: var(--ink);
+      border: 1.5px solid var(--gold);
+      color: #faf7f0;
       font-size: 0.66rem;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -650,62 +740,73 @@
     }
 
     .reserved-info {
-      background: var(--amber-soft);
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.79rem;
+      background: var(--terracotta-bg);
+      border: 1.5px solid var(--terracotta-border);
+      color: var(--terracotta-text);
+      font-size: 0.78rem;
+      font-weight: 600;
       padding: 0.5rem 0.7rem;
       border-radius: 8px;
       margin-top: 0.65rem;
       line-height: 1.45;
     }
 
+    /* 卡片底部專屬分色列 */
     .card-footer {
-      border-top: 1px solid #f1f5f9;
-      margin-top: 0.75rem;
-      padding-top: 0.8rem;
+      border-top: 1.5px solid var(--paper-border);
+      padding: 0.85rem 1.1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
+    .footer-sell { background: #edf5f0; border-top-color: #c2decb; }
+    .footer-buy { background: #fbf3e4; border-top-color: #ebd0a3; }
+    .footer-free { background: #ebf4fa; border-top-color: #bfd7e8; }
+
     .price {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
+      background: var(--paper);
+      border: 1.5px solid var(--paper-border);
+      padding: 0.2rem 0.62rem;
+      border-radius: 8px;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-    .price.is-free { color: var(--sky); }
-    .action-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 0.3rem; }
+    .price.is-free { color: var(--free-accent); border-color: var(--free-border); }
+
+    .action-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; width: 100%; margin-top: 0.35rem; }
     .action-group.inline-price { width: auto; margin-top: 0; }
 
     /* 空狀態 */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 4rem 1.5rem;
-      background: var(--surface);
-      border: 1px dashed var(--border-2);
+      padding: 3.8rem 1.5rem;
+      background: var(--paper);
+      border: 2px dashed var(--paper-border-strong);
       border-radius: var(--radius-lg);
-      color: var(--muted);
+      color: var(--text-2);
+      font-weight: 600;
     }
-    .empty-state svg { width: 42px; height: 42px; color: #94a3b8; margin-bottom: 0.75rem; }
+    .empty-state svg { width: 42px; height: 42px; color: #8c8270; margin-bottom: 0.75rem; }
 
     /* 圖片上傳預覽 */
     .preview-box {
       margin-top: 0.55rem;
       width: 100%;
       height: 150px;
-      border: 1.5px dashed var(--border-2);
+      border: 1.5px dashed var(--paper-border-strong);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: var(--surface-2);
+      background: var(--paper-inner);
     }
     .preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
@@ -713,10 +814,10 @@
     .chat-box {
       height: 310px;
       overflow-y: auto;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--paper-border-strong);
       border-radius: var(--radius-md);
       padding: 1rem;
-      background: var(--surface-2);
+      background: var(--paper-inner);
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
@@ -728,43 +829,55 @@
       border-radius: 12px;
       font-size: 0.9rem;
       word-break: break-word;
-      box-shadow: var(--shadow-xs);
+      border: 1.5px solid transparent;
     }
-    .msg-mine { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 3px; }
-    .msg-other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 3px; }
-    .msg-meta { font-size: 0.7rem; opacity: 0.75; margin-bottom: 0.18rem; }
+    .msg-mine { align-self: flex-end; background: var(--ink); color: #faf7f0; border-color: var(--ink-deep); border-bottom-right-radius: 3px; }
+    .msg-other { align-self: flex-start; background: var(--paper); border-color: var(--paper-border-strong); color: var(--text); border-bottom-left-radius: 3px; }
+    .msg-meta { font-size: 0.7rem; opacity: 0.78; margin-bottom: 0.18rem; }
     .chat-input-row { display: flex; gap: 0.55rem; }
 
-    /* 彈窗 */
+    /* 9. 彈窗（滿版分色標題列 + 奶白內容框） */
     dialog {
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 0;
       width: 92%;
-      max-width: 490px;
+      max-width: 495px;
       max-height: 90vh;
-      overflow-y: auto;
+      overflow: hidden;
       margin: auto;
-      box-shadow: var(--shadow-lg);
+      background: var(--paper);
+      box-shadow: var(--shadow-dialog);
       animation: modalIn 0.2s ease-out;
     }
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    dialog::backdrop { background: rgba(12, 35, 75, 0.5); backdrop-filter: blur(5px); }
+    dialog::backdrop { background: rgba(19, 33, 56, 0.55); backdrop-filter: blur(4px); }
     .modal-header {
+      background: var(--slate-bg);
+      border-bottom: 1.5px solid var(--slate-border);
+      padding: 1rem 1.35rem;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid #f1f5f9;
       gap: 0.75rem;
     }
-    .modal-header h3 { font-size: 1.12rem; font-weight: 700; color: var(--navy); }
-    .modal-close { padding: 0.3rem; border-radius: 6px; background: transparent; color: var(--muted); }
-    .modal-close:hover { background: #f1f5f9; color: var(--text); }
+    .modal-header h3 { font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+    .modal-body {
+      padding: 1.3rem 1.35rem 1.45rem;
+      max-height: calc(90vh - 70px);
+      overflow-y: auto;
+    }
+    .modal-close {
+      padding: 0.3rem;
+      border-radius: 7px;
+      background: var(--paper);
+      border: 1.5px solid var(--slate-border);
+      color: var(--ink);
+    }
+    .modal-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     /* 圖片放大燈箱 */
     #lightbox-dialog {
@@ -772,32 +885,41 @@
       border: none;
       box-shadow: none;
       max-width: 90vw;
-      padding: 0;
       overflow: visible;
     }
     #lightbox-dialog img {
       max-width: 90vw;
       max-height: 82vh;
-      border-radius: 12px;
+      border-radius: 14px;
+      border: 3px solid var(--paper);
       display: block;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
     }
 
     .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-2); margin-bottom: 0.3rem; }
-    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 0.32rem; }
+    .hint { font-size: 0.78rem; color: var(--text-2); margin-top: 0.2rem; }
     .hidden { display: none !important; }
 
-    /* 頁尾 */
+    /* 10. 頁尾：與頂部呼應的深靛藍 */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 1.35rem 0;
+      background: var(--ink);
+      border-top: 3px solid var(--gold);
+      padding: 1.3rem 0;
       margin-top: auto;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #dbe3ee;
     }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 214, 148, 0.35);
+      color: #f4d694;
+      padding: 0.22rem 0.68rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -820,7 +942,7 @@
     </div>
   </nav>
 
-  <!-- 頂部視覺橫幅與即時數據 -->
+  <!-- 頂部視覺橫幅與三色即時統計 -->
   <section class="container hero-wrap">
     <div class="hero">
       <div class="hero-content">
@@ -829,15 +951,15 @@
         <p>跨越建工、第一、楠梓、燕巢、旗津五校區的二手教科書交流市集，站內一對一私訊約面交，省錢又環保。</p>
       </div>
       <div class="hero-stats">
-        <div class="stat-card">
+        <div class="stat-card stat-sell">
           <div class="stat-num" id="stat-sell">-</div>
           <div class="stat-label">出售中書籍</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card stat-buy">
           <div class="stat-num" id="stat-buy">-</div>
           <div class="stat-label">徵求中書籍</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card stat-free">
           <div class="stat-num" id="stat-free">-</div>
           <div class="stat-label">免費贈書</div>
         </div>
@@ -846,9 +968,9 @@
   </section>
 
   <main class="container layout-wrapper">
-    <!-- 左側選單 -->
+    <!-- 左側暖沙色選單 -->
     <aside class="sidebar">
-      <div class="sidebar-title">交易專區</div>
+      <div class="sidebar-title">交易專區分類</div>
       <div id="side-menu" class="side-menu">
         <button type="button" class="side-item active-sell" data-type="sell" onclick="switchZone('sell')">
           <span class="side-left">
@@ -882,28 +1004,37 @@
         </button>
       </div>
       <div class="sidebar-card">
-        <strong>安全交易小提醒</strong>
+        <strong>
+          <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          安全交易小提醒
+        </strong>
         建議於圖書館、學餐或系辦等校內公共空間當面驗書與銀貨兩訖。
       </div>
     </aside>
 
     <!-- 右側主內容 -->
     <div class="main-content">
-      <section id="zone-header" class="zone-header"></section>
+      <section id="zone-header" class="zone-header zone-theme-sell"></section>
       <section id="tabs-bar" class="tabs-bar hidden"></section>
 
-      <!-- 校區快捷膠囊 -->
-      <section id="campus-pills" class="campus-pills" aria-label="校區快捷篩選">
-        <button type="button" class="campus-pill active" data-campus="" onclick="selectCampusPill('')">全部校區</button>
-        <button type="button" class="campus-pill" data-campus="建工校區" onclick="selectCampusPill('建工校區')">建工校區</button>
-        <button type="button" class="campus-pill" data-campus="第一校區" onclick="selectCampusPill('第一校區')">第一校區</button>
-        <button type="button" class="campus-pill" data-campus="楠梓校區" onclick="selectCampusPill('楠梓校區')">楠梓校區</button>
-        <button type="button" class="campus-pill" data-campus="燕巢校區" onclick="selectCampusPill('燕巢校區')">燕巢校區</button>
-        <button type="button" class="campus-pill" data-campus="旗津校區" onclick="selectCampusPill('旗津校區')">旗津校區</button>
-        <button type="button" class="campus-pill" data-campus="不限校區" onclick="selectCampusPill('不限校區')">不限校區</button>
+      <!-- 校區快篩獨立色塊 -->
+      <section class="campus-bar" aria-label="校區快捷篩選">
+        <span class="campus-bar-label">
+          <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          面交校區
+        </span>
+        <div id="campus-pills" class="campus-pills">
+          <button type="button" class="campus-pill active" data-campus="" onclick="selectCampusPill('')">全部校區</button>
+          <button type="button" class="campus-pill" data-campus="建工校區" onclick="selectCampusPill('建工校區')">建工校區</button>
+          <button type="button" class="campus-pill" data-campus="第一校區" onclick="selectCampusPill('第一校區')">第一校區</button>
+          <button type="button" class="campus-pill" data-campus="楠梓校區" onclick="selectCampusPill('楠梓校區')">楠梓校區</button>
+          <button type="button" class="campus-pill" data-campus="燕巢校區" onclick="selectCampusPill('燕巢校區')">燕巢校區</button>
+          <button type="button" class="campus-pill" data-campus="旗津校區" onclick="selectCampusPill('旗津校區')">旗津校區</button>
+          <button type="button" class="campus-pill" data-campus="不限校區" onclick="selectCampusPill('不限校區')">不限校區</button>
+        </div>
       </section>
 
-      <!-- 搜尋與系所排序 -->
+      <!-- 搜尋與系所排序獨立色塊 -->
       <section class="filter-box">
         <div class="search-field">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -930,7 +1061,7 @@
   <footer>
     <div class="container footer-inner">
       <div>國立高雄科技大學 校內二手教科書交流平台</div>
-      <div>涵蓋建工 · 第一 · 楠梓 · 燕巢 · 旗津五校區</div>
+      <div class="footer-badge">建工 · 第一 · 楠梓 · 燕巢 · 旗津 五校區適用</div>
     </div>
   </footer>
 
@@ -947,21 +1078,23 @@
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <p style="font-size: 0.9rem; color: var(--text-2); margin-bottom: 0.9rem;">
-      為確保校內交易安全並杜絕外部廣告，本平台限使用國立高雄科技大學信箱（<strong>@nkust.edu.tw</strong>）登入。
-    </p>
-    <div style="background: var(--blue-soft); border: 1px solid #bfdbfe; color: var(--navy); padding: 0.85rem; border-radius: 8px; font-size: 0.83rem; margin-bottom: 1.25rem;">
-      請在 Google 帳戶清單中選擇 <strong>學號@nkust.edu.tw</strong>（一般 @gmail.com 無法登入）。
+    <div class="modal-body">
+      <p style="font-size: 0.9rem; color: var(--text-2); margin-bottom: 0.95rem;">
+        為確保校內交易安全並杜絕外部廣告，本平台限使用國立高雄科技大學信箱（<strong>@nkust.edu.tw</strong>）登入。
+      </p>
+      <div style="background: var(--gold-soft); border: 1.5px solid var(--buy-border); color: #7a4b07; padding: 0.85rem; border-radius: 10px; font-size: 0.83rem; font-weight: 600; margin-bottom: 1.25rem;">
+        請在 Google 帳戶清單中選擇 <strong>學號@nkust.edu.tw</strong>（一般 @gmail.com 無法登入）。
+      </div>
+      <button type="button" class="btn-google" onclick="startGoogleLogin()">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>使用 Google 學校帳戶登入 (@nkust.edu.tw)</span>
+      </button>
     </div>
-    <button type="button" class="btn-google" onclick="startGoogleLogin()">
-      <svg width="18" height="18" viewBox="0 0 48 48">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      <span>使用 Google 學校帳戶登入 (@nkust.edu.tw)</span>
-    </button>
   </dialog>
 
   <!-- 刊登書籍彈窗 -->
@@ -972,72 +1105,74 @@
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <form id="post-form" onsubmit="submitBook(event)">
-      <div class="form-group">
-        <label>書籍封面照片（選填，自動壓縮儲存）</label>
-        <input type="file" id="book-cover" accept="image/*" onchange="previewCover(event)" />
-        <div id="cover-preview" class="preview-box hidden"></div>
-      </div>
-      <div class="form-group">
-        <label>交易類型 *</label>
-        <select id="book-type" required onchange="onPostTypeChange()">
-          <option value="sell">出售</option>
-          <option value="buy">徵求</option>
-          <option value="free">免費贈送</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>書名 *</label>
-        <input type="text" id="book-title" required placeholder="例如：Calculus (9th Edition)" />
-      </div>
-      <div class="form-group">
-        <label>ISBN 書號（選填）</label>
-        <input type="text" id="book-isbn" placeholder="例如：9789861234567" />
-      </div>
-      <div class="form-group">
-        <label>適用課程名稱 *</label>
-        <input type="text" id="book-course" required placeholder="例如：微積分(一)" />
-      </div>
-      <div class="form-group">
-        <label>授課教授</label>
-        <input type="text" id="book-prof" placeholder="例如：王大明" />
-      </div>
-      <div class="form-group">
-        <label>系所分類 *</label>
-        <select id="book-dept" required></select>
-      </div>
-      <div class="form-group">
-        <label>面交校區 *</label>
-        <select id="book-campus" required>
-          <option value="建工校區">建工校區</option>
-          <option value="第一校區">第一校區</option>
-          <option value="楠梓校區">楠梓校區</option>
-          <option value="燕巢校區">燕巢校區</option>
-          <option value="旗津校區">旗津校區</option>
-          <option value="不限校區">不限校區</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label id="book-price-label">價格（新台幣，贈送請填 0）*</label>
-        <input type="number" id="book-price" min="0" value="300" required />
-      </div>
-      <div class="form-group">
-        <label>書況說明</label>
-        <select id="book-condition">
-          <option value="全新未拆（附封膜）">全新未拆（附封膜）</option>
-          <option value="近全新（僅翻閱，無任何畫記）">近全新（僅翻閱，無任何畫記）</option>
-          <option value="九成新（極少量鉛筆畫記，可擦除）">九成新（極少量鉛筆畫記，可擦除）</option>
-          <option value="八成新（有重點螢光筆 / 原子筆筆記）" selected>八成新（有重點螢光筆 / 原子筆筆記）</option>
-          <option value="七成新（重點筆記豐富，適合考前衝刺）">七成新（重點筆記豐富，適合考前衝刺）</option>
-          <option value="六成新以下（封面微損或有使用痕跡，內頁完整）">六成新以下（封面微損或有使用痕跡，內頁完整）</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>面交地點或備註（選填）</label>
-        <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
-      </div>
-      <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.72rem;">確認上架</button>
-    </form>
+    <div class="modal-body">
+      <form id="post-form" onsubmit="submitBook(event)">
+        <div class="form-group">
+          <label>書籍封面照片（選填，自動壓縮儲存）</label>
+          <input type="file" id="book-cover" accept="image/*" onchange="previewCover(event)" />
+          <div id="cover-preview" class="preview-box hidden"></div>
+        </div>
+        <div class="form-group">
+          <label>交易類型 *</label>
+          <select id="book-type" required onchange="onPostTypeChange()">
+            <option value="sell">出售</option>
+            <option value="buy">徵求</option>
+            <option value="free">免費贈送</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>書名 *</label>
+          <input type="text" id="book-title" required placeholder="例如：Calculus (9th Edition)" />
+        </div>
+        <div class="form-group">
+          <label>ISBN 書號（選填）</label>
+          <input type="text" id="book-isbn" placeholder="例如：9789861234567" />
+        </div>
+        <div class="form-group">
+          <label>適用課程名稱 *</label>
+          <input type="text" id="book-course" required placeholder="例如：微積分(一)" />
+        </div>
+        <div class="form-group">
+          <label>授課教授</label>
+          <input type="text" id="book-prof" placeholder="例如：王大明" />
+        </div>
+        <div class="form-group">
+          <label>系所分類 *</label>
+          <select id="book-dept" required></select>
+        </div>
+        <div class="form-group">
+          <label>面交校區 *</label>
+          <select id="book-campus" required>
+            <option value="建工校區">建工校區</option>
+            <option value="第一校區">第一校區</option>
+            <option value="楠梓校區">楠梓校區</option>
+            <option value="燕巢校區">燕巢校區</option>
+            <option value="旗津校區">旗津校區</option>
+            <option value="不限校區">不限校區</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="book-price-label">價格（新台幣，贈送請填 0）*</label>
+          <input type="number" id="book-price" min="0" value="300" required />
+        </div>
+        <div class="form-group">
+          <label>書況說明</label>
+          <select id="book-condition">
+            <option value="全新未拆（附封膜）">全新未拆（附封膜）</option>
+            <option value="近全新（僅翻閱，無任何畫記）">近全新（僅翻閱，無任何畫記）</option>
+            <option value="九成新（極少量鉛筆畫記，可擦除）">九成新（極少量鉛筆畫記，可擦除）</option>
+            <option value="八成新（有重點螢光筆 / 原子筆筆記）" selected>八成新（有重點螢光筆 / 原子筆筆記）</option>
+            <option value="七成新（重點筆記豐富，適合考前衝刺）">七成新（重點筆記豐富，適合考前衝刺）</option>
+            <option value="六成新以下（封面微損或有使用痕跡，內頁完整）">六成新以下（封面微損或有使用痕跡，內頁完整）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>面交地點或備註（選填）</label>
+          <input type="text" id="book-note" placeholder="例如：建工圖書館前、平日中午可面交" />
+        </div>
+        <button type="submit" id="btn-submit-book" class="btn-primary" style="width: 100%; padding: 0.72rem;">確認上架</button>
+      </form>
+    </div>
   </dialog>
 
   <!-- 編輯書籍彈窗 -->
@@ -1048,68 +1183,70 @@
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <form id="edit-form" onsubmit="saveEditBook(event)">
-      <input type="hidden" id="edit-book-id" />
-      <div class="form-group">
-        <label>交易類型 *</label>
-        <select id="edit-type" required>
-          <option value="sell">出售</option>
-          <option value="buy">徵求</option>
-          <option value="free">免費贈送</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>書名 *</label>
-        <input type="text" id="edit-title" required />
-      </div>
-      <div class="form-group">
-        <label>ISBN 書號</label>
-        <input type="text" id="edit-isbn" />
-      </div>
-      <div class="form-group">
-        <label>適用課程名稱 *</label>
-        <input type="text" id="edit-course" required />
-      </div>
-      <div class="form-group">
-        <label>授課教授</label>
-        <input type="text" id="edit-prof" />
-      </div>
-      <div class="form-group">
-        <label>系所分類 *</label>
-        <select id="edit-dept" required></select>
-      </div>
-      <div class="form-group">
-        <label>面交校區 *</label>
-        <select id="edit-campus" required>
-          <option value="建工校區">建工校區</option>
-          <option value="第一校區">第一校區</option>
-          <option value="楠梓校區">楠梓校區</option>
-          <option value="燕巢校區">燕巢校區</option>
-          <option value="旗津校區">旗津校區</option>
-          <option value="不限校區">不限校區</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>價格（新台幣，贈送請填 0）*</label>
-        <input type="number" id="edit-price" min="0" required />
-      </div>
-      <div class="form-group">
-        <label>書況說明</label>
-        <select id="edit-condition">
-          <option value="全新未拆（附封膜）">全新未拆（附封膜）</option>
-          <option value="近全新（僅翻閱，無任何畫記）">近全新（僅翻閱，無任何畫記）</option>
-          <option value="九成新（極少量鉛筆畫記，可擦除）">九成新（極少量鉛筆畫記，可擦除）</option>
-          <option value="八成新（有重點螢光筆 / 原子筆筆記）">八成新（有重點螢光筆 / 原子筆筆記）</option>
-          <option value="七成新（重點筆記豐富，適合考前衝刺）">七成新（重點筆記豐富，適合考前衝刺）</option>
-          <option value="六成新以下（封面微損或有使用痕跡，內頁完整）">六成新以下（封面微損或有使用痕跡，內頁完整）</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>面交地點或備註</label>
-        <input type="text" id="edit-note" />
-      </div>
-      <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.72rem;">儲存修改</button>
-    </form>
+    <div class="modal-body">
+      <form id="edit-form" onsubmit="saveEditBook(event)">
+        <input type="hidden" id="edit-book-id" />
+        <div class="form-group">
+          <label>交易類型 *</label>
+          <select id="edit-type" required>
+            <option value="sell">出售</option>
+            <option value="buy">徵求</option>
+            <option value="free">免費贈送</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>書名 *</label>
+          <input type="text" id="edit-title" required />
+        </div>
+        <div class="form-group">
+          <label>ISBN 書號</label>
+          <input type="text" id="edit-isbn" />
+        </div>
+        <div class="form-group">
+          <label>適用課程名稱 *</label>
+          <input type="text" id="edit-course" required />
+        </div>
+        <div class="form-group">
+          <label>授課教授</label>
+          <input type="text" id="edit-prof" />
+        </div>
+        <div class="form-group">
+          <label>系所分類 *</label>
+          <select id="edit-dept" required></select>
+        </div>
+        <div class="form-group">
+          <label>面交校區 *</label>
+          <select id="edit-campus" required>
+            <option value="建工校區">建工校區</option>
+            <option value="第一校區">第一校區</option>
+            <option value="楠梓校區">楠梓校區</option>
+            <option value="燕巢校區">燕巢校區</option>
+            <option value="旗津校區">旗津校區</option>
+            <option value="不限校區">不限校區</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>價格（新台幣，贈送請填 0）*</label>
+          <input type="number" id="edit-price" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>書況說明</label>
+          <select id="edit-condition">
+            <option value="全新未拆（附封膜）">全新未拆（附封膜）</option>
+            <option value="近全新（僅翻閱，無任何畫記）">近全新（僅翻閱，無任何畫記）</option>
+            <option value="九成新（極少量鉛筆畫記，可擦除）">九成新（極少量鉛筆畫記，可擦除）</option>
+            <option value="八成新（有重點螢光筆 / 原子筆筆記）">八成新（有重點螢光筆 / 原子筆筆記）</option>
+            <option value="七成新（重點筆記豐富，適合考前衝刺）">七成新（重點筆記豐富，適合考前衝刺）</option>
+            <option value="六成新以下（封面微損或有使用痕跡，內頁完整）">六成新以下（封面微損或有使用痕跡，內頁完整）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>面交地點或備註</label>
+          <input type="text" id="edit-note" />
+        </div>
+        <button type="submit" id="btn-save-edit" class="btn-primary" style="width: 100%; padding: 0.72rem;">儲存修改</button>
+      </form>
+    </div>
   </dialog>
 
   <!-- 私密聯絡對話彈窗 -->
@@ -1123,14 +1260,16 @@
         <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-    <p class="hint" style="margin-bottom: 0.65rem;">一對一私密對話，僅刊登者與預約同學可見。</p>
-    <div id="chat-messages" class="chat-box">
-      <p style="color: var(--muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
+    <div class="modal-body">
+      <p class="hint" style="margin-bottom: 0.65rem;">一對一私密對話，僅刊登者與預約同學可見。</p>
+      <div id="chat-messages" class="chat-box">
+        <p style="color: var(--muted); text-align: center; margin-top: 2rem;">載入訊息中...</p>
+      </div>
+      <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+        <input type="text" id="chat-input" placeholder="輸入訊息約面交時間或地點..." required autocomplete="off" />
+        <button type="submit" id="btn-send-msg" class="btn-primary">傳送</button>
+      </form>
     </div>
-    <form class="chat-input-row" onsubmit="sendChatMessage(event)">
-      <input type="text" id="chat-input" placeholder="輸入訊息約面交時間或地點..." required autocomplete="off" />
-      <button type="submit" id="btn-send-msg" class="btn-primary">傳送</button>
-    </form>
   </dialog>
 
   <script>
@@ -1197,13 +1336,15 @@
     };
 
     const ZONE_CONFIG = {
-      sell: { title: '出售專區', subtitle: '瀏覽同學釋出的二手課本，校內面交省運費', postBtn: '刊登出售書籍', modalTitle: '刊登出售書籍', icon: ICONS.tag, iconCls: 'zone-icon-sell' },
-      buy: { title: '徵求專區', subtitle: '找不到需要的課本？發文徵求讓有書的同學主動聯繫', postBtn: '刊登徵求書籍', modalTitle: '刊登徵求書籍', icon: ICONS.search, iconCls: 'zone-icon-buy' },
-      free: { title: '免費贈送專區', subtitle: '學長姐愛心傳承，讓好書繼續發揮價值', postBtn: '刊登免費贈書', modalTitle: '刊登免費贈送書籍', icon: ICONS.gift, iconCls: 'zone-icon-free' }
+      sell: { title: '出售專區', subtitle: '瀏覽同學釋出的二手課本，校內面交省運費', postBtn: '刊登出售書籍', modalTitle: '刊登出售書籍', icon: ICONS.tag, iconCls: 'zone-icon-sell', themeCls: 'zone-theme-sell' },
+      buy: { title: '徵求專區', subtitle: '找不到需要的課本？發文徵求讓有書的同學主動聯繫', postBtn: '刊登徵求書籍', modalTitle: '刊登徵求書籍', icon: ICONS.search, iconCls: 'zone-icon-buy', themeCls: 'zone-theme-buy' },
+      free: { title: '免費贈送專區', subtitle: '學長姐愛心傳承，讓好書繼續發揮價值', postBtn: '刊登免費贈書', modalTitle: '刊登免費贈送書籍', icon: ICONS.gift, iconCls: 'zone-icon-free', themeCls: 'zone-theme-free' }
     };
 
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
+    function openLightboxById(bookId) {
+      const book = allBooks.find(b => b.id === bookId);
+      if (!book?.imageData) return;
+      document.getElementById('lightbox-img').src = book.imageData;
       document.getElementById('lightbox-dialog').showModal();
     }
 
@@ -1393,11 +1534,14 @@
       });
 
       const cfg = ZONE_CONFIG[currentZone];
+      const headerEl = document.getElementById('zone-header');
+      headerEl.className = `zone-header ${cfg.themeCls}`;
+
       const actionBtn = currentUser
-        ? `<button class="btn-accent" onclick="openPostModal('${currentZone}')">${ICONS.plus}<span>${cfg.postBtn}</span></button>`
+        ? `<button class="btn-primary" onclick="openPostModal('${currentZone}')">${ICONS.plus}<span>${cfg.postBtn}</span></button>`
         : `<button class="btn-outline" onclick="openLogin()">${ICONS.lock}<span>登入後${cfg.postBtn}</span></button>`;
 
-      document.getElementById('zone-header').innerHTML = `
+      headerEl.innerHTML = `
         <div class="zone-title-wrap">
           <div class="zone-icon-box ${cfg.iconCls}">${cfg.icon}</div>
           <div>
@@ -1424,12 +1568,12 @@
           : escapeHtml(currentUser.email.split('@')[0]);
         nav.innerHTML = `
           <span class="user-pill"><span class="user-dot"></span>${userLabel}</span>
-          <button class="btn-primary" onclick="openPostModal(currentZone)">${ICONS.plus}<span>刊登書籍</span></button>
-          <button class="btn-ghost" onclick="logout()">登出</button>
+          <button class="btn-gold" onclick="openPostModal(currentZone)">${ICONS.plus}<span>刊登書籍</span></button>
+          <button class="btn-nav-ghost" onclick="logout()">登出</button>
         `;
       } else {
         nav.innerHTML = `
-          <button class="btn-primary" onclick="openLogin()">高科大 Google 登入</button>
+          <button class="btn-gold" onclick="openLogin()">高科大 Google 登入</button>
         `;
       }
       renderSideMenu();
@@ -1548,7 +1692,7 @@
         filterBooks();
       } catch (err) {
         document.getElementById('books-grid').innerHTML = `
-          <div class="empty-state" style="color: var(--rose);">
+          <div class="empty-state" style="color: var(--danger-text); border-color: var(--danger-border); background: var(--danger-bg);">
             <p>載入失敗：${escapeHtml(err.message)}</p>
           </div>
         `;
@@ -1796,7 +1940,7 @@
         }).join('');
         if (shouldScroll) box.scrollTop = box.scrollHeight;
       } catch (err) {
-        box.innerHTML = `<p style="color: var(--rose); font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
+        box.innerHTML = `<p style="color: var(--danger-text); font-size: 0.85rem;">讀取對話失敗：${escapeHtml(err.message)}</p>`;
       }
     }
 
@@ -1857,15 +2001,15 @@
       }
 
       const typeMap = {
-        sell: { text: '出售', cls: 'badge-sell', phCls: 'ph-sell', phIcon: ICONS.tag },
-        buy: { text: '徵求', cls: 'badge-buy', phCls: 'ph-buy', phIcon: ICONS.search },
-        free: { text: '贈送', cls: 'badge-free', phCls: 'ph-free', phIcon: ICONS.gift }
+        sell: { text: '出售', cls: 'badge-sell', phCls: 'ph-sell', footerCls: 'footer-sell', phIcon: ICONS.tag },
+        buy: { text: '徵求', cls: 'badge-buy', phCls: 'ph-buy', footerCls: 'footer-buy', phIcon: ICONS.search },
+        free: { text: '贈送', cls: 'badge-free', phCls: 'ph-free', footerCls: 'footer-free', phIcon: ICONS.gift }
       };
 
       const isLoggedIn = Boolean(currentUser);
 
       grid.innerHTML = books.map(b => {
-        const t = typeMap[b.type] || { text: b.type, cls: '', phCls: 'ph-sell', phIcon: ICONS.book };
+        const t = typeMap[b.type] || { text: b.type, cls: '', phCls: 'ph-sell', footerCls: 'footer-sell', phIcon: ICONS.book };
         const isOwner = isLoggedIn && currentUser.uid === b.ownerId;
         const isMyReservation = isLoggedIn && b.status === 'reserved' && currentUser.uid === b.buyerId;
         const isReservedByOther = b.status === 'reserved' && !isOwner && !isMyReservation;
@@ -1917,34 +2061,36 @@
 
         return `
           <article class="card">
-            <div class="cover-wrapper ${b.imageData ? 'has-img' : ''}" ${b.imageData ? `onclick="openLightbox('${b.imageData}')"` : ''}>
-              ${coverHtml}
-              ${reservedBanner}
-              ${campusBanner}
+            <div>
+              <div class="cover-wrapper ${b.imageData ? 'has-img' : ''}" ${b.imageData ? `onclick="openLightboxById('${b.id}')"` : ''}>
+                ${coverHtml}
+                ${reservedBanner}
+                ${campusBanner}
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-header">
+                    <span class="dept-tag">${escapeHtml(b.department)}</span>
+                    <span class="badge ${t.cls}">${t.text}</span>
+                  </div>
+                  <h2 class="book-title">${escapeHtml(b.title)}</h2>
+                  <div class="meta-list">
+                    ${b.isbn ? `<div class="meta-row"><span class="meta-label">ISBN</span><span class="isbn-code">${escapeHtml(b.isbn)}</span></div>` : ''}
+                    <div class="meta-row"><span class="meta-label">課程</span><span>${escapeHtml(b.course)} ${b.professor ? `· ${escapeHtml(b.professor)}` : ''}</span></div>
+                    <div class="meta-row"><span class="meta-label">書況</span><span>${escapeHtml(b.condition || '未註明')}</span></div>
+                    ${b.note ? `<div class="meta-row"><span class="meta-label">備註</span><span>${escapeHtml(b.note)}</span></div>` : ''}
+                  </div>
+                  <div class="seller-row">
+                    <span class="seller-info"><span class="seller-avatar">${escapeHtml(avatarChar)}</span>${escapeHtml(ownerShort)}</span>
+                    <span>${formatDateTime(b.createdAt)}</span>
+                  </div>
+                  ${statusNoticeHtml}
+                </div>
+              </div>
             </div>
-            <div class="card-body">
-              <div>
-                <div class="card-header">
-                  <span class="dept-tag">${escapeHtml(b.department)}</span>
-                  <span class="badge ${t.cls}">${t.text}</span>
-                </div>
-                <h2 class="book-title">${escapeHtml(b.title)}</h2>
-                <div class="meta-list">
-                  ${b.isbn ? `<div class="meta-row"><span class="meta-label">ISBN</span><span class="isbn-code">${escapeHtml(b.isbn)}</span></div>` : ''}
-                  <div class="meta-row"><span class="meta-label">課程</span><span>${escapeHtml(b.course)} ${b.professor ? `· ${escapeHtml(b.professor)}` : ''}</span></div>
-                  <div class="meta-row"><span class="meta-label">書況</span><span>${escapeHtml(b.condition || '未註明')}</span></div>
-                  ${b.note ? `<div class="meta-row"><span class="meta-label">備註</span><span>${escapeHtml(b.note)}</span></div>` : ''}
-                </div>
-                <div class="seller-row">
-                  <span class="seller-info"><span class="seller-avatar">${escapeHtml(avatarChar)}</span>${escapeHtml(ownerShort)}</span>
-                  <span>${formatDateTime(b.createdAt)}</span>
-                </div>
-                ${statusNoticeHtml}
-              </div>
-              <div class="card-footer">
-                <span class="price ${isFree ? 'is-free' : ''}">${isFree ? '免費' : `NT$ ${b.price}`}</span>
-                <div class="action-group ${inlinePrice ? 'inline-price' : ''}">${actionsHtml}</div>
-              </div>
+            <div class="card-footer ${t.footerCls}">
+              <span class="price ${isFree ? 'is-free' : ''}">${isFree ? '免費' : `NT$ ${b.price}`}</span>
+              <div class="action-group ${inlinePrice ? 'inline-price' : ''}">${actionsHtml}</div>
             </div>
           </article>
         `;
